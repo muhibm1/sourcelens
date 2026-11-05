@@ -44,3 +44,17 @@ def test_bm25_discounts_common_words_and_long_chunks():
     assert [cid for cid, _ in idx.search(["flight"], 3)] == ["short", "long"]
     assert idx.idf["travel"] < idx.idf["flight"]
     assert idx.search(["nowhere"], 3) == []
+
+
+def test_vector_cache_embeds_each_text_once(tmp_path):
+    """Only unseen texts are reported missing, and rows come back in request order."""
+    from marginalia.vectors import VectorCache
+
+    c = VectorCache.load(tmp_path, "m")
+    assert c.missing(["a", "b", "a"]) == ["a", "b"]
+    c.add(["a", "b"], np.array([[1, 0], [0, 1]], dtype=np.float32))
+    c.save(tmp_path)
+    back = VectorCache.load(tmp_path, "m")
+    assert back.missing(["b", "c"]) == ["c"]
+    assert back.matrix_for(["b", "a"]).tolist() == [[0, 1], [1, 0]]
+    assert VectorCache.load(tmp_path, "other-model").keys == []

@@ -92,3 +92,26 @@ def test_long_sections_split_at_paragraphs():
     assert len(chunks) >= 3
     assert all(len(c.text) <= 1000 for c in chunks)
     assert all(c.heading_path == "T > Long" for c in chunks)
+
+
+def test_long_lists_split_at_items_not_kept_whole():
+    """A numbered list with no blank lines is cut at item boundaries, never mid-item."""
+    items = "\n".join(f"1. Rule number {i} " + "x" * 120 for i in range(30))
+    page = "---\ntitle: T\n---\n\n## Tips\n\n" + items
+    chunks = chunk_heading("p.md", page, embed_headings=False, max_chars=1000)
+    assert len(chunks) >= 4
+    assert all(len(c.text) <= 1000 for c in chunks)
+    assert all(c.text.startswith("1. Rule number") for c in chunks)
+
+
+def test_long_tables_split_into_row_groups_with_header_context():
+    """A long table is cut at row boundaries; later groups embed the header but cite only their rows."""
+    rows = "\n".join(f"| row{i} | " + "v" * 80 + " |" for i in range(40))
+    page = "---\ntitle: T\n---\n\n## Codes\n\n| Code | Meaning |\n|---|---|\n" + rows
+    chunks = chunk_heading("p.md", page, embed_headings=False, max_chars=1000)
+    assert len(chunks) >= 3
+    assert all(len(c.text) <= 1000 for c in chunks)
+    assert chunks[0].text.startswith("| Code | Meaning |")
+    assert chunks[1].text.startswith("| row")
+    assert chunks[1].embed_text.startswith("| Code | Meaning |\n|---|---|\n| row")
+    assert all(c.text.endswith("|") for c in chunks)

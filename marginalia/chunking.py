@@ -85,25 +85,64 @@ def _sections(body: str) -> Iterator[tuple[list[str], int, int]]:
         yield [t for _, t in stack], h.end(), end
 
 
-def _split_long(body: str, start: int, end: int, max_chars: int) -> Iterator[tuple[int, int]]:
-    """Split a span at paragraph breaks so no piece passes `max_chars`; a lone long paragraph stays whole."""
+_LIST_ITEM = re.compile(r"^(?:[-*+]|\d+[.)])\s", re.M)
+_TABLE_ROW = re.compile(r"^\|.*\|\s*$", re.M)
+
+
+def _blocks(span: str, max_chars: int) -> list[tuple[int, int, str]]:
+    """Blocks of a span as (start, end, context): paragraphs, list items, or groups of table rows.
+
+    A list is returned item by item. A table longer than `max_chars` is cut into row groups; each
+    group after the first carries the header rows as `context`, so the embedded text still says
+    what the columns mean while the cited text stays a verbatim slice of the page.
+    """
+    out: list[tuple[int, int, str]] = []
+    for p in re.finditer(r"[^\n]+(?:\n[^\n]+)*", span):
+        text = p.group(0)
+        items = [m.start() for m in _LIST_ITEM.finditer(text)]
+        rows = [m for m in _TABLE_ROW.finditer(text)]
+        if len(items) >= 2 and items[0] == 0:
+            bounds = items + [len(text)]
+            out.extend(
+                (p.start() + a, p.start() + b, "") for a, b in zip(bounds[:-1], bounds[1:], strict=True)
+            )
+        elif len(rows) >= 3 and rows[0].start() == 0 and len(text) > max_chars:
+            header = text[rows[0].start() : rows[1].end()]
+            group_start, context = rows[0].start(), ""
+            for r in rows[2:]:
+                if r.end() - group_start > max_chars and group_start < r.start():
+                    out.append((p.start() + group_start, p.start() + r.start(), context))
+                    group_start, context = r.start(), header
+            out.append((p.start() + group_start, p.end(), context))
+        else:
+            out.append((p.start(), p.end(), ""))
+    return out
+
+
+def _split_long(body: str, start: int, end: int, max_chars: int) -> Iterator[tuple[int, int, str]]:
+    """Split a span at paragraph, list-item and table-row breaks so no piece passes `max_chars`.
+
+    Yields (start, end, context). A lone block longer than `max_chars` stays whole: cutting a
+    sentence in half costs more than a long chunk does. The embedding model truncates at 512
+    tokens, so such a chunk is only found by its head; the index command counts how many there are.
+    """
     span = body[start:end]
     if len(span) <= max_chars:
-        yield start, end
+        yield start, end, ""
         return
-    paras = [m for m in re.finditer(r"[^\n]+(?:\n[^\n]+)*", span)]
     cur_s = cur_e = None
-    for p in paras:
-        s, e = start + p.start(), start + p.end()
+    cur_ctx = ""
+    for a, b, ctx in _blocks(span, max_chars):
+        s, e = start + a, start + b
         if cur_s is None:
-            cur_s, cur_e = s, e
-        elif e - cur_s <= max_chars:
+            cur_s, cur_e, cur_ctx = s, e, ctx
+        elif e - cur_s <= max_chars and not ctx:
             cur_e = e
         else:
-            yield cur_s, cur_e
-            cur_s, cur_e = s, e
+            yield cur_s, cur_e, cur_ctx
+            cur_s, cur_e, cur_ctx = s, e, ctx
     if cur_s is not None:
-        yield cur_s, cur_e
+        yield cur_s, cur_e, cur_ctx
 
 
 def chunk_heading(path: str, markdown: str, *, embed_headings: bool, max_chars: int = 2000) -> list[Chunk]:
@@ -112,12 +151,14 @@ def chunk_heading(path: str, markdown: str, *, embed_headings: bool, max_chars: 
     title, body = clean(markdown)
     out: list[Chunk] = []
     for stack, s0, e0 in _sections(body):
-        for s, e in _split_long(body, s0, e0, max_chars):
+        for s, e, ctx in _split_long(body, s0, e0, max_chars):
             text = body[s:e].strip()
             if len(text) < 40:
                 continue
             heading_path = " > ".join([title, *stack]) if title else " > ".join(stack)
-            embed_text = f"{heading_path}\n{text}" if embed_headings and heading_path else text
+            embed_text = f"{ctx}\n{text}" if ctx else text
+            if embed_headings and heading_path:
+                embed_text = f"{heading_path}\n{embed_text}"
             out.append(
                 Chunk(
                     _chunk_id(path, strategy, s, e),

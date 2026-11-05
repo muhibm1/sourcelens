@@ -24,7 +24,7 @@ from .embed import RERANK_MODEL, Embedder, Reranker
 from .eval import gold as gold_mod
 from .eval import metrics
 from .retrieve import STAGES, Retriever
-from .vectors import VectorIndex
+from .vectors import VectorCache, VectorIndex
 
 CORPUS = Path("corpus/handbook")
 INDEX = Path("index")
@@ -64,12 +64,18 @@ def cmd_index(args: argparse.Namespace) -> int:
         return _fail(f"database: {type(e).__name__}")
     t1 = time.perf_counter()
     emb = Embedder()
-    matrix = emb.passages([c.embed_text for c in chunks])
+    cache = VectorCache.load(args.index, emb.model)
+    new = cache.missing([c.embed_text for c in chunks])
+    if new:
+        cache.add(new, emb.passages(new))
+        cache.save(args.index)
+    matrix = cache.matrix_for([c.embed_text for c in chunks])
     VectorIndex([c.chunk_id for c in chunks], matrix, emb.model).save(args.index, args.strategy)
     t_embed = time.perf_counter() - t1
+    long = sum(1 for c in chunks if len(c.embed_text) > 2000)
     print(
-        f"{args.strategy}: {n} chunks from {manifest.files} files; chunking {t_chunk:.1f}s, "
-        f"embedding {t_embed:.1f}s ({n / max(t_embed, 1e-9):.0f} chunks/s)"
+        f"{args.strategy}: {n} chunks from {manifest.files} files ({long} over 2,000 chars); "
+        f"chunking {t_chunk:.1f}s, embedding {len(new)} new texts in {t_embed:.1f}s"
     )
     return 0
 
