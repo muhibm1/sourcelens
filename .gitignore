@@ -9,3 +9,4 @@ reports/*.json
 *.egg-info/
 build/
 dist/
+index-bge-base/
