@@ -47,9 +47,40 @@ was the first choice and would be the production choice at scale; it is not inst
 build environment, and the number an approximate index would be measured against is exactly the
 one this produces. Swapping the `VectorIndex` for a pgvector table is a contained change.
 
-**Local models only.** Embeddings are `BAAI/bge-small-en-v1.5` (384 dimensions) and the
-reranker is `BAAI/bge-reranker-base`, both run on CPU through ONNX. Nothing is sent anywhere.
-Retrieval evaluation therefore costs nothing to rerun.
+**Local models for retrieval.** Embeddings are `BAAI/bge-base-en-v1.5` (768 dimensions;
+`bge-small` until round three, when the larger model proved to be the one retrieval lever that
+moves recall on questions in the asker's words) and the reranker is `BAAI/bge-reranker-base`,
+both run on CPU through ONNX. Each embedding model gets its own `--index` directory, and the
+retriever reads the model name from the index, so the query is always embedded with the model
+that embedded the passages. Nothing is sent anywhere; retrieval evaluation costs nothing to rerun.
+
+**Two development sets, one held-out split.** `gold/dev.jsonl` was written by the person who
+had just read the pages and reuses their vocabulary. `gold/dev2.jsonl` rewrites every one of
+those questions the way a new hire types it, keeping the same answers, so the vocabulary effect
+is measured on its own (round three: recall@5 0.978 to 0.304 on the same index). Both steer
+changes. `gold/heldout.jsonl` is pinned by hash and scored once per frozen version. The pattern
+to carry to other corpora: write the dev set, then rewrite it in the asker's register before
+believing any number.
+
+**Fusion is a choice, not a default.** When the asker uses the page's words, BM25 carries
+half the dev-set recall and fusing it with dense is right. When the asker does not, BM25
+returns noise, and under reciprocal rank fusion that noise halves the rank of a passage only
+the dense arm found and pushes it past the reranker's cutoff. Weighting the arms does not give
+a middle path: at weight 2 the dense top 20 outvotes everything, which is dense-only by another
+name. So `--arms` is explicit, the default fuses both, and dense-only is the documented
+alternative for askers unfamiliar with the corpus. The twelve asker-language questions the best
+configuration still never retrieves are all vocabulary and are the reason the model step
+rewrites the question before retrieval.
+
+**The model step is one module behind one interface.** `answer.py` holds the only language
+model calls: rewrite the question into the handbook's register, then answer from numbered
+passages with `[n]` citations or refuse with one exact line. A `Provider` protocol separates the
+call from the logic; the real provider is the Anthropic SDK, the test provider is a fake, and a
+`ReplayProvider` records every reply so a rerun replays it for free and `--replay-only` never
+calls out. A run prints its estimated token count and price and stops before the first call
+unless `--yes` is passed, because the first rule of this project's budget is that spend is
+announced before it happens. Answer quality is scored by code against the gold anchors (did a
+cited passage quote the gold answer; did the traps get the refusal line), not by another model.
 
 **Two lexical arms, one fused.** Postgres `ts_rank_cd` was the first lexical arm and lost badly
 to BM25 over the same lexemes (`docs/retrieval-report.md`), so BM25 is what fusion uses and
@@ -79,9 +110,13 @@ the second, never the first.
 
 ## Planned, not built
 
-1. Cited answers with refusal, scored for correctness and faithfulness against the same gold
-   set, with the comparison of retrieval recall against answer quality.
-2. Freshness: re-fetch at a newer commit, re-index, and report which gold answers moved.
-3. Permission-aware retrieval (roles that see different subsets), and multi-hop questions, as
+1. Running the model step (built, estimated, not yet run) and reporting rewrite recall, correct
+   citations and refusals beside the retrieval numbers; then v0.2.0 and the second scoring of
+   the held-out split.
+2. Latency: the reranker is 99 percent of the 4.8 s per question on a CPU. Shorter passages for
+   the reranker, a smaller reranker gated by a confidence threshold, or a GPU are the routes.
+3. Answering with time: every chunk carries its commit date, and two gold answers did not exist
+   three months ago (`marginalia freshness`); surfacing "since when" in an answer is not built.
+4. Permission-aware retrieval (roles that see different subsets), and multi-hop questions, as
    later milestones on this harness.
-4. A second corpus, to show the harness is not tied to one dataset.
+5. A second corpus, to show the harness is not tied to one dataset.
