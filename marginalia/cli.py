@@ -295,7 +295,8 @@ def cmd_answer(args: argparse.Namespace) -> int:
                 query, c = ans.rewrite(provider, args.question)
                 ledger.add(c)
                 print(f"rewritten: {query}")
-            rows = [h.row | {"chunk_id": h.chunk_id} for h in r.search(query, k=args.k)]
+            hits = r.search(query, k=args.k, groups=parse_groups(args.as_groups))
+            rows = [h.row | {"chunk_id": h.chunk_id} for h in hits]
             a = ans.answer(provider, args.question, rows)
             if a.completion:
                 ledger.add(a.completion)
@@ -511,6 +512,7 @@ def main(argv: list[str] | None = None) -> int:
 
     an = sub.add_parser("answer", help="answer one question with citations (model call)")
     an.add_argument("question")
+    an.add_argument("--as", dest="as_groups", default=None, help="answer for an asker in these groups")
     _model_args(an)
     an.set_defaults(fn=cmd_answer)
 
