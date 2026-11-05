@@ -39,7 +39,7 @@ jobs:
         run: |
           python - <<'PY'
           import hashlib, json, pathlib
-          for f in ("gold/dev.jsonl", "gold/dev2.jsonl", "gold/heldout.jsonl"):
+          for f in ("gold/dev.jsonl", "gold/dev2.jsonl", "gold/multi.jsonl", "gold/heldout.jsonl"):
               rows = [json.loads(l) for l in pathlib.Path(f).read_text().splitlines() if l.strip()]
               ids = [r["id"] for r in rows]
               assert len(ids) == len(set(ids)), f"{f}: duplicate ids"

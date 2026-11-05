@@ -354,6 +354,32 @@ or legal passages. One dev2 question (`ppl-09`) drops out of the top five under 
 reranker reorders a smaller pool differently. The policy is simulated, since the handbook is
 public, and the evaluation measures the property rather than any real company's rules.
 
+## Multi-passage questions: coverage, not just recall
+
+Raw: `multi-base-headingplus-hybrid.json`, `multi-base-headingplus-dense.json`,
+`multi-base-fixed-hybrid.json`. The dev sets have one two-passage question; a question that
+needs two passages is where recall@k stops being the right number, because finding one of the
+two counts as a hit. `gold/multi.jsonl` holds fifteen such questions written in the asker's
+words, each with two anchors, two of them across different pages (promotion raise plus interim
+bonus; conference travel under the expense policy plus the learning fund's rule that travel is
+claimed separately). Coverage@5 is the share of a question's passages in the top five, averaged.
+
+| configuration (`bge-base`) | recall@5 | coverage@5 | both passages in the top 5 | MRR@10 |
+| --- | --- | --- | --- | --- |
+| heading+, bm25 + dense, reranked | 0.800 | 0.700 | 9 of 15 | 0.621 |
+| heading+, dense only, reranked | 0.867 | 0.700 | 9 of 15 | 0.630 |
+| fixed, bm25 + dense, reranked | 0.733 | 0.633 | 8 of 15 | 0.573 |
+
+Three readings. Nine of fifteen questions get both passages into the five the model would see;
+three get one, three get neither in the top five. The fused list is again worse than the dense
+arm alone at rank 3 (0.533 against 0.733 on `heading+`) for the reason given in round three, and
+the reranker closes the gap. The two cross-page questions are the hard ones: `m-10` (promotion
+raise and interim bonus) is at rank 23 after reranking and `m-05` (the learning fund's yearly cap
+and its approval tiers, two sections of one long page) at rank 36, because a single query carries
+both halves of the question and each passage answers only one half. That is the case for
+decomposing a question into two retrievals, which is the multi-hop milestone, and the baseline
+it will be measured against. The set is small; a one-question change is 0.067.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares

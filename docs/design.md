@@ -61,7 +61,9 @@ evaluation costs nothing to rerun.
 had just read the pages and reuses their vocabulary. `gold/dev2.jsonl` rewrites every one of
 those questions the way a new hire types it, keeping the same answers, so the vocabulary effect
 is measured on its own (round three: recall@5 0.978 to 0.304 on the same index). Both steer
-changes. `gold/heldout.jsonl` is pinned by hash and scored once per frozen version. The pattern
+changes. `gold/multi.jsonl` holds fifteen two-passage questions in the asker's words, scored by
+coverage@k rather than recall@k, so the multi-hop step has a baseline. `gold/heldout.jsonl` is
+pinned by hash and scored once per frozen version. The pattern
 to carry to other corpora: write the dev set, then rewrite it in the asker's register before
 believing any number.
 

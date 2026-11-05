@@ -49,6 +49,7 @@ answer numbers are a placeholder until the model step has run.
   vocabulary gap
 - 204 of 624 pages edited in three months; 2 gold answers did not exist three months ago
 - 0 passages leaked to a denied asker, across every retrieval stage, on 92 questions
+- 9 of 15 two-passage questions get both passages into the top five; the two that span pages do not
 
 ## Sections
 
