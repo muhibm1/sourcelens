@@ -22,34 +22,38 @@ sent to any service, and the whole evaluation reruns from a clean checkout in mi
 
 ## Results
 
-Measured on 2026-11-05 against 46 answerable hand-written questions (plus 5 traps) over the
-GitLab Handbook at commit `74bb2fbd`. "Recall@5" is the share of questions whose answering passage
-is among the five returned. Every number reproduces with `marginalia eval`; the raw runs are in
-[`docs/`](docs/) and the reasoning in [docs/retrieval-report.md](docs/retrieval-report.md).
+Two numbers, and the gap between them is the finding. On 46 development questions, the passage
+holding the answer is among the top five returned for 45 (recall@5 0.978). On 24 held-out
+questions written afterwards in a new hire's own words, not the handbook's, it is there for 13
+(recall@5 0.542). The system is strong when a question uses the page's vocabulary and weak when
+it does not, which is the case that matters. Measured 2026-11-05, GitLab Handbook at commit
+`74bb2fbd`; every number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the
+reasoning in [docs/retrieval-report.md](docs/retrieval-report.md).
 
-| configuration (chunker `fixed`) | recall@1 | recall@5 | recall@20 | MRR@10 | latency p50 |
-| --- | --- | --- | --- | --- | --- |
-| BM25 alone | 0.391 | 0.717 | 0.935 | 0.531 | 5 ms |
-| dense alone (`bge-small-en-v1.5`) | 0.283 | 0.522 | 0.804 | 0.393 | 25 ms |
-| BM25 + dense, fused | 0.413 | 0.804 | 0.978 | 0.573 | about 60 ms |
-| fused, then `bge-reranker-base` over the top 10 | 0.652 | 0.935 | 0.978 | 0.770 | 2.9 s |
-| fused, then `bge-reranker-base` over the top 20 | **0.652** | **0.978** | 0.978 | **0.791** | 5.7 s |
+| configuration (chunker `fixed`, `bge-reranker-base` over the top 20) | dev recall@5 | held-out recall@5 | dev recall@1 | latency p50 |
+| --- | --- | --- | --- | --- |
+| BM25 alone | 0.717 | 0.375 | 0.391 | 5 ms |
+| dense alone (`bge-small-en-v1.5`) | 0.522 | 0.292 | 0.283 | 25 ms |
+| BM25 + dense, fused | 0.804 | 0.542 | 0.413 | about 60 ms |
+| fused, then reranked | **0.978** | 0.542 | **0.652** | 5.7 s |
 
-Three things the measurement decided, each a surprise worth reading about in the report:
+What the measurement decided, each written up in the report:
 
-- Fixed 250-word windows beat heading-based chunks after reranking (0.978 against 0.848
-  recall@5). Part real (uniform passages with context suit the cross-encoder), part artefact
-  (overlapping windows give a sentence two chances), both explained there.
-- Postgres's own `ts_rank_cd` found the right passage within twenty for only half the questions.
-  BM25 over the same stemmed words found it for 94 percent. Fusing a weak arm with a strong one
-  made results worse; fusing BM25 with dense made them better.
-- The reranker is almost all of the top-five gain and all of the latency. Nine reranker
-  configurations were measured: nothing under a second beats fusion alone, truncating passages
+- The held-out loss is upstream: ten of the 24 answers never reach the reranker's pool, so no
+  reranker can recover them. Vocabulary mismatch between asker and page is the problem to work
+  on next, with a second dev set written in asker's language.
+- Fixed 250-word windows beat heading-based chunks on dev after reranking (0.978 against 0.848),
+  part real, part an artefact of overlap; on held-out the heading chunkers fuse better (0.583,
+  0.792 at 20) and the reranker hurts them.
+- Postgres's own `ts_rank_cd` found the right passage within twenty for only half the dev
+  questions; BM25 over the same stemmed words found it for 94 percent. Fusing a weak arm with a
+  strong one made results worse.
+- Nine reranker configurations: nothing under a second beats fusion alone, truncating passages
   to save time is a trap (recall@5 fell to 0.609), and `ms-marco-MiniLM-L-12-v2` is the one
-  middle point (0.913 in 2.3 s). Latency on a CPU is the open problem.
+  middle point (0.913 dev in 2.3 s). Latency on a CPU stays open.
 - A third of these pages were edited in three months (`marginalia freshness`), and two gold
-  answers did not exist in the handbook three months ago. The index carries the commit date on
-  every chunk; answering with it is not built yet.
+  answers did not exist three months ago. Every chunk carries its commit date; answering with
+  it is not built.
 
 Latency figures are from a four-core CPU container with no GPU.
 

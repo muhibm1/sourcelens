@@ -1,7 +1,8 @@
 # Design: measured retrieval over a public handbook
 
-Date: 2026-11-05. Status: increment 1 built (retrieval and its evaluation); answering, freshness
-and a second corpus are planned, not started.
+Date: 2026-11-05. Status: v0.1.0 tagged (retrieval, its evaluation, freshness, a frozen held-out
+split scored once). Answering and a second corpus are planned, not started. The held-out result
+(`docs/retrieval-report.md`) set the next increment's goal: vocabulary mismatch.
 
 ## What this is, in plain words
 

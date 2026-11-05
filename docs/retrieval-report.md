@@ -13,9 +13,12 @@ whatever the model does afterwards. So the first thing to know about any questio
 system is: for questions we know the answer to, how often does the right passage come back, and
 in which of the top five spots?
 
-On this corpus, with the best configuration measured so far, the right passage is in the top five
-for 45 of 46 answerable questions (recall@5 0.978) and in first place for 30 of them (recall@1
-0.652). Two findings decided that, and both were surprises worth recording:
+On the development questions, with the best configuration measured so far, the right passage is
+in the top five for 45 of 46 (recall@5 0.978) and in first place for 30. On a held-out set
+written afterwards in a new hire's own words, the same system finds it for 13 of 24 (recall@5
+0.542). The second number is the honest one, and the gap between them is this report's main
+finding: the system is good at questions that use the handbook's vocabulary and much weaker at
+questions that do not. Three earlier findings still stand:
 
 1. **Plain fixed-size windows beat heading-based chunks**, once a reranker is applied. The
    tutorial default won. The reason is partly real and partly an artefact of how the gold set
@@ -178,6 +181,51 @@ What this settles:
   split list item carries less context), or a dense model good enough to retire the reranker.
   Both are measurable with the harness as it stands; neither has been.
 
+## Held-out split, scored once for v0.1.0: the number that matters most
+
+`gold/heldout.jsonl` holds 28 questions (24 scored, 4 traps) written after the system was built,
+in the words a new hire would use rather than the page's own: "my kid was born last month" for
+the parental leave page, "the former-employees Slack channel" for `#gitlab-alumni`, "a rival's
+product" for the competitor guidelines. It is pinned by hash, the `eval` command refuses it
+without `--frozen <version>`, and it was scored exactly once, after `v0.1.0` was tagged. Raw:
+`heldout-v0.1.0.json`.
+
+| chunker | stage | r@1 | r@5 | r@10 | r@20 | MRR@10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixed | bm25 | 0.167 | 0.375 | 0.417 | 0.625 | 0.245 |
+| fixed | dense | 0.208 | 0.292 | 0.458 | 0.583 | 0.260 |
+| fixed | fused | 0.208 | 0.542 | 0.583 | 0.583 | 0.351 |
+| fixed | reranked (`bge-reranker-base`, 20) | 0.375 | 0.542 | 0.542 | 0.583 | 0.438 |
+| heading+ | bm25 | 0.125 | 0.375 | 0.458 | 0.625 | 0.239 |
+| heading+ | dense | 0.333 | 0.500 | 0.542 | 0.625 | 0.386 |
+| heading+ | fused | 0.292 | 0.583 | 0.708 | 0.792 | 0.408 |
+| heading+ | reranked (`bge-reranker-base`, 20) | 0.208 | 0.500 | 0.667 | 0.792 | 0.339 |
+
+**Recall@5 falls from 0.978 on the dev set to 0.542 on the held-out set.** That gap is the most
+important measurement in this report, and it would have stayed hidden without a split written
+in different words. Three things it says:
+
+1. **The dev set was easy because its author had just read the pages.** Its questions reuse the
+   handbook's vocabulary ("probation period", "referral bonus", "co-working day pass"), which is
+   exactly what lexical search and a small embedding model are good at. Real askers do not know
+   the page's words; that is why they are asking.
+2. **The loss is upstream, in recall, where the reranker cannot help.** On `fixed`, five of the
+   24 answers never enter either arm's top 20 (`h-04` Compass, `h-06` scorecards, `h-11` merge
+   requests before leaving, `h-14` writing in English, `h-20` the org chart), and five more sit
+   between rank 25 and 35 of the fused list. A reranker reorders what it is given; it cannot
+   summon a passage from rank 30.
+3. **The reranker's gain on dev did not transfer.** On `heading+` it made things worse: three
+   gold passages at fused rank 1 or 2 (`h-07`, `h-08`, `h-09`) were pushed to 9, 11 and 20.
+   Paired with question wording that no longer echoes the passage, the cross-encoder preferred
+   passages that sounded like the question over the one that answered it.
+
+The ceiling study on dev was right about the mechanics and wrong about the size of the problem.
+What to do next follows directly, and none of it needs a model call: write a second development
+set in asker's language (the held-out set stays frozen for scoring `v0.2.0`), then measure the
+levers that attack vocabulary mismatch at the retrieval stage, in this order: a larger embedding
+model (`bge-base`, `e5-base`), query expansion from the handbook's own glossary and page titles,
+and fusing a third arm over heading paths alone. Each is one `eval` run on a new dev set.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
@@ -211,6 +259,8 @@ and is pinned by hash once it exists.
 
 ## Decisions taken from this report
 
+0. Vocabulary mismatch is the problem to work on. A second dev set in asker's language comes
+   first; then a larger embedding model, query expansion and a heading-path arm, each measured.
 1. Fuse BM25 with dense; report `ts_rank_cd` but do not fuse it.
 2. Keep all three chunkers indexed; default to `fixed` for the answering increment, and keep
    measuring `heading+`, whose cited passages are cleaner to read and cite.
