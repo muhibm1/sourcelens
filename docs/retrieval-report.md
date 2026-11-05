@@ -226,6 +226,71 @@ levers that attack vocabulary mismatch at the retrieval stage, in this order: a 
 model (`bge-base`, `e5-base`), query expansion from the handbook's own glossary and page titles,
 and fusing a third arm over heading paths alone. Each is one `eval` run on a new dev set.
 
+## Round three: a second dev set in the asker's words, a larger embedder, weighted fusion
+
+The held-out result said the system fails when a question does not use the page's words. To work
+on that without touching the frozen held-out split, `gold/dev2.jsonl` takes the 51 dev questions
+and rewrites each one the way a new hire types it, keeping the same answer passages: "proof of
+purchase" for receipt, "move abroad and keep my job" for relocation, "hold it against me" for
+retaliation, "HR rules" for people policies. Same answers, different vocabulary, so any change in
+the numbers is the vocabulary alone. Every run below reranks with `bge-reranker-base` over 20.
+
+| embedder | chunker | arms fused | dev r@5 | dev2 r@5 | dev2 r@1 | dev2 dense r@20 | raw |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| bge-small | fixed | bm25 + dense | 0.978 | 0.304 | 0.152 | 0.543 | `dev2-small-fixed-hybrid.json` |
+| bge-small | fixed | bm25 + dense + headings | | 0.217 | 0.130 | 0.543 | run on 2026-11-05, `reports/` |
+| bge-small | fixed | dense only | | 0.348 | 0.174 | 0.543 | `reports/` |
+| bge-small | heading+ | bm25 + dense | 0.848 | 0.435 | 0.239 | 0.630 | `dev2-small-headingplus-hybrid.json` |
+| bge-small | heading+ | bm25 + dense + headings | | 0.413 | 0.217 | 0.630 | `dev2-small-headingplus-3arms.json` |
+| bge-small | heading+ | bm25 + dense, rerank 40 | | 0.391 | 0.239 | 0.630 | `dev2-small-headingplus-hybrid-k40.json` |
+| bge-small | heading+ | dense only | | 0.457 | 0.261 | 0.630 | `dev2-small-headingplus-dense.json` |
+| bge-base | fixed | bm25 + dense | 0.978 | 0.370 | 0.152 | 0.652 | `dev2-base-fixed-hybrid.json` |
+| bge-base | fixed | dense only | 0.826 | 0.413 | 0.196 | 0.652 | `dev2-base-fixed-dense.json` |
+| bge-base | fixed | bm25 + dense weighted 2 (or 3) | 0.826 | 0.413 | 0.196 | 0.652 | `dev2-base-fixed-dense-weight2.json` |
+| bge-base | heading+ | bm25 + dense | 0.804 | 0.478 | 0.217 | 0.739 | `dev2-base-headingplus-hybrid.json` |
+| bge-base | heading+ | dense only | 0.717 | **0.543** | 0.196 | **0.739** | `dev2-base-headingplus-dense.json` |
+
+Five findings.
+
+1. **The vocabulary alone takes recall@5 from 0.978 to 0.304.** Same passages, same index, same
+   reranker; only the wording changed. The held-out gap was not an artefact of who wrote the
+   questions. The dev2 set is harder than the held-out set (0.542) because every question was
+   deliberately written away from the page's words; real askers land somewhere between.
+2. **A keyword arm with nothing to find does active harm.** BM25 recall@20 is 0.196 on dev2
+   (`fixed`). In reciprocal rank fusion a passage only the dense arm found scores 1/(60+r) while
+   passages the BM25 arm also lists score twice, so the gold passage's rank roughly doubles:
+   `exp-02` dense 14, fused 27, past the reranker's cutoff of 20. Dropping BM25 lifts dev2 from
+   0.304 to 0.348 on `fixed` and 0.435 to 0.457 on `heading+`, and costs 0.15 on dev, where the
+   questions do use the page's words and BM25 earns its place. The third arm over heading paths
+   alone makes the same problem worse (0.217) and is withdrawn.
+3. **Weighting the arms is not a middle path.** `--arms bm25,dense:2` behaves exactly like dense
+   only, on both sets, and so does weight 3. With rank-based fusion a weight above about 1.5
+   lets the dense top 20 outvote everything; below it BM25 dominates. There is no setting that
+   keeps BM25's dev gains and dense's dev2 gains at the same time. Reranking a deeper pool (40)
+   recovers two more answers into the pool but the reranker places them worse (0.391 against
+   0.435), so the pool size is not the lever either.
+4. **A larger embedder is the one lever that moves the ceiling.** `bge-base-en-v1.5` (768
+   dimensions, about 110M parameters) lifts dense recall@20 on dev2 from 0.543 to 0.652 (`fixed`)
+   and 0.630 to 0.739 (`heading+`), and with it the best reranked recall@5 from 0.457 to 0.543.
+   Dense search stays at about 30 ms; the cost is index time (about 2.5 hours for two chunkers on
+   four CPU cores, with the vector cache making a re-index cheap) and 0.17 of dev recall@5 when
+   BM25 is dropped. `heading+` beats `fixed` under every dense-leaning configuration because a
+   heading-scoped chunk is closer to one idea than a 250-word window.
+5. **The twelve answers the best configuration never sees are all vocabulary.** On bge-base
+   `heading+`, 12 of 46 gold passages are outside the dense top 20 on dev2. Reading them: "the
+   original paperwork" for receipt, "put her dinner on my own claim" for expensing on behalf of a
+   manager, "move abroad" for relocation, "comments that make me uncomfortable" for harassment,
+   "reply to Slack in the evening" for working hours. No reranker, fusion weight or pool size
+   touches these; they need the query rewritten into the page's register before retrieval, or an
+   embedder trained on exactly this gap. Rewriting needs a language model call and is the first
+   step of this project that spends API credit; it is costed in the README's "not here yet".
+
+The configuration going forward is `bge-base` with `heading+` chunks and both arms fused (dev
+0.804, dev2 0.478, 4.8 s per question on CPU): it gives up 0.17 on dev against the v0.1.0 default
+to gain 0.17 on the questions people actually ask, and keeps BM25 for the questions that quote
+the page. Dense only is the alternative when the askers are known to be unfamiliar with the
+corpus. Nothing here was scored against the held-out split, which stays frozen until v0.2.0.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
@@ -259,8 +324,10 @@ and is pinned by hash once it exists.
 
 ## Decisions taken from this report
 
-0. Vocabulary mismatch is the problem to work on. A second dev set in asker's language comes
-   first; then a larger embedding model, query expansion and a heading-path arm, each measured.
+0. Vocabulary mismatch is the problem to work on. Measured in round three: the asker-language dev
+   set confirms it (0.978 to 0.304), a larger embedder is the only retrieval-side lever that moves
+   the ceiling, the heading-path arm and fusion weights do not, and the remaining misses need
+   query rewriting, which is the first step that calls a model.
 1. Fuse BM25 with dense; report `ts_rank_cd` but do not fuse it.
 2. Keep all three chunkers indexed; default to `fixed` for the answering increment, and keep
    measuring `heading+`, whose cited passages are cleaner to read and cite.

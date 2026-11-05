@@ -1,0 +1,641 @@
+{
+  "gold": "gold/dev2.jsonl",
+  "gold_sha256": "09a12255269985e3af83a0aa00d8bf9f01c491ec8926ae01d4ba807a41ef2f35",
+  "arm_k": 20,
+  "rerank_k": 40,
+  "frozen": null,
+  "arms": "bm25,dense",
+  "index": "index",
+  "strategies": {
+    "heading+": {
+      "questions": 46,
+      "traps": 5,
+      "stages": {
+        "fulltext": {
+          "recall@1": 0.0652,
+          "coverage@1": 0.0652,
+          "recall@3": 0.0652,
+          "coverage@3": 0.0652,
+          "recall@5": 0.087,
+          "coverage@5": 0.087,
+          "recall@10": 0.087,
+          "coverage@10": 0.087,
+          "recall@20": 0.1087,
+          "coverage@20": 0.1087,
+          "mrr@10": 0.0707,
+          "missed": [
+            "co-02",
+            "com-01",
+            "com-02",
+            "com-03",
+            "com-04",
+            "exp-01",
+            "exp-02",
+            "exp-03",
+            "exp-04",
+            "exp-05",
+            "exp-06",
+            "exp-07",
+            "exp-08",
+            "exp-09",
+            "exp-10",
+            "exp-11",
+            "hire-01",
+            "hire-02",
+            "leg-01",
+            "ppl-01",
+            "ppl-02",
+            "ppl-03",
+            "ppl-04",
+            "ppl-05",
+            "ppl-07",
+            "ppl-08",
+            "ppl-09",
+            "ppl-10",
+            "ppl-11",
+            "ppl-12",
+            "ppl-13",
+            "pto-01",
+            "pto-02",
+            "pto-03",
+            "sec-01",
+            "tr-01",
+            "tr-02",
+            "tr-03",
+            "tr-05",
+            "tr-06",
+            "tr-07"
+          ]
+        },
+        "bm25": {
+          "recall@1": 0.0217,
+          "coverage@1": 0.0217,
+          "recall@3": 0.1087,
+          "coverage@3": 0.1087,
+          "recall@5": 0.1304,
+          "coverage@5": 0.1304,
+          "recall@10": 0.2391,
+          "coverage@10": 0.2391,
+          "recall@20": 0.2609,
+          "coverage@20": 0.2609,
+          "mrr@10": 0.0828,
+          "missed": [
+            "card-01",
+            "card-02",
+            "co-02",
+            "com-01",
+            "com-02",
+            "com-03",
+            "com-04",
+            "exp-01",
+            "exp-02",
+            "exp-03",
+            "exp-04",
+            "exp-05",
+            "exp-08",
+            "exp-09",
+            "exp-11",
+            "ppl-01",
+            "ppl-02",
+            "ppl-03",
+            "ppl-04",
+            "ppl-05",
+            "ppl-06",
+            "ppl-08",
+            "ppl-09",
+            "ppl-10",
+            "ppl-11",
+            "ppl-12",
+            "ppl-13",
+            "pto-01",
+            "pto-02",
+            "pto-03",
+            "sec-01",
+            "tr-01",
+            "tr-05",
+            "tr-07"
+          ]
+        },
+        "dense": {
+          "recall@1": 0.1304,
+          "coverage@1": 0.1304,
+          "recall@3": 0.3043,
+          "coverage@3": 0.3043,
+          "recall@5": 0.3043,
+          "coverage@5": 0.3043,
+          "recall@10": 0.5,
+          "coverage@10": 0.5,
+          "recall@20": 0.6304,
+          "coverage@20": 0.6304,
+          "mrr@10": 0.2248,
+          "missed": [
+            "card-01",
+            "com-02",
+            "com-03",
+            "exp-04",
+            "exp-05",
+            "ppl-01",
+            "ppl-04",
+            "ppl-05",
+            "ppl-06",
+            "ppl-07",
+            "ppl-08",
+            "ppl-09",
+            "ppl-12",
+            "pto-01",
+            "sec-01",
+            "tr-03",
+            "tr-05"
+          ]
+        },
+        "fused": {
+          "recall@1": 0.1087,
+          "coverage@1": 0.1087,
+          "recall@3": 0.1739,
+          "coverage@3": 0.1739,
+          "recall@5": 0.3043,
+          "coverage@5": 0.3043,
+          "recall@10": 0.3696,
+          "coverage@10": 0.3696,
+          "recall@20": 0.5652,
+          "coverage@20": 0.5652,
+          "mrr@10": 0.1723,
+          "missed": [
+            "card-01",
+            "com-02",
+            "com-03",
+            "exp-04",
+            "exp-05",
+            "ppl-01",
+            "ppl-04",
+            "ppl-05",
+            "ppl-06",
+            "ppl-08",
+            "ppl-09",
+            "ppl-12",
+            "pto-01",
+            "sec-01",
+            "tr-05"
+          ]
+        },
+        "reranked": {
+          "recall@1": 0.2391,
+          "coverage@1": 0.2391,
+          "recall@3": 0.3043,
+          "coverage@3": 0.3043,
+          "recall@5": 0.3913,
+          "coverage@5": 0.3913,
+          "recall@10": 0.5435,
+          "coverage@10": 0.5435,
+          "recall@20": 0.6304,
+          "coverage@20": 0.6304,
+          "mrr@10": 0.3066,
+          "missed": [
+            "card-01",
+            "com-02",
+            "com-03",
+            "exp-04",
+            "exp-05",
+            "ppl-01",
+            "ppl-04",
+            "ppl-05",
+            "ppl-06",
+            "ppl-08",
+            "ppl-09",
+            "ppl-12",
+            "pto-01",
+            "sec-01",
+            "tr-05"
+          ]
+        }
+      },
+      "by_kind@5": {
+        "fulltext": {
+          "lookup": {
+            "n": 43,
+            "hit": 3,
+            "recall@5": 0.0698
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 1,
+            "recall@5": 0.5
+          }
+        },
+        "bm25": {
+          "lookup": {
+            "n": 43,
+            "hit": 6,
+            "recall@5": 0.1395
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 0,
+            "recall@5": 0.0
+          }
+        },
+        "dense": {
+          "lookup": {
+            "n": 43,
+            "hit": 12,
+            "recall@5": 0.2791
+          },
+          "multi": {
+            "n": 1,
+            "hit": 1,
+            "recall@5": 1.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 1,
+            "recall@5": 0.5
+          }
+        },
+        "fused": {
+          "lookup": {
+            "n": 43,
+            "hit": 13,
+            "recall@5": 0.3023
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 1,
+            "recall@5": 0.5
+          }
+        },
+        "reranked": {
+          "lookup": {
+            "n": 43,
+            "hit": 18,
+            "recall@5": 0.4186
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 0,
+            "recall@5": 0.0
+          }
+        }
+      },
+      "latency_ms": {
+        "p50": 26967.0,
+        "p95": 29794.2,
+        "max": 35190.3,
+        "by_stage_p50": {
+          "fulltext": 38.5,
+          "bm25": 7.4,
+          "dense": 44.4,
+          "rerank": 26882.1
+        }
+      },
+      "rerank": {
+        "model": "BAAI/bge-reranker-base",
+        "k": 40,
+        "chars": null
+      },
+      "per_question": {
+        "exp-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 3,
+          "fused": 6,
+          "reranked": 1
+        },
+        "exp-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 14,
+          "fused": 27,
+          "reranked": 1
+        },
+        "exp-03": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 20,
+          "fused": 39,
+          "reranked": 10
+        },
+        "exp-04": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "exp-05": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "exp-06": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": 2,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-07": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 2
+        },
+        "exp-08": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 2,
+          "fused": 5,
+          "reranked": 1
+        },
+        "exp-09": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 16,
+          "fused": 29,
+          "reranked": 11
+        },
+        "exp-10": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": 7,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-11": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 3,
+          "fused": 6,
+          "reranked": 8
+        },
+        "card-01": {
+          "fulltext": 1,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "card-02": {
+          "fulltext": 1,
+          "bm25": null,
+          "dense": 10,
+          "fused": 19,
+          "reranked": 8
+        },
+        "pto-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "pto-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 9,
+          "fused": 16,
+          "reranked": 5
+        },
+        "pto-03": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 1,
+          "fused": 4,
+          "reranked": 1
+        },
+        "ppl-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 10,
+          "fused": 20,
+          "reranked": 4
+        },
+        "ppl-03": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 3,
+          "fused": 5,
+          "reranked": 1
+        },
+        "ppl-04": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-05": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-06": {
+          "fulltext": 4,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-07": {
+          "fulltext": null,
+          "bm25": 4,
+          "dense": null,
+          "fused": 8,
+          "reranked": 5
+        },
+        "ppl-08": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-09": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-10": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 1,
+          "fused": 2,
+          "reranked": 9
+        },
+        "ppl-11": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 9,
+          "fused": 16,
+          "reranked": 13
+        },
+        "ppl-12": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-13": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 3,
+          "fused": 5,
+          "reranked": 2
+        },
+        "tr-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 6,
+          "fused": 14,
+          "reranked": 6
+        },
+        "tr-02": {
+          "fulltext": null,
+          "bm25": 8,
+          "dense": 6,
+          "fused": 5,
+          "reranked": 3
+        },
+        "tr-03": {
+          "fulltext": null,
+          "bm25": 6,
+          "dense": null,
+          "fused": 12,
+          "reranked": 20
+        },
+        "tr-04": {
+          "fulltext": 11,
+          "bm25": 6,
+          "dense": 1,
+          "fused": 3,
+          "reranked": 1
+        },
+        "tr-05": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "tr-06": {
+          "fulltext": null,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "tr-07": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 17,
+          "fused": 32,
+          "reranked": 29
+        },
+        "com-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 6,
+          "fused": 12,
+          "reranked": 27
+        },
+        "com-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "com-03": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "com-04": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 12,
+          "fused": 23,
+          "reranked": 15
+        },
+        "co-01": {
+          "fulltext": 1,
+          "bm25": 10,
+          "dense": 3,
+          "fused": 3,
+          "reranked": 10
+        },
+        "co-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 11,
+          "fused": 19,
+          "reranked": 4
+        },
+        "leg-01": {
+          "fulltext": null,
+          "bm25": 3,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "sec-01": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "hire-01": {
+          "fulltext": null,
+          "bm25": 6,
+          "dense": 9,
+          "fused": 12,
+          "reranked": 1
+        },
+        "hire-02": {
+          "fulltext": null,
+          "bm25": 16,
+          "dense": 2,
+          "fused": 4,
+          "reranked": 7
+        }
+      }
+    }
+  }
+}

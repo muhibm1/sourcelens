@@ -11,7 +11,7 @@ from collections.abc import Iterable, Sequence
 
 import numpy as np
 
-EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+EMBED_MODEL = "BAAI/bge-base-en-v1.5"  # bge-small until round three; see docs/retrieval-report.md
 RERANK_MODEL = "BAAI/bge-reranker-base"
 
 

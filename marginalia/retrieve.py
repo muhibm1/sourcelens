@@ -56,12 +56,15 @@ def _lap(t0: float) -> float:
     return (time.perf_counter() - t0) * 1000
 
 
-def rrf(rankings: list[list[str]], k: int = RRF_K) -> list[tuple[str, float]]:
-    """Fuse ranked id lists; ties broken by id so results are reproducible."""
+def rrf(
+    rankings: list[list[str]], k: int = RRF_K, weights: list[float] | None = None
+) -> list[tuple[str, float]]:
+    """Fuse ranked id lists, each arm's share scaled by its weight; ties broken by id."""
+    weights = weights or [1.0] * len(rankings)
     scores: dict[str, float] = {}
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights, strict=True):
         for rank, cid in enumerate(ranking, start=1):
-            scores[cid] = scores.get(cid, 0.0) + 1.0 / (k + rank)
+            scores[cid] = scores.get(cid, 0.0) + weight / (k + rank)
     return sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
@@ -86,7 +89,9 @@ class Retriever:
         self._rerank_on = reranker is not None
         self.rerank_chars = rerank_chars
         self.bm25 = BM25.from_store(con, strategy)
-        self.arms = tuple(a.strip() for a in arms.split(",") if a.strip())
+        parsed = [a.strip().split(":") for a in arms.split(",") if a.strip()]
+        self.arms = tuple(a[0] for a in parsed)
+        self.weights = [float(a[1]) if len(a) > 1 else 1.0 for a in parsed]
         self.headings = (
             BM25.from_store(con, strategy, column="heading_path") if "headings" in self.arms else None
         )
@@ -108,7 +113,7 @@ class Retriever:
             t = time.perf_counter()
             out["headings"] = [cid for cid, _ in self.headings.search(lexemes(self.con, question), arm_k)]
             self.timings["headings"] = _lap(t)
-        fused = [cid for cid, _ in rrf([out[a] for a in self.arms])]
+        fused = [cid for cid, _ in rrf([out[a] for a in self.arms], weights=self.weights)]
         out["fused"] = fused
         if self._rerank_on and fused:
             t = time.perf_counter()

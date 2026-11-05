@@ -290,7 +290,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     e.add_argument("--no-rerank", action="store_true")
     e.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
-    e.add_argument("--arms", default="bm25,dense", help="comma-separated arms to fuse: bm25, dense, headings")
+    e.add_argument(
+        "--arms",
+        default="bm25,dense",
+        help="comma-separated arms to fuse, each with an optional weight: bm25, dense:2, headings",
+    )
     e.set_defaults(fn=cmd_eval)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")

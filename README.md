@@ -22,26 +22,37 @@ sent to any service, and the whole evaluation reruns from a clean checkout in mi
 
 ## Results
 
-Two numbers, and the gap between them is the finding. On 46 development questions, the passage
-holding the answer is among the top five returned for 45 (recall@5 0.978). On 24 held-out
-questions written afterwards in a new hire's own words, not the handbook's, it is there for 13
-(recall@5 0.542). The system is strong when a question uses the page's vocabulary and weak when
-it does not, which is the case that matters. Measured 2026-11-05, GitLab Handbook at commit
-`74bb2fbd`; every number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the
-reasoning in [docs/retrieval-report.md](docs/retrieval-report.md).
+Three numbers, and the gaps between them are the finding. On 46 development questions, the
+passage holding the answer is among the top five returned for 45 (recall@5 0.978). On the same
+46 questions rewritten in a new hire's own words, with the same answers, it is there for 14
+(0.304). On 24 held-out questions written afterwards and scored once, it is there for 13 (0.542).
+The system is strong when a question uses the page's vocabulary and weak when it does not, which
+is the case that matters. A larger embedding model moves the asker-language number to 0.543 and
+costs 0.17 on the easy set. Measured 2026-11-05, GitLab Handbook at commit `74bb2fbd`; every
+number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the reasoning in
+[docs/retrieval-report.md](docs/retrieval-report.md).
 
-| configuration (chunker `fixed`, `bge-reranker-base` over the top 20) | dev recall@5 | held-out recall@5 | dev recall@1 | latency p50 |
+| configuration (`bge-reranker-base` over the top 20) | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
 | --- | --- | --- | --- | --- |
-| BM25 alone | 0.717 | 0.375 | 0.391 | 5 ms |
-| dense alone (`bge-small-en-v1.5`) | 0.522 | 0.292 | 0.283 | 25 ms |
-| BM25 + dense, fused | 0.804 | 0.542 | 0.413 | about 60 ms |
-| fused, then reranked | **0.978** | 0.542 | **0.652** | 5.7 s |
+| `fixed` chunks, `bge-small`, BM25 alone | 0.717 | 0.109 | 0.375 | 5 ms |
+| `fixed`, `bge-small`, dense alone, no rerank | 0.522 | 0.196 | 0.292 | 25 ms |
+| `fixed`, `bge-small`, BM25 + dense fused, no rerank | 0.804 | 0.152 | 0.542 | about 60 ms |
+| `fixed`, `bge-small`, fused, reranked (v0.1.0 default) | **0.978** | 0.304 | 0.542 | 5.7 s |
+| `heading+`, `bge-base`, fused, reranked (current default) | 0.804 | 0.478 | not scored | 4.8 s |
+| `heading+`, `bge-base`, dense only, reranked | 0.717 | **0.543** | not scored | 4.8 s |
+
+The held-out column is scored once per frozen version and stays at v0.1.0 until v0.2.0.
 
 What the measurement decided, each written up in the report:
 
 - The held-out loss is upstream: ten of the 24 answers never reach the reranker's pool, so no
-  reranker can recover them. Vocabulary mismatch between asker and page is the problem to work
-  on next, with a second dev set written in asker's language.
+  reranker can recover them. A second dev set that rewrites every dev question in asker's words
+  (same answers) confirms the cause: vocabulary alone takes recall@5 from 0.978 to 0.304.
+- A keyword arm with nothing to find does harm: fusing BM25 halves the rank of passages only the
+  dense arm found, pushing them past the reranker. Weighting the arms is not a middle path, and
+  a third arm over heading paths makes it worse. A larger embedder (`bge-base`) is the one lever
+  that lifts the ceiling, 0.63 to 0.74 recall@20 on asker-language questions. The twelve answers
+  it still never sees need the query rewritten into the page's register, which is a model call.
 - Fixed 250-word windows beat heading-based chunks on dev after reranking (0.978 against 0.848),
   part real, part an artefact of overlap; on held-out the heading chunkers fuse better (0.583,
   0.792 at 20) and the reranker hurts them.
@@ -67,7 +78,7 @@ Latency figures are from a four-core CPU container with no GPU.
    Front matter, Hugo shortcodes and comments are stripped first. Chunk ids are hashes of
    path, strategy and span, so the same corpus always gives the same ids.
 3. **Store.** Chunks and their provenance go to Postgres with a generated full-text index.
-   Dense vectors (`BAAI/bge-small-en-v1.5`, 384 dimensions) go to an exact-search matrix on
+   Dense vectors (`BAAI/bge-base-en-v1.5`, 768 dimensions; `bge-small` before round three) go to an exact-search matrix on
    disk; at this scale exact search takes milliseconds and has no approximate-index recall loss.
 4. **Retrieve.** Full-text and dense arms each return 20 candidates; reciprocal rank fusion
    merges them; a cross-encoder (`BAAI/bge-reranker-base`) rescores the top 20. Every hit keeps
@@ -88,7 +99,8 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 createdb marginalia                              # any Postgres 14+; MARGINALIA_DATABASE_URL overrides
 marginalia fetch --commit 74bb2fbdef354f57211295638ac65cfae7c767f8
-marginalia index --strategy heading+             # also: heading, fixed
+marginalia index --strategy heading+             # also: heading, fixed; --embed-model picks another fastembed model
+marginalia eval --gold gold/dev2.jsonl --arms dense   # asker-language set; arms: bm25, dense[:weight], headings
 marginalia check-gold --gold gold/dev.jsonl      # every quote still present at this commit
 marginalia eval --gold gold/dev.jsonl            # per-stage table and reports/<gold>-<time>.json
 marginalia search "how much notice do I give before taking time off?"
@@ -97,15 +109,17 @@ marginalia search "how much notice do I give before taking time off?"
 Tests: `pytest -q` (the Postgres test runs only when `MARGINALIA_TEST_DATABASE_URL` is set).
 Lint: `ruff check . && ruff format --check .`.
 
-Indexing embeds every chunk once (about 7 chunks a second on four CPU cores; 8,000 chunks is
-about 18 minutes). Vectors are cached by text, so re-chunking re-embeds only what changed.
+Indexing embeds every chunk once (about 7 chunks a second with `bge-small` on four CPU cores,
+about a third of that with `bge-base`). Vectors are cached by text, so re-chunking re-embeds only what changed.
 
 Exit codes: `eval` exits 0 when it ran, whatever the numbers; 1 when it could not run (no
 corpus, unsound gold set, unreachable database); 2 for a usage error.
 
 ## What is not here yet
 
-Answering (a model writing a cited answer or refusing), freshness (re-index at a newer commit
-and show which answers moved), a held-out question split, permission-aware retrieval and a
-second corpus are planned and listed in [docs/design.md](docs/design.md). None of the numbers
-above say anything about answer quality yet; they say whether the right passage was found.
+Query rewriting and answering are the next increment and the first that calls a language model:
+rewrite the asker's question into the handbook's register before retrieval, then write a cited
+answer from the top passages or refuse when none holds one (the five trap questions in each set
+exist for that). Latency on a CPU, permission-aware retrieval and a second corpus follow, listed
+in [docs/design.md](docs/design.md). None of the numbers above say anything about answer quality
+yet; they say whether the right passage was found.

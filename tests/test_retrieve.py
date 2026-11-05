@@ -14,6 +14,12 @@ def test_rrf_rewards_agreement_and_keeps_singletons():
     assert set(ids) == {"a", "b", "c", "d"}
 
 
+def test_rrf_weights_let_one_arm_outvote_another():
+    """With the dense arm weighted 3, its first pick beats a chunk two unweighted arms agree on."""
+    fused = rrf([["a", "b"], ["b", "c"], ["d"]], weights=[1.0, 1.0, 3.0])
+    assert [cid for cid, _ in fused][0] == "d"
+
+
 def test_rrf_ties_break_by_id():
     """Equal scores come out in id order so runs are reproducible."""
     fused = rrf([["z", "y"], ["y", "z"]])
