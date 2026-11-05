@@ -50,6 +50,11 @@ one this produces. Swapping the `VectorIndex` for a pgvector table is a containe
 reranker is `BAAI/bge-reranker-base`, both run on CPU through ONNX. Nothing is sent anywhere.
 Retrieval evaluation therefore costs nothing to rerun.
 
+**Two lexical arms, one fused.** Postgres `ts_rank_cd` was the first lexical arm and lost badly
+to BM25 over the same lexemes (`docs/retrieval-report.md`), so BM25 is what fusion uses and
+`ts_rank_cd` is reported for comparison. BM25 is computed in Python from the lexemes Postgres
+produces (`tsvector_to_array`), so both arms stem and stop-filter identically.
+
 **Fusion by reciprocal rank.** Each arm returns its top 20; a chunk scores 1 / (60 + rank)
 per arm it appears in. Scores from a full-text ranker and a cosine similarity are not on one
 scale, so ranks are fused, not scores.

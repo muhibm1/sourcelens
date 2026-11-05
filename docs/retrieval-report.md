@@ -1,0 +1,162 @@
+# Retrieval report: where the right passage is found, and where it is lost
+
+Date: 2026-11-05. Corpus: GitLab Handbook at commit `74bb2fbd` (2026-11-04), eleven people, finance
+and company sections, 624 pages. Gold set: `gold/dev.jsonl`, 51 questions (46 scored, 5 traps),
+sha256 `921dabb4…`. Every run here reproduces with `marginalia eval --gold gold/dev.jsonl` on a clean
+checkout; the raw JSON of each run is beside this file.
+
+## The plain version
+
+Retrieval is the step where a question is turned into the handful of passages a model will read.
+If the passage that holds the answer is not among them, the answer will be wrong or made up,
+whatever the model does afterwards. So the first thing to know about any question-answering
+system is: for questions we know the answer to, how often does the right passage come back, and
+in which of the top five spots?
+
+On this corpus, with the best configuration measured so far, the right passage is in the top five
+for 45 of 46 answerable questions (recall@5 0.978) and in first place for 30 of them (recall@1
+0.652). Two findings decided that, and both were surprises worth recording:
+
+1. **Plain fixed-size windows beat heading-based chunks**, once a reranker is applied. The
+   tutorial default won. The reason is partly real and partly an artefact of how the gold set
+   counts a hit; both are explained below.
+2. **Postgres's built-in full-text ranking is not good enough on its own.** It found the right
+   passage within twenty candidates for only half the questions. A BM25 ranking over the very
+   same stemmed words found it for over nine in ten. The dense (meaning-based) arm and BM25
+   together, fused, lose almost nothing.
+
+Latency is the open problem: about six seconds a question in this run, nearly all of it the
+reranker on a four-core CPU with no GPU. The retrieval arms themselves take tens of milliseconds.
+A smaller reranker over fewer candidates is measured in the next section.
+
+## Terms, once
+
+- **Chunk**: a passage the index stores and returns. Pages are cut into chunks three ways:
+  `fixed` (250-word windows, 50 words of overlap), `heading` (one chunk per heading section,
+  long ones split at paragraphs, list items and table rows), `heading+` (same cuts; the heading
+  path is added to the text that is embedded, not to the text that is cited).
+- **Arm**: one way of ranking chunks for a question. `fulltext` is Postgres `ts_rank_cd`;
+  `bm25` is Okapi BM25 over the same Postgres lexemes; `dense` is cosine similarity of
+  `bge-small-en-v1.5` embeddings, searched exactly.
+- **Fused**: the `bm25` and `dense` top-20 lists merged by reciprocal rank (1 / (60 + rank)).
+- **Reranked**: the fused top 20 rescored by a cross-encoder (`bge-reranker-base`) that reads
+  question and passage together.
+- **recall@k**: share of questions with a gold passage in the top k. **coverage@k**: share of
+  each question's gold passages found (differs from recall only for multi-passage questions).
+  **MRR@10**: average of 1 / rank of the first gold passage, zero if past ten.
+
+## Run 3: chunker v2, three chunkers, `bge-reranker-base` over the top 20
+
+Chunker v2 splits long numbered lists at items and long tables at rows (the header rows are
+embedded with each row group so the columns keep their meaning). It was prompted by run 1, where
+a 4,656-character list on the communication page held two gold passages that the embedding model
+never saw: `bge-small` reads 512 tokens, about 2,000 characters, and ignores the rest.
+
+| chunker | stage | r@1 | r@3 | r@5 | r@10 | r@20 | MRR@10 | missed at 20 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fixed | fulltext | 0.196 | 0.283 | 0.326 | 0.457 | 0.587 | 0.259 | 19 |
+| fixed | bm25 | 0.391 | 0.674 | 0.717 | 0.826 | 0.935 | 0.531 | 3 |
+| fixed | dense | 0.283 | 0.435 | 0.522 | 0.696 | 0.804 | 0.393 | 9 |
+| fixed | fused | 0.413 | 0.652 | 0.804 | 0.935 | 0.978 | 0.573 | 1 |
+| **fixed** | **reranked** | **0.652** | **0.913** | **0.978** | 0.978 | 0.978 | **0.791** | 1 |
+| heading | fulltext | 0.152 | 0.217 | 0.326 | 0.391 | 0.478 | 0.220 | 24 |
+| heading | bm25 | 0.239 | 0.435 | 0.565 | 0.696 | 0.913 | 0.369 | 4 |
+| heading | dense | 0.304 | 0.630 | 0.696 | 0.826 | 0.848 | 0.478 | 7 |
+| heading | fused | 0.457 | 0.717 | 0.848 | 0.935 | 0.957 | 0.613 | 1 |
+| heading | reranked | 0.543 | 0.783 | 0.826 | 0.913 | 0.957 | 0.686 | 1 |
+| heading+ | fulltext | 0.152 | 0.217 | 0.326 | 0.391 | 0.500 | 0.219 | 23 |
+| heading+ | bm25 | 0.239 | 0.435 | 0.565 | 0.696 | 0.913 | 0.369 | 4 |
+| heading+ | dense | 0.348 | 0.674 | 0.783 | 0.826 | 0.870 | 0.516 | 6 |
+| heading+ | fused | 0.435 | 0.674 | 0.804 | 0.891 | 0.957 | 0.579 | 1 |
+| heading+ | reranked | 0.543 | 0.804 | 0.848 | 0.913 | 0.957 | 0.689 | 1 |
+
+Raw: `run-v2-bge-reranker-base-k20.json`. Latency p50 about 5.7 s per question for every chunker,
+on four CPU cores with the embedding of the three chunk sets finished (no other load).
+
+### Reading it
+
+**The ceiling is high.** With BM25 and dense fused, 45 of 46 questions have a gold passage in the
+top 20 for every chunker. The one that never arrives (`ppl-05`, "who do I report harassment to")
+is a sentence inside the anti-harassment policy's introduction that both arms rank below
+twenty other passages about reporting and harassment; no reranker can recover a passage that is
+not in its pool. The loss that remains is therefore almost entirely the cut from 20 to 5, and
+that is the reranker's job.
+
+**Fixed windows win after reranking, for two reasons.** The real one: windows are uniform in
+size and carry surrounding context, so the cross-encoder sees the sentence and its neighbours,
+while a heading chunk can be a lone paragraph or a sliver of a split list. The artefact: fixed
+windows overlap by 50 words, so most sentences live in two chunks and have two chances to land in
+the top five. Coverage@5 for `fixed` (0.967) sits below its recall@5 (0.978) for exactly this
+reason on the multi-passage question. A gold rule that credits a passage once per question,
+whichever chunk carries it, is already in place (`matches` returns per-answer hits), but a fair
+comparison of chunkers should also report hits per distinct answer, which this one does.
+
+**Heading-path embedding (`heading+`) helps the dense arm and nothing else.** Dense recall@5
+goes from 0.696 to 0.783 by adding the heading path to what is embedded. BM25 is unchanged
+because the heading path was already in the full-text index for both. After fusion and reranking
+the two heading chunkers end within one question of each other.
+
+**Postgres `ts_rank_cd` is a poor lexical arm on its own.** It misses 19 to 24 questions at depth
+20 where BM25 over the same lexemes misses 3 or 4. `ts_rank_cd` rewards cover density and does
+not discount words that appear in most chunks ("team", "GitLab", "members") or long chunks that
+simply contain more words. It stays in the report as the comparison; it is not fused.
+
+**The reranker is the whole latency budget and most of the top-five gain.** Fusion alone puts
+the right passage in the top five for 80 to 85 percent of questions; the reranker takes `fixed`
+to 98 percent and lifts first-place hits from 19 to 30 of 46. It also costs roughly five seconds
+a question on this CPU. That trade is the next thing to measure, below.
+
+## Run 1 and run 2: chunker v1, `heading+` only (kept for the record)
+
+Before lists and tables were split: recall@5 after reranking 0.761 (run 1, rerank 20; run 2,
+rerank 10, same 0.761; raw `run-v1-rerank20.json`, `run-v1-rerank10.json`). Run 1 had no BM25
+arm: fusing the dense arm with `ts_rank_cd` alone *lowered* recall@5 from 0.739 (dense) to 0.609
+(fused), because a weak arm's votes dilute a strong one's. Adding BM25 and fusing with it instead
+took fused recall@20 to 0.913. Chunker v2 then moved `heading+` reranked recall@5 from 0.761 to
+0.848 on the same questions.
+
+## Run 4: a small reranker over the top 10
+
+Two cheaper configurations against run 3's `fixed` + `bge-reranker-base` over 20 (recall@5
+0.978, recall@1 0.652, about 5.7 s a question):
+
+| configuration | r@1 | r@3 | r@5 | r@10 | MRR@10 | p50 latency | raw |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| fused only, no reranker | 0.413 | 0.652 | 0.804 | 0.935 | 0.573 | about 60 ms | run 3 |
+| `ms-marco-MiniLM-L-6-v2` over top 10 | 0.457 | 0.630 | 0.826 | 0.935 | 0.602 | 0.64 s | `run-v2-minilm-k10.json` |
+| `bge-reranker-base` over top 10 | 0.652 | 0.870 | 0.935 | 0.935 | 0.770 | 2.9 s | `run-v2-bge-reranker-base-k10.json` |
+| `bge-reranker-base` over top 20 | 0.652 | 0.913 | 0.978 | 0.978 | 0.791 | 5.7 s | `run-v2-bge-reranker-base-k20.json` |
+
+Per stage, measured on `fixed` with no reranker (p50 over the 46 questions; four CPU cores):
+Postgres full-text 32 to 36 ms, BM25 4 to 5 ms, dense (query embedding plus exact search over
+5,124 vectors) 18 to 29 ms. Start-up, which builds the BM25 index from Postgres and loads the
+embedding model, is about 2 s and happens once.
+
+Reading it: the small reranker is ten times faster and adds almost nothing; on `heading` and
+`heading+` it made the top five slightly *worse* than fusion alone. The base reranker is where
+the quality is, and its cost is linear in the number of passages it reads: halving the pool
+halves the time and gives up two of the forty-six questions at rank five. Nothing here is
+milliseconds-fast with a reranker on a CPU. The routes to a fast system that keeps the gain are
+known and unmeasured: a GPU or an ONNX int8 build of the reranker, reranking fewer and shorter
+passages (the `heading` chunkers are shorter than `fixed` windows and should rerank faster), or
+a dense model strong enough to need no reranker. Those are the next experiments, in that order.
+
+## What the gold set is, and what it is not
+
+Fifty-one questions written by one person in one sitting against pages he had just read. That
+makes them realistic in form (they are the questions a new hire asks) and easy in one respect:
+the author knew which page held the answer, and the questions use the page's own vocabulary more
+often than a real asker would. Five traps have no answer in the fetched sections; retrieval is
+not scored on them (there is nothing to find), and they become meaningful when answering is
+built, where the right output is a refusal. One question is multi-passage and two depend on a
+date. A held-out split written later, from questions other people ask, is the honest next step
+and is pinned by hash once it exists.
+
+## Decisions taken from this report
+
+1. Fuse BM25 with dense; report `ts_rank_cd` but do not fuse it.
+2. Keep all three chunkers indexed; default to `fixed` for the answering increment, and keep
+   measuring `heading+`, whose cited passages are cleaner to read and cite.
+3. Latency is the first thing to fix before any of this is served to a person: the base reranker
+   over 10 to 20 passages is 3 to 6 s on a CPU, and the small reranker that is fast enough adds
+   nothing.
