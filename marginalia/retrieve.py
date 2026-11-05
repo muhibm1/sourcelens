@@ -72,6 +72,7 @@ class Retriever:
         index_root: Path,
         embedder: Embedder | None = None,
         reranker: Reranker | None = None,
+        rerank_chars: int | None = None,
     ):
         self.con = con
         self.strategy = strategy
@@ -79,6 +80,7 @@ class Retriever:
         self.embedder = embedder or Embedder(self.vectors.model)
         self._reranker = reranker
         self._rerank_on = reranker is not None
+        self.rerank_chars = rerank_chars
         self.bm25 = BM25.from_store(con, strategy)
         self.timings: dict[str, float] = {}
 
@@ -99,7 +101,10 @@ class Retriever:
             t = time.perf_counter()
             head = fused[:rerank_k]
             rows = store.fetch_chunks(self.con, head)
-            scores = self._reranker.score(question, [rows[c]["text"] for c in head])
+            texts = [
+                rows[c]["text"][: self.rerank_chars] if self.rerank_chars else rows[c]["text"] for c in head
+            ]
+            scores = self._reranker.score(question, texts)
             order = sorted(zip(head, scores, strict=True), key=lambda p: (-p[1], p[0]))
             out["reranked"] = [cid for cid, _ in order] + fused[rerank_k:]
             self.timings["rerank"] = _lap(t)

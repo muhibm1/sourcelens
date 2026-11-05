@@ -148,7 +148,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
                 if store.count(con, strategy) == 0:
                     print(f"skip {strategy}: not indexed")
                     continue
-                r = Retriever(con, strategy, args.index, reranker=reranker)
+                r = Retriever(con, strategy, args.index, reranker=reranker, rerank_chars=args.rerank_chars)
                 results, lat = [], []
                 stage_ms: dict[str, list[float]] = {}
                 for item in items:
@@ -170,7 +170,11 @@ def cmd_eval(args: argparse.Namespace) -> int:
                     "max": round(lat[-1], 1),
                     "by_stage_p50": {n: round(sorted(v)[len(v) // 2], 1) for n, v in stage_ms.items()},
                 }
-                summary["rerank"] = {"model": reranker.model if reranker else None, "k": args.rerank_k}
+                summary["rerank"] = {
+                    "model": reranker.model if reranker else None,
+                    "k": args.rerank_k,
+                    "chars": args.rerank_chars,
+                }
                 summary["per_question"] = {
                     res.item.id: {s: res.first(s) for s in stages}
                     for res in results
@@ -245,6 +249,9 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--arm-k", type=int, default=20)
     e.add_argument("--rerank-k", type=int, default=20)
     e.add_argument("--rerank-model", default=RERANK_MODEL)
+    e.add_argument(
+        "--rerank-chars", type=int, default=None, help="pass only the first N characters of a passage"
+    )
     e.add_argument("--no-rerank", action="store_true")
     e.set_defaults(fn=cmd_eval)
 
