@@ -141,6 +141,26 @@ known and unmeasured: a GPU or an ONNX int8 build of the reranker, reranking few
 passages (the `heading` chunkers are shorter than `fixed` windows and should rerank faster), or
 a dense model strong enough to need no reranker. Those are the next experiments, in that order.
 
+## Freshness: what three months of edits do to the index and the questions
+
+`marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
+pages, chunk texts and gold answers. Against the pinned commit of 2026-11-04:
+
+| compared with | pages edited | pages added / removed | chunk texts that differ (`fixed`) | gold answers that do not exist at the other commit |
+| --- | --- | --- | --- | --- |
+| 2026-11-05 (one day later) | 0 of 624 | 0 / 0 | 0 of 5,124 | none |
+| 2026-10-04 (one month earlier) | 140 of 624 | 4 / 4 | 835 of 5,145 | `ppl-04` |
+| 2026-08-05 (three months earlier) | 204 of 624 | 8 / 8 | 1,368 of 5,125 | `ppl-04`, `h-04` |
+
+Raw: `freshness-*.json`. Two readings. First, a third of these pages changed in three months, so
+an index built once and left alone is answering from stale text within weeks; the vector cache
+keyed by text means a monthly re-index embeds about 800 chunks (two minutes), not 5,000. Second,
+two gold answers are genuinely time-bound: the relocation approval rule (`ppl-04`) and the move
+of learning-budget requests from issues to Compass (`h-04`) were not in the handbook three months
+ago. A question-answering system that cannot say *when* an answer became true will give last
+quarter's policy with the same confidence as this quarter's. Carrying the commit date on every
+chunk, which the index already does, is the start of fixing that; answering with it is not built.
+
 ## What the gold set is, and what it is not
 
 Fifty-one questions written by one person in one sitting against pages he had just read. That

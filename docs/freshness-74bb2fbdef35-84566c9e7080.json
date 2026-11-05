@@ -1,0 +1,26 @@
+{
+  "old_commit": "74bb2fbdef354f57211295638ac65cfae7c767f8",
+  "new_commit": "84566c9e7080f2c6e8eba261b1fbcd3db21a38ee",
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "unchanged": 624,
+  "new_chunk_texts": {
+    "fixed": 0,
+    "heading": 0,
+    "heading+": 0
+  },
+  "total_chunks": {
+    "fixed": 5124,
+    "heading": 8154,
+    "heading+": 8154
+  },
+  "gold_broken": {
+    "dev.jsonl": [],
+    "heldout.jsonl": []
+  },
+  "gold_on_changed_pages": {
+    "dev.jsonl": [],
+    "heldout.jsonl": []
+  }
+}
