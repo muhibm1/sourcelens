@@ -20,7 +20,7 @@ from pathlib import Path
 
 from . import corpus, store
 from .chunking import STRATEGIES, chunk
-from .embed import Embedder, Reranker
+from .embed import RERANK_MODEL, Embedder, Reranker
 from .eval import gold as gold_mod
 from .eval import metrics
 from .retrieve import STAGES, Retriever
@@ -76,7 +76,7 @@ def cmd_index(args: argparse.Namespace) -> int:
 
 def _retriever(args: argparse.Namespace, con, rerank: bool) -> Retriever:
     """Build a retriever for the strategy, with a reranker when asked."""
-    return Retriever(con, args.strategy, args.index, reranker=Reranker() if rerank else None)
+    return Retriever(con, args.strategy, args.index, reranker=Reranker(args.rerank_model) if rerank else None)
 
 
 def cmd_search(args: argparse.Namespace) -> int:
@@ -136,17 +136,20 @@ def cmd_eval(args: argparse.Namespace) -> int:
     }
     try:
         with store.connect(args.database_url) as con:
-            reranker = None if args.no_rerank else Reranker()
+            reranker = None if args.no_rerank else Reranker(args.rerank_model)
             for strategy in strategies:
                 if store.count(con, strategy) == 0:
                     print(f"skip {strategy}: not indexed")
                     continue
                 r = Retriever(con, strategy, args.index, reranker=reranker)
                 results, lat = [], []
+                stage_ms: dict[str, list[float]] = {}
                 for item in items:
                     t0 = time.perf_counter()
-                    st = r.stages(item.question, arm_k=args.arm_k, rerank_k=args.arm_k)
+                    st = r.stages(item.question, arm_k=args.arm_k, rerank_k=args.rerank_k)
                     lat.append((time.perf_counter() - t0) * 1000)
+                    for name, ms in r.timings.items():
+                        stage_ms.setdefault(name, []).append(ms)
                     ids = {cid for ids in st.values() for cid in ids}
                     rows = store.fetch_chunks(con, list(ids))
                     results.append(metrics.score_question(item, st, rows.__getitem__))
@@ -218,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--strategy", choices=STRATEGIES, default="heading+")
     s.add_argument("-k", type=int, default=5)
     s.add_argument("--no-rerank", action="store_true")
+    s.add_argument("--rerank-model", default=RERANK_MODEL)
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_search)
 
@@ -229,6 +233,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--gold", type=Path, default=Path("gold/dev.jsonl"))
     e.add_argument("--strategy", choices=STRATEGIES, default=None, help="default: every indexed strategy")
     e.add_argument("--arm-k", type=int, default=20)
+    e.add_argument("--rerank-k", type=int, default=20)
+    e.add_argument("--rerank-model", default=RERANK_MODEL)
     e.add_argument("--no-rerank", action="store_true")
     e.set_defaults(fn=cmd_eval)
 

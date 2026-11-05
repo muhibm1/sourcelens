@@ -1,5 +1,7 @@
 """Hybrid retrieval: full-text and dense arms fused by reciprocal rank, then an optional rerank.
 
+Two lexical arms are computed, Postgres `ts_rank_cd` and BM25 over the same lexemes, but only
+BM25 is fused with the dense arm; `ts_rank_cd` is reported so the comparison stays visible.
 Each arm returns its top `arm_k` chunks. Reciprocal rank fusion (RRF) gives a chunk
 1 / (60 + rank) from each arm it appears in and sums; a chunk both arms like rises, a chunk one
 arm loves and the other never saw still survives. The cross-encoder then rescores the fused top
@@ -9,6 +11,7 @@ was lost: never retrieved, retrieved but not fused high enough, or fused and the
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -16,11 +19,12 @@ from typing import Any
 import psycopg
 
 from . import store
+from .bm25 import BM25, lexemes
 from .embed import Embedder, Reranker
 from .vectors import VectorIndex
 
 RRF_K = 60
-STAGES = ("fulltext", "dense", "fused", "reranked")
+STAGES = ("fulltext", "bm25", "dense", "fused", "reranked")
 
 
 @dataclass
@@ -42,6 +46,11 @@ class Hit:
             "heading_path": self.row.get("heading_path"),
             "text": self.row.get("text"),
         }
+
+
+def _lap(t0: float) -> float:
+    """Milliseconds since `t0`."""
+    return (time.perf_counter() - t0) * 1000
 
 
 def rrf(rankings: list[list[str]], k: int = RRF_K) -> list[tuple[str, float]]:
@@ -70,19 +79,30 @@ class Retriever:
         self.embedder = embedder or Embedder(self.vectors.model)
         self._reranker = reranker
         self._rerank_on = reranker is not None
+        self.bm25 = BM25.from_store(con, strategy)
+        self.timings: dict[str, float] = {}
 
     def stages(self, question: str, *, arm_k: int = 20, rerank_k: int = 20) -> dict[str, list[str]]:
         """Ranked chunk ids per stage; `reranked` only when a reranker was given."""
+        t = time.perf_counter()
         ft = [cid for cid, _ in store.fulltext(self.con, self.strategy, question, arm_k)]
+        self.timings["fulltext"] = _lap(t)
+        t = time.perf_counter()
+        bm = [cid for cid, _ in self.bm25.search(lexemes(self.con, question), arm_k)]
+        self.timings["bm25"] = _lap(t)
+        t = time.perf_counter()
         dn = [cid for cid, _ in self.vectors.search(self.embedder.query(question), arm_k)]
-        fused = [cid for cid, _ in rrf([ft, dn])]
-        out = {"fulltext": ft, "dense": dn, "fused": fused}
+        self.timings["dense"] = _lap(t)
+        fused = [cid for cid, _ in rrf([bm, dn])]
+        out = {"fulltext": ft, "bm25": bm, "dense": dn, "fused": fused}
         if self._rerank_on and fused:
+            t = time.perf_counter()
             head = fused[:rerank_k]
             rows = store.fetch_chunks(self.con, head)
             scores = self._reranker.score(question, [rows[c]["text"] for c in head])
             order = sorted(zip(head, scores, strict=True), key=lambda p: (-p[1], p[0]))
             out["reranked"] = [cid for cid, _ in order] + fused[rerank_k:]
+            self.timings["rerank"] = _lap(t)
         return out
 
     def search(self, question: str, k: int = 5, *, arm_k: int = 20, rerank_k: int = 20) -> list[Hit]:

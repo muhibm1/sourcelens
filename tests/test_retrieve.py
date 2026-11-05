@@ -29,3 +29,18 @@ def test_vector_index_exact_search_and_roundtrip(tmp_path):
     back = VectorIndex.load(tmp_path, "s")
     assert back.ids == idx.ids and back.model == "test-model"
     assert np.array_equal(back.matrix, idx.matrix)
+
+
+def test_bm25_discounts_common_words_and_long_chunks():
+    """A rare query word outranks a common one, and a shorter chunk with the same counts ranks first."""
+    from marginalia.bm25 import BM25
+
+    docs = [
+        ("short", ["flight", "book", "travel"]),
+        ("long", ["flight", "book", "travel"] + ["travel"] * 30),
+        ("other", ["meal", "travel", "travel"]),
+    ]
+    idx = BM25(docs)
+    assert [cid for cid, _ in idx.search(["flight"], 3)] == ["short", "long"]
+    assert idx.idf["travel"] < idx.idf["flight"]
+    assert idx.search(["nowhere"], 3) == []

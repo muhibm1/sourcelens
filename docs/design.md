@@ -1,0 +1,81 @@
+# Design: measured retrieval over a public handbook
+
+Date: 2026-11-05. Status: increment 1 built (retrieval and its evaluation); answering, freshness
+and a second corpus are planned, not started.
+
+## What this is, in plain words
+
+Retrieval-augmented generation (RAG) is the pattern behind "ask questions of your documents": a
+system finds the passages that answer a question, then a language model writes an answer from
+those passages and cites them. The hard part is the finding. If the right passage never reaches
+the model, no amount of prompting fixes it, and most RAG demos never measure whether it does.
+
+Marginalia is a RAG system whose first deliverable is that measurement. The corpus is the GitLab
+Handbook, the public internal handbook of a real company: thousands of pages of policy and
+process that change every week, published under CC BY-SA 4.0. The question set is written by hand
+against the corpus. Every number in the README can be reproduced from a clean checkout.
+
+## Decisions, and why
+
+**One corpus, a subset of it.** The handbook has about 4,700 Markdown pages. The first increment
+indexes the eleven people, finance and company-policy sections (624 pages, 8.9 MB) where
+questions have one right answer and where the answer changes over time. Engineering (1,300 pages)
+is left for later; it would dominate the corpus and the questions.
+
+**The corpus is pinned to a commit.** `corpus/manifest.json` records the commit, its date, the
+sections and the file count. A gold set is only meaningful against the text it was written for,
+so the evaluation refuses to run if an anchor no longer quotes its file.
+
+**Three chunkers, compared, not assumed.** `fixed` (250-word windows, 50 overlap) is the
+tutorial default and the baseline. `heading` cuts at headings, long sections at paragraphs, and
+embeds the body alone. `heading+` makes the same cuts and embeds the heading path with the body.
+The third exists because of a measured failure elsewhere: a section whose body is boilerplate
+is only identifiable by its heading, which a body-only embedding never sees.
+
+**Gold answers are chunker-agnostic.** A gold answer is a file path plus a short quote that
+must appear in the chunk. That lets one question set judge all three chunkers. The cost is that
+a quote has to be chosen so it does not straddle a likely chunk boundary; the `check-gold`
+command verifies every quote against the corpus, and the evaluation refuses an unsound set.
+
+**Postgres for text, exact search for vectors.** Chunks, provenance and the full-text index live
+in Postgres (a generated `tsvector`, GIN-indexed, ranked with `ts_rank_cd`; this is not BM25 and
+is never called that). Dense vectors are a NumPy matrix searched exactly. At eight thousand
+chunks of 384 dimensions an exact dot product takes milliseconds and returns the true nearest
+neighbours, so there is no approximate-index recall loss to account for in the ceiling. pgvector
+was the first choice and would be the production choice at scale; it is not installed in the
+build environment, and the number an approximate index would be measured against is exactly the
+one this produces. Swapping the `VectorIndex` for a pgvector table is a contained change.
+
+**Local models only.** Embeddings are `BAAI/bge-small-en-v1.5` (384 dimensions) and the
+reranker is `BAAI/bge-reranker-base`, both run on CPU through ONNX. Nothing is sent anywhere.
+Retrieval evaluation therefore costs nothing to rerun.
+
+**Fusion by reciprocal rank.** Each arm returns its top 20; a chunk scores 1 / (60 + rank)
+per arm it appears in. Scores from a full-text ranker and a cosine similarity are not on one
+scale, so ranks are fused, not scores.
+
+**Every stage is kept.** A hit carries its rank in the full-text arm, the dense arm, the fused
+list and the reranked list. The evaluation reports recall@k, coverage@k and MRR@10 for each
+stage, so a miss is attributed: never retrieved by either arm, retrieved but fused too low, or
+fused high and reranked out. That attribution is what decides what to fix next.
+
+**Exit codes.** Running the evaluation exits 0 whatever the numbers are; exit 1 means the
+evaluation could not run (no corpus, unsound gold, no database). A scheduler should alert on
+the second, never the first.
+
+## Rules carried over from earlier work
+
+- `gold/heldout.jsonl`, once it exists, is pinned by `gold/heldout.sha256` and scored only when
+  a version is frozen. It never steers a change.
+- One dev run cannot read a small change. Compare two runs before believing a difference.
+- Ideas that were measured and rejected are written down with their numbers, so nobody tries
+  them an eleventh time.
+
+## Planned, not built
+
+1. Cited answers with refusal, scored for correctness and faithfulness against the same gold
+   set, with the comparison of retrieval recall against answer quality.
+2. Freshness: re-fetch at a newer commit, re-index, and report which gold answers moved.
+3. Permission-aware retrieval (roles that see different subsets), and multi-hop questions, as
+   later milestones on this harness.
+4. A second corpus, to show the harness is not tied to one dataset.

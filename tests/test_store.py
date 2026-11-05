@@ -45,3 +45,14 @@ def test_fulltext_ranks_the_matching_chunk_first():
         assert store.fulltext(con, "fixed", "flights", 5) == []
         assert store.fetch_chunks(con, ["c2"])["c2"]["heading_path"] == "T > Meals"
         assert store.tsquery("the the") == "the"
+
+
+def test_bm25_from_store_uses_postgres_lexemes():
+    """Chunk lexemes and query lexemes share Postgres's stemmer, so 'flights' finds 'flight'."""
+    from marginalia.bm25 import BM25, lexemes
+
+    with store.connect(URL) as con:
+        idx = BM25.from_store(con, "heading")
+        assert len(idx.ids) == 2
+        hits = idx.search(lexemes(con, "booking flights"), 5)
+        assert hits and hits[0][0] == "c1"
