@@ -76,7 +76,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     cache = VectorCache.load(args.index, emb.model)
     new = cache.missing([c.embed_text for c in chunks])
     if new:
-        cache.add(new, emb.passages(new))
+        cache.add(new, emb.passages(new, batch_size=args.batch_size))
         cache.save(args.index)
     matrix = cache.matrix_for([c.embed_text for c in chunks])
     VectorIndex([c.chunk_id for c in chunks], matrix, emb.model).save(args.index, args.strategy)
@@ -317,11 +317,11 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         items = gold_mod.load(args.gold)
     except (ValueError, KeyError, json.JSONDecodeError) as e:
         return _fail(f"{args.gold}: {e}")
-    if problems := gold_mod.check_anchors(items, args.corpus):
-        return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
     est = ans.estimate(len(items), args.k * 1500, model=args.model, rewrite_step=not args.no_rewrite)
     if (stop := _print_estimate(est, args.yes)) is not None:
         return stop
+    if problems := gold_mod.check_anchors(items, args.corpus):
+        return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
     try:
         with store.connect(args.database_url) as con:
             if store.count(con, args.strategy) == 0:
@@ -400,6 +400,12 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--strategy", choices=STRATEGIES, required=True)
     i.add_argument(
         "--embed-model", default=EMBED_MODEL, help="a fastembed model; use a separate --index per model"
+    )
+    i.add_argument(
+        "--batch-size",
+        type=int,
+        default=64,
+        help="passages per embedding batch; lower it for long-context models",
     )
     i.set_defaults(fn=cmd_index)
 
