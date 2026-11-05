@@ -1,0 +1,134 @@
+"""The model step against a fake provider: estimates, the replay record, parsing and scoring."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from marginalia import answer as ans
+from marginalia.eval import answers as answers_mod
+from marginalia.eval.gold import GoldAnswer, GoldItem
+
+
+class FakeProvider:
+    """Replies from a script keyed by a substring of the user prompt; counts calls."""
+
+    model = "claude-haiku-5-5"
+
+    def __init__(self, script: dict[str, str]):
+        self.script = script
+        self.calls = 0
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> ans.Completion:
+        """Return the first scripted reply whose key appears in the prompt."""
+        self.calls += 1
+        for key, text in self.script.items():
+            if key in user:
+                return ans.Completion(text, 100, 20)
+        return ans.Completion("", 100, 0)
+
+
+ROWS = [
+    {
+        "chunk_id": "a",
+        "path": "content/handbook/finance/expenses.md",
+        "heading_path": "Receipts",
+        "text": "Card/Bank Statements are not an acceptable form of receipt.",
+    },
+    {
+        "chunk_id": "b",
+        "path": "content/handbook/finance/expenses.md",
+        "heading_path": "Travel",
+        "text": "Book travel through Navan.",
+    },
+]
+ITEM = GoldItem(
+    "exp-03",
+    "Can I send a picture of my bank statement instead?",
+    "lookup",
+    (
+        GoldAnswer(
+            "content/handbook/finance/expenses.md",
+            "Card/Bank Statements are not an acceptable form of receipt",
+        ),
+    ),
+)
+TRAP = GoldItem("trap-01", "Does the company pay my gym fees?", "trap", ())
+
+
+def test_estimate_prices_a_known_model_and_counts_rewrite_calls():
+    """Two calls per question with rewriting, one without; dollars follow the price table."""
+    with_rw = ans.estimate(51, 7500, model="claude-haiku-5-5", rewrite_step=True)
+    without = ans.estimate(51, 7500, model="claude-haiku-5-5", rewrite_step=False)
+    assert with_rw["calls"] == 102 and without["calls"] == 51
+    assert with_rw["dollars"] > without["dollars"] > 0
+    assert with_rw["priced"] and not ans.estimate(1, 1, model="unknown", rewrite_step=False)["priced"]
+    assert ans.cost("claude-haiku-5-5", 1_000_000, 1_000_000) == pytest.approx(0.60)
+
+
+def test_answer_parses_citations_in_range_and_refusal():
+    """Distinct in-range [n] in order; the exact refusal line sets refused."""
+    p = FakeProvider({"Question:": "Bank statements are not accepted [1]. See also [1] and [9]."})
+    a = ans.answer(p, ITEM.question, ROWS)
+    assert a.citations == [1] and not a.refused
+    p = FakeProvider({"Question:": ans.REFUSAL})
+    assert ans.answer(p, TRAP.question, ROWS).refused
+
+
+def test_rewrite_falls_back_to_the_question_on_an_empty_reply():
+    """An empty or refused completion must not blank the query."""
+    q, _ = ans.rewrite(FakeProvider({}), "my question")
+    assert q == "my question"
+    q, _ = ans.rewrite(FakeProvider({"my question": "receipt rules\nsecond line"}), "my question")
+    assert q == "receipt rules"
+
+
+def test_replay_records_then_serves_without_the_inner_provider(tmp_path: Path):
+    """The second provider has no inner and still answers; the record is one JSON line per prompt."""
+    inner = FakeProvider({"hello": "world"})
+    rec = tmp_path / "r.jsonl"
+    first = ans.ReplayProvider(rec, inner)
+    c1 = first.complete("sys", "hello", max_tokens=10)
+    c1b = first.complete("sys", "hello", max_tokens=10)
+    assert inner.calls == 1 and c1.text == "world" and c1b.cached
+    replay = ans.ReplayProvider(rec, None)
+    assert replay.model == "claude-haiku-5-5"
+    assert replay.complete("sys", "hello", max_tokens=10).text == "world"
+    with pytest.raises(LookupError):
+        replay.complete("sys", "unseen", max_tokens=10)
+    assert len(rec.read_text().splitlines()) == 1
+    assert json.loads(rec.read_text())["stop_reason"] == "end_turn"
+
+
+def test_ledger_excludes_replayed_calls():
+    """Cached completions count as cached, not as spend."""
+    led = ans.Ledger("claude-haiku-5-5")
+    led.add(ans.Completion("x", 1000, 100))
+    led.add(ans.Completion("x", 1000, 100, cached=True))
+    assert led.calls == 1 and led.cached == 1
+    assert led.dollars() == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
+
+
+def test_run_scores_citations_refusals_and_rewrite_recall():
+    """Rewriting moves the gold row into the top k; the citation is checked against the anchor."""
+
+    def retrieve(q: str) -> list[dict]:
+        return ROWS if "receipt" in q else list(reversed(ROWS))
+
+    p = FakeProvider(
+        {
+            "Passages:\n\n[1] (finance/expenses.md > Receipts)": "Not accepted [1].",
+            "Passages:\n\n[1] (finance/expenses.md > Travel)": ans.REFUSAL,
+            "bank statement": "Is a bank statement an acceptable receipt?",
+            "gym": "gym membership reimbursement",
+        }
+    )
+    s = answers_mod.run([ITEM, TRAP], retrieve, p, k=1, rewrite_step=True)
+    assert s.scored == 1 and s.traps == 1
+    assert s.recall_original == 0.0 and s.recall_rewritten == 1.0
+    assert s.answered_with_correct_citation == 1.0 and s.citation_precision == 1.0
+    assert s.false_refusals == 0 and s.trap_refusals == 1
+    assert s.ledger["calls"] == 4 and s.ledger["dollars"] > 0
+    assert "refusals on traps                    1 of 1" in answers_mod.render(s)

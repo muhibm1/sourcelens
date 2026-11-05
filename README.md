@@ -117,9 +117,15 @@ corpus, unsound gold set, unreachable database); 2 for a usage error.
 
 ## What is not here yet
 
-Query rewriting and answering are the next increment and the first that calls a language model:
-rewrite the asker's question into the handbook's register before retrieval, then write a cited
-answer from the top passages or refuse when none holds one (the five trap questions in each set
-exist for that). Latency on a CPU, permission-aware retrieval and a second corpus follow, listed
-in [docs/design.md](docs/design.md). None of the numbers above say anything about answer quality
-yet; they say whether the right passage was found.
+Answer numbers. The model step is built but has not been run: `marginalia answer` rewrites the
+asker's question into the handbook's register, retrieves, and writes a cited answer from the top
+passages or replies exactly "Not in the handbook." when none holds one (the five trap questions in
+each set exist to measure that). `marginalia eval-answers` scores a whole gold set by code, not by
+another model: recall of the rewritten question against the original, how often the answer cites a
+passage that quotes the gold anchor, false refusals, refusals on traps. Both commands print the
+estimated token count and price and stop before the first call unless `--yes` is passed; every
+reply is recorded in `replay/` so a rerun replays it for free, and a run with `--replay-only`
+never calls out. The first results go here once the step has run. Latency on a CPU,
+permission-aware retrieval and a second corpus follow, listed in [docs/design.md](docs/design.md).
+None of the numbers above say anything about answer quality yet; they say whether the right
+passage was found.

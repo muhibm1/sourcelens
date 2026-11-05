@@ -6,6 +6,11 @@
     marginalia eval   --gold gold/dev.jsonl          # per-stage recall, coverage, MRR; JSON report
     marginalia check-gold --gold gold/dev.jsonl      # every anchor still quotes its file
     marginalia freshness --commit <newer sha>        # what a newer handbook does to pages, chunks and gold
+    marginalia answer "question"                     # rewrite, retrieve, answer with citations
+    marginalia eval-answers --gold gold/dev2.jsonl   # prints the estimated cost and stops unless --yes
+
+The two model commands are the only ones that can spend money. Both print the estimate first; a run
+needs `--yes`; every reply is recorded in `replay/<model>.jsonl` and a rerun replays it for free.
 
 Exit codes: 0 ran to completion (an evaluation that ran is 0 whatever the numbers say), 1 for a
 broken input (missing corpus, unsound gold set, unreachable database), 2 for a usage error.
@@ -19,9 +24,11 @@ import sys
 import time
 from pathlib import Path
 
+from . import answer as ans
 from . import corpus, freshness, store
 from .chunking import STRATEGIES, chunk
 from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
+from .eval import answers as answers_mod
 from .eval import gold as gold_mod
 from .eval import metrics
 from .retrieve import STAGES, Retriever
@@ -30,6 +37,7 @@ from .vectors import VectorCache, VectorIndex
 CORPUS = Path("corpus/handbook")
 INDEX = Path("index")
 REPORTS = Path("reports")
+REPLAY = Path("replay")
 
 
 def _fail(msg: str) -> int:
@@ -245,6 +253,135 @@ def _print_summary(strategy: str, s: dict, stages: tuple[str, ...]) -> None:
         )
 
 
+def _provider(args: argparse.Namespace) -> ans.Provider:
+    """The recorded provider: replay-only with --replay-only, else the real call behind the record."""
+    path = args.replay or REPLAY / f"{args.model}.jsonl"
+    inner = None if args.replay_only else ans.AnthropicProvider(args.model, args.effort)
+    return ans.ReplayProvider(path, inner)
+
+
+def _print_estimate(est: dict, yes: bool) -> int | None:
+    """Print the plan; return 1 when the run must stop for a go-ahead, None to continue."""
+    price = f"${est['dollars']:.4f}" if est["priced"] else "unpriced model, cost unknown"
+    print(
+        f"plan: {est['questions']} questions, {est['calls']} model calls on {est['model']}, "
+        f"about {est['input_tokens']:,} input and {est['output_tokens']:,} output tokens, "
+        f"estimated {price} (replayed calls cost nothing)"
+    )
+    if not yes:
+        print("stopping before the first call; pass --yes to run", file=sys.stderr)
+        return 1
+    return None
+
+
+def cmd_answer(args: argparse.Namespace) -> int:
+    """Answer one question with citations, rewriting it first unless --no-rewrite."""
+    est = ans.estimate(1, args.k * 1500, model=args.model, rewrite_step=not args.no_rewrite)
+    if (stop := _print_estimate(est, args.yes)) is not None:
+        return stop
+    try:
+        with store.connect(args.database_url) as con:
+            r = Retriever(
+                con, args.strategy, args.index, reranker=Reranker(args.rerank_model), arms=args.arms
+            )
+            provider = _provider(args)
+            ledger = ans.Ledger(provider.model)
+            query = args.question
+            if not args.no_rewrite:
+                query, c = ans.rewrite(provider, args.question)
+                ledger.add(c)
+                print(f"rewritten: {query}")
+            rows = [h.row | {"chunk_id": h.chunk_id} for h in r.search(query, k=args.k)]
+            a = ans.answer(provider, args.question, rows)
+            if a.completion:
+                ledger.add(a.completion)
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    except LookupError as e:
+        return _fail(str(e))
+    print()
+    print(a.text)
+    print()
+    for n in a.citations:
+        row = rows[n - 1]
+        print(f"[{n}] {row['path']}" + (f" > {row['heading_path']}" if row.get("heading_path") else ""))
+    print(f"\n{json.dumps(ledger.as_dict())}")
+    return 0
+
+
+def cmd_eval_answers(args: argparse.Namespace) -> int:
+    """Run the model step over a gold set; estimate first, stop without --yes."""
+    if "heldout" in args.gold.name and not args.frozen:
+        return _fail("the held-out split is scored only for a frozen version; pass --frozen <version>")
+    try:
+        items = gold_mod.load(args.gold)
+    except (ValueError, KeyError, json.JSONDecodeError) as e:
+        return _fail(f"{args.gold}: {e}")
+    if problems := gold_mod.check_anchors(items, args.corpus):
+        return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
+    est = ans.estimate(len(items), args.k * 1500, model=args.model, rewrite_step=not args.no_rewrite)
+    if (stop := _print_estimate(est, args.yes)) is not None:
+        return stop
+    try:
+        with store.connect(args.database_url) as con:
+            if store.count(con, args.strategy) == 0:
+                return _fail(f"{args.strategy} is not indexed")
+            r = Retriever(
+                con, args.strategy, args.index, reranker=Reranker(args.rerank_model), arms=args.arms
+            )
+            provider = _provider(args)
+
+            def retrieve(q: str) -> list[dict]:
+                return [h.row | {"chunk_id": h.chunk_id} for h in r.search(q, k=max(args.k, 20))]
+
+            def progress(qr: answers_mod.QuestionResult) -> None:
+                mark = "refused" if qr.answer.refused else ("ok" if qr.cited_correct else "miss")
+                print(f"  {qr.id:8} {mark}", file=sys.stderr)
+
+            summary = answers_mod.run(
+                items, retrieve, provider, k=args.k, rewrite_step=not args.no_rewrite, on_question=progress
+            )
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    except LookupError as e:
+        return _fail(str(e))
+    print(answers_mod.render(summary))
+    REPORTS.mkdir(exist_ok=True)
+    out = REPORTS / f"answers-{args.gold.stem}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    report = {
+        "gold": str(args.gold),
+        "gold_sha256": gold_mod.sha256(args.gold),
+        "strategy": args.strategy,
+        "arms": args.arms,
+        "index": str(args.index),
+        "model": args.model,
+        "effort": args.effort,
+        "rewrite": not args.no_rewrite,
+        "frozen": args.frozen,
+        "estimate": est,
+        "summary": summary.as_dict(),
+    }
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    print(f"\nreport: {out}")
+    return 0
+
+
+def _model_args(p: argparse.ArgumentParser) -> None:
+    """Options shared by the two commands that call a model."""
+    p.add_argument("--model", default=ans.DEFAULT_MODEL, help=f"default {ans.DEFAULT_MODEL}")
+    p.add_argument("--effort", default="low", choices=["low", "medium", "high"])
+    p.add_argument("--strategy", choices=STRATEGIES, default="heading+")
+    p.add_argument("--arms", default="bm25,dense")
+    p.add_argument("--rerank-model", default=RERANK_MODEL)
+    p.add_argument("--k", type=int, default=5, help="passages shown to the model")
+    p.add_argument("--no-rewrite", action="store_true", help="retrieve with the question as asked")
+    p.add_argument("--replay", type=Path, default=None, help="record file; default replay/<model>.jsonl")
+    p.add_argument(
+        "--replay-only", action="store_true", help="never call the model; fail on an unseen prompt"
+    )
+    p.add_argument("--yes", action="store_true", help="run after printing the estimate")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments and dispatch."""
     p = argparse.ArgumentParser(
@@ -296,6 +433,17 @@ def main(argv: list[str] | None = None) -> int:
         help="comma-separated arms to fuse, each with an optional weight: bm25, dense:2, headings",
     )
     e.set_defaults(fn=cmd_eval)
+
+    an = sub.add_parser("answer", help="answer one question with citations (model call)")
+    an.add_argument("question")
+    _model_args(an)
+    an.set_defaults(fn=cmd_answer)
+
+    ea = sub.add_parser("eval-answers", help="score the model step over a gold set (model calls)")
+    ea.add_argument("--gold", type=Path, default=Path("gold/dev2.jsonl"))
+    ea.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
+    _model_args(ea)
+    ea.set_defaults(fn=cmd_eval_answers)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")
     fr.add_argument("--commit", required=True)

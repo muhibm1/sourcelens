@@ -1,0 +1,264 @@
+"""The model step: rewrite a question into the handbook's register, then answer from passages or refuse.
+
+Everything else in Marginalia is code. This module holds the only calls to a language model, behind
+one small `Provider` interface, so that:
+
+- the cost of a run can be estimated before the first call (`estimate`),
+- every call is recorded and replayed for free on a rerun (`ReplayProvider`),
+- tests run against a fake provider and never need a key.
+
+The answer format is fixed: cite passages as `[n]`, or say exactly `Not in the handbook.` when no
+passage holds the answer. The traps in the gold sets exist to measure that refusal.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Protocol
+
+DEFAULT_MODEL = "claude-haiku-5-5"
+REFUSAL = "Not in the handbook."
+
+# Dollars per million tokens (input, output), first-party API, prompts under 100k tokens.
+PRICING: dict[str, tuple[float, float]] = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+CHARS_PER_TOKEN = 4.0  # rough, used only for the estimate before a run
+
+REWRITE_SYSTEM = (
+    "You rewrite an employee's question into the words a company handbook would use, so that a "
+    "search over the handbook finds the page that answers it. Keep the meaning. Prefer the "
+    "handbook's nouns (receipt, expense, reimbursement, relocation, probation, harassment, "
+    "retaliation, time off, people policies) over everyday phrasing. Output the rewritten question "
+    "on one line and nothing else."
+)
+
+ANSWER_SYSTEM = (
+    "You answer questions from GitLab team members using only the numbered handbook passages "
+    "given. Rules: answer in at most three sentences; after each claim cite the passage that "
+    f'supports it as [n]; if no passage answers the question, reply exactly "{REFUSAL}" and '
+    "nothing else. Never use knowledge from outside the passages."
+)
+
+_CITE = re.compile(r"\[(\d+)\]")
+
+
+@dataclass(frozen=True)
+class Completion:
+    """One model reply and what it cost."""
+
+    text: str
+    input_tokens: int
+    output_tokens: int
+    stop_reason: str = "end_turn"
+    cached: bool = False
+
+
+class Provider(Protocol):
+    """Anything that can complete a system + user prompt."""
+
+    model: str
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> Completion:
+        """Return the model's reply."""
+        ...
+
+
+class AnthropicProvider:
+    """The real call. Reads ANTHROPIC_API_KEY from the environment; imports the SDK lazily."""
+
+    def __init__(self, model: str = DEFAULT_MODEL, effort: str = "low"):
+        self.model = model
+        self.effort = effort
+        self._client: Any = None
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> Completion:
+        """One Messages API call; a safety refusal comes back as an empty text with its stop reason."""
+        if self._client is None:
+            import anthropic
+
+            self._client = anthropic.Anthropic()
+        r = self._client.messages.create(
+            model=self.model,
+            max_tokens=max_tokens,
+            system=system,
+            messages=[{"role": "user", "content": user}],
+            output_config={"effort": self.effort},
+        )
+        text = "".join(b.text for b in r.content if b.type == "text").strip()
+        if r.stop_reason == "refusal":
+            text = ""
+        return Completion(text, r.usage.input_tokens, r.usage.output_tokens, r.stop_reason or "end_turn")
+
+
+class ReplayProvider:
+    """Records every completion in a JSONL file and serves repeats from it, so reruns cost nothing.
+
+    With `inner=None` it is replay-only and raises on a prompt it has not seen.
+    """
+
+    def __init__(self, path: Path, inner: Provider | None):
+        self.path = path
+        self.inner = inner
+        self.model = inner.model if inner else self._stored_model()
+        self._cache: dict[str, dict[str, Any]] = {}
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    rec = json.loads(line)
+                    self._cache[rec["key"]] = rec
+
+    def _stored_model(self) -> str:
+        """The model named by the first record, or 'replay' for an empty file."""
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    return json.loads(line)["model"]
+        return "replay"
+
+    def key(self, system: str, user: str, max_tokens: int) -> str:
+        """Content hash of everything that determines the reply."""
+        h = hashlib.sha256()
+        for part in (self.model, system, user, str(max_tokens)):
+            h.update(part.encode("utf-8"))
+            h.update(b"\0")
+        return h.hexdigest()
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> Completion:
+        """Serve from the record when possible; otherwise call through and append."""
+        k = self.key(system, user, max_tokens)
+        if k in self._cache:
+            rec = self._cache[k]
+            return Completion(
+                rec["text"], rec["input_tokens"], rec["output_tokens"], rec["stop_reason"], True
+            )
+        if self.inner is None:
+            raise LookupError(f"no recorded reply for this prompt in {self.path}")
+        c = self.inner.complete(system, user, max_tokens=max_tokens)
+        rec = {
+            "key": k,
+            "model": self.model,
+            "text": c.text,
+            "input_tokens": c.input_tokens,
+            "output_tokens": c.output_tokens,
+            "stop_reason": c.stop_reason,
+        }
+        self._cache[k] = rec
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return c
+
+
+@dataclass
+class Ledger:
+    """Tokens and dollars spent in one run, cached replies excluded."""
+
+    model: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+    calls: int = 0
+    cached: int = 0
+
+    def add(self, c: Completion) -> None:
+        """Record one completion."""
+        if c.cached:
+            self.cached += 1
+            return
+        self.calls += 1
+        self.input_tokens += c.input_tokens
+        self.output_tokens += c.output_tokens
+
+    def dollars(self) -> float:
+        """Cost at the first-party list price; 0 for an unknown model."""
+        return cost(self.model, self.input_tokens, self.output_tokens)
+
+    def as_dict(self) -> dict[str, Any]:
+        """Plain data for the report."""
+        return {
+            "model": self.model,
+            "calls": self.calls,
+            "cached": self.cached,
+            "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
+            "dollars": round(self.dollars(), 4),
+        }
+
+
+def cost(model: str, input_tokens: int, output_tokens: int) -> float:
+    """Dollars for a token count on a known model, 0 for an unknown one."""
+    if model not in PRICING:
+        return 0.0
+    i, o = PRICING[model]
+    return (input_tokens * i + output_tokens * o) / 1_000_000
+
+
+def rewrite(provider: Provider, question: str) -> tuple[str, Completion]:
+    """The question in the handbook's words; falls back to the original on an empty reply."""
+    c = provider.complete(REWRITE_SYSTEM, question, max_tokens=120)
+    text = c.text.strip().splitlines()[0].strip() if c.text.strip() else question
+    return text, c
+
+
+def format_passages(rows: list[dict[str, Any]]) -> str:
+    """Numbered passages with their page and heading, the way the answer prompt shows them."""
+    parts = []
+    for i, row in enumerate(rows, start=1):
+        where = row["path"].removeprefix("content/handbook/")
+        if row.get("heading_path"):
+            where += " > " + row["heading_path"]
+        parts.append(f"[{i}] ({where})\n{row['text'].strip()}")
+    return "\n\n".join(parts)
+
+
+@dataclass
+class Answer:
+    """What the model said, which passages it cited, and whether it refused."""
+
+    text: str
+    citations: list[int] = field(default_factory=list)
+    refused: bool = False
+    completion: Completion | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        """Plain data for the report."""
+        return {"text": self.text, "citations": self.citations, "refused": self.refused}
+
+
+def answer(provider: Provider, question: str, rows: list[dict[str, Any]]) -> Answer:
+    """Answer from the passages or refuse; citations are the distinct [n] in order of appearance."""
+    user = f"Passages:\n\n{format_passages(rows)}\n\nQuestion: {question}"
+    c = provider.complete(ANSWER_SYSTEM, user, max_tokens=400)
+    text = c.text.strip()
+    refused = text.rstrip(".").casefold() == REFUSAL.rstrip(".").casefold() or not text
+    cites: list[int] = []
+    for m in _CITE.finditer(text):
+        n = int(m.group(1))
+        if 1 <= n <= len(rows) and n not in cites:
+            cites.append(n)
+    return Answer(text, cites, refused, c)
+
+
+def estimate(questions: int, passages_chars: int, *, model: str, rewrite_step: bool) -> dict[str, Any]:
+    """Tokens and dollars a run would cost before any call is made; deliberately generous."""
+    answer_in = (len(ANSWER_SYSTEM) + passages_chars + 200) / CHARS_PER_TOKEN
+    answer_out = 150.0
+    rewrite_in = (len(REWRITE_SYSTEM) + 200) / CHARS_PER_TOKEN if rewrite_step else 0.0
+    rewrite_out = 40.0 if rewrite_step else 0.0
+    inp = int(questions * (answer_in + rewrite_in))
+    out = int(questions * (answer_out + rewrite_out))
+    return {
+        "model": model,
+        "questions": questions,
+        "calls": questions * (2 if rewrite_step else 1),
+        "input_tokens": inp,
+        "output_tokens": out,
+        "dollars": round(cost(model, inp, out), 4),
+        "priced": model in PRICING,
+    }

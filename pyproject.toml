@@ -13,6 +13,7 @@ dependencies = [
   "fastembed==0.9.1",          # Apache-2.0: ONNX embeddings and cross-encoder reranking, no torch
   "psycopg[binary]==3.3.3",    # LGPL-3.0: Postgres driver
   "numpy==2.5.4",              # BSD-3-Clause
+  "anthropic==2.5.0",          # MIT: the one model call, in rewriting and answering only
 ]
 
 [project.optional-dependencies]
