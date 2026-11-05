@@ -1,0 +1,24 @@
+# Changelog
+
+## Unreleased (towards v0.2.0)
+
+- Asker-language development set (`gold/dev2.jsonl`): the same 51 questions as `dev`, rewritten
+  the way a new hire types them; recall@5 0.978 to 0.304 on the same index.
+- Default embedder `BAAI/bge-base-en-v1.5` and default chunker `heading+`; one `--index`
+  directory per embedding model; `--batch-size` on `index`; the passage and query prefixes
+  nomic-embed was trained with.
+- Weighted fusion (`--arms bm25,dense:2`) and a heading-path arm, both measured and rejected.
+- The model step: `answer` and `eval-answers`, with a cost estimate before any call, a replay
+  record so reruns are free, refusal on traps, and code-only scoring. Not yet run.
+- Permission-aware retrieval: a section policy, `--as <groups>` on `search` and `answer`,
+  `eval-access` (zero leaks on both dev sets).
+- Multi-passage set (`gold/multi.jsonl`, 15 questions) scored by coverage; `eval --split`.
+- Continuous integration: lint, tests against Postgres, gold-set validity and the held-out pin.
+
+## v0.1.0 (2026-11-05)
+
+- Pinned corpus (624 handbook pages at one commit), three chunkers, Postgres full-text, BM25,
+  exact dense search with `bge-small`, reciprocal rank fusion, `bge-reranker-base`.
+- `gold/dev.jsonl` (51 questions, 5 traps) and `gold/heldout.jsonl` (28, pinned by hash,
+  scored once): recall@5 0.978 on dev, 0.542 held out.
+- Nine reranker configurations and a freshness command (204 of 624 pages edited in three months).

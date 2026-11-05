@@ -441,9 +441,16 @@ and is pinned by hash once it exists.
    the ceiling, the heading-path arm and fusion weights do not, and the remaining misses need
    query rewriting, which is the first step that calls a model.
 1. Fuse BM25 with dense; report `ts_rank_cd` but do not fuse it.
-2. Keep all three chunkers indexed; default to `fixed` for the answering increment, and keep
-   measuring `heading+`, whose cited passages are cleaner to read and cite.
+2. Keep all three chunkers indexed. The default moved from `fixed` with `bge-small` (v0.1.0) to
+   `heading+` with `bge-base` in round three: it gives up 0.17 on the page's words to gain 0.17
+   on the asker's, and its cited passages are cleaner to read.
 3. Latency is the first thing to fix before any of this is served to a person. Nine reranker
    configurations later: nothing under a second beats fusion alone, truncating passages is a
-   trap, and MiniLM-L-12 (0.913 at 2.3 s) is the only middle point. Shorter chunks and a GPU are
-   the unmeasured routes.
+   trap, and MiniLM-L-12 (0.913 at 2.3 s) is the only middle point. Round three added one
+   measured route: nomic dense with no reranker holds the best asker-language recall at about a
+   tenth of a second. Shorter chunks and a GPU remain unmeasured.
+4. Permissions go into every arm before ranking, never onto the result list. Zero leaks at any
+   stage on both dev sets is the property; `eval-access --strict` is the gate.
+5. Multi-passage questions are scored by coverage, and splitting the question without a model
+   fills the pool but not the top five. The multi-hop step is a model-side change (answer per
+   part, or read more than five passages), measured against `gold/multi.jsonl`.
