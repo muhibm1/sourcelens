@@ -14,6 +14,14 @@ import numpy as np
 EMBED_MODEL = "BAAI/bge-base-en-v1.5"  # bge-small until round three; see docs/retrieval-report.md
 RERANK_MODEL = "BAAI/bge-reranker-base"
 
+# Models trained with a task prefix on each side; fastembed does not add these itself.
+# (passage prefix, query prefix), keyed by the fastembed model name.
+PREFIXES: dict[str, tuple[str, str]] = {
+    "nomic-ai/nomic-embed-text-v1.5": ("search_document: ", "search_query: "),
+    "nomic-ai/nomic-embed-text-v1.5-Q": ("search_document: ", "search_query: "),
+    "nomic-ai/nomic-embed-text-v1": ("search_document: ", "search_query: "),
+}
+
 
 class Embedder:
     """Embeds passages and queries with one local model; passages in batches."""
@@ -22,16 +30,18 @@ class Embedder:
         from fastembed import TextEmbedding
 
         self.model = model
+        self.passage_prefix, self.query_prefix = PREFIXES.get(model, ("", ""))
         self._m = TextEmbedding(model_name=model)
 
     def passages(self, texts: Iterable[str], batch_size: int = 64) -> np.ndarray:
-        """Embed passages; rows are unit vectors in the order given."""
-        vecs = np.asarray(list(self._m.embed(list(texts), batch_size=batch_size)), dtype=np.float32)
+        """Embed passages (with the model's passage prefix); rows are unit vectors in the order given."""
+        prefixed = [self.passage_prefix + t for t in texts]
+        vecs = np.asarray(list(self._m.embed(prefixed, batch_size=batch_size)), dtype=np.float32)
         return _normalise(vecs)
 
     def query(self, text: str) -> np.ndarray:
-        """Embed one query with the model's query instruction."""
-        vec = np.asarray(list(self._m.query_embed([text]))[0], dtype=np.float32)
+        """Embed one query with the model's query prefix."""
+        vec = np.asarray(list(self._m.query_embed([self.query_prefix + text]))[0], dtype=np.float32)
         return _normalise(vec[None, :])[0]
 
 

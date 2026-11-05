@@ -10,3 +10,4 @@ reports/*.json
 build/
 dist/
 index-bge-base/
+index-nomic/

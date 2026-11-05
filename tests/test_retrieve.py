@@ -64,3 +64,35 @@ def test_vector_cache_embeds_each_text_once(tmp_path):
     assert back.missing(["b", "c"]) == ["c"]
     assert back.matrix_for(["b", "a"]).tolist() == [[0, 1], [1, 0]]
     assert VectorCache.load(tmp_path, "other-model").keys == []
+
+
+def test_embedder_adds_the_prefixes_a_model_was_trained_with(monkeypatch):
+    """nomic texts get search_document / search_query in front; bge texts are passed through untouched."""
+    import numpy as np
+
+    from marginalia import embed
+
+    seen: list[list[str]] = []
+
+    class FakeModel:
+        def __init__(self, model_name: str):
+            pass
+
+        def embed(self, texts, batch_size=64):
+            seen.append(list(texts))
+            return [np.ones(3) for _ in texts]
+
+        def query_embed(self, texts):
+            seen.append(list(texts))
+            return [np.ones(3) for _ in texts]
+
+    monkeypatch.setattr("fastembed.TextEmbedding", FakeModel)
+    e = embed.Embedder("nomic-ai/nomic-embed-text-v1.5")
+    e.passages(["a passage"])
+    e.query("a question")
+    assert seen == [["search_document: a passage"], ["search_query: a question"]]
+    seen.clear()
+    e = embed.Embedder("BAAI/bge-base-en-v1.5")
+    e.passages(["a passage"])
+    e.query("a question")
+    assert seen == [["a passage"], ["a question"]]
