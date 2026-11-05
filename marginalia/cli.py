@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import corpus, freshness, store
 from .chunking import STRATEGIES, chunk
-from .embed import RERANK_MODEL, Embedder, Reranker
+from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
 from .eval import gold as gold_mod
 from .eval import metrics
 from .retrieve import STAGES, Retriever
@@ -64,7 +64,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
     t1 = time.perf_counter()
-    emb = Embedder()
+    emb = Embedder(args.embed_model)
     cache = VectorCache.load(args.index, emb.model)
     new = cache.missing([c.embed_text for c in chunks])
     if new:
@@ -147,6 +147,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "arm_k": args.arm_k,
         "rerank_k": args.rerank_k,
         "frozen": args.frozen,
+        "arms": args.arms,
+        "index": str(args.index),
         "strategies": {},
     }
     try:
@@ -156,7 +158,14 @@ def cmd_eval(args: argparse.Namespace) -> int:
                 if store.count(con, strategy) == 0:
                     print(f"skip {strategy}: not indexed")
                     continue
-                r = Retriever(con, strategy, args.index, reranker=reranker, rerank_chars=args.rerank_chars)
+                r = Retriever(
+                    con,
+                    strategy,
+                    args.index,
+                    reranker=reranker,
+                    rerank_chars=args.rerank_chars,
+                    arms=args.arms,
+                )
                 results, lat = [], []
                 stage_ms: dict[str, list[float]] = {}
                 for item in items:
@@ -252,6 +261,9 @@ def main(argv: list[str] | None = None) -> int:
 
     i = sub.add_parser("index", help="chunk, store and embed one strategy")
     i.add_argument("--strategy", choices=STRATEGIES, required=True)
+    i.add_argument(
+        "--embed-model", default=EMBED_MODEL, help="a fastembed model; use a separate --index per model"
+    )
     i.set_defaults(fn=cmd_index)
 
     s = sub.add_parser("search", help="search one strategy")
@@ -278,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     e.add_argument("--no-rerank", action="store_true")
     e.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
+    e.add_argument("--arms", default="bm25,dense", help="comma-separated arms to fuse: bm25, dense, headings")
     e.set_defaults(fn=cmd_eval)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")

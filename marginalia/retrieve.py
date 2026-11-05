@@ -1,7 +1,10 @@
 """Hybrid retrieval: full-text and dense arms fused by reciprocal rank, then an optional rerank.
 
 Two lexical arms are computed, Postgres `ts_rank_cd` and BM25 over the same lexemes, but only
-BM25 is fused with the dense arm; `ts_rank_cd` is reported so the comparison stays visible.
+BM25 is fused with the dense arm by default; `ts_rank_cd` is reported so the comparison stays
+visible. An optional third arm, `headings`, is BM25 over heading paths alone (title and section
+headings), for questions whose words match what a section is called rather than what it says.
+`arms` names which arms are fused.
 Each arm returns its top `arm_k` chunks. Reciprocal rank fusion (RRF) gives a chunk
 1 / (60 + rank) from each arm it appears in and sums; a chunk both arms like rises, a chunk one
 arm loves and the other never saw still survives. The cross-encoder then rescores the fused top
@@ -24,7 +27,7 @@ from .embed import Embedder, Reranker
 from .vectors import VectorIndex
 
 RRF_K = 60
-STAGES = ("fulltext", "bm25", "dense", "fused", "reranked")
+STAGES = ("fulltext", "bm25", "dense", "headings", "fused", "reranked")
 
 
 @dataclass
@@ -73,6 +76,7 @@ class Retriever:
         embedder: Embedder | None = None,
         reranker: Reranker | None = None,
         rerank_chars: int | None = None,
+        arms: str = "bm25,dense",
     ):
         self.con = con
         self.strategy = strategy
@@ -82,6 +86,10 @@ class Retriever:
         self._rerank_on = reranker is not None
         self.rerank_chars = rerank_chars
         self.bm25 = BM25.from_store(con, strategy)
+        self.arms = tuple(a.strip() for a in arms.split(",") if a.strip())
+        self.headings = (
+            BM25.from_store(con, strategy, column="heading_path") if "headings" in self.arms else None
+        )
         self.timings: dict[str, float] = {}
 
     def stages(self, question: str, *, arm_k: int = 20, rerank_k: int = 20) -> dict[str, list[str]]:
@@ -95,8 +103,13 @@ class Retriever:
         t = time.perf_counter()
         dn = [cid for cid, _ in self.vectors.search(self.embedder.query(question), arm_k)]
         self.timings["dense"] = _lap(t)
-        fused = [cid for cid, _ in rrf([bm, dn])]
-        out = {"fulltext": ft, "bm25": bm, "dense": dn, "fused": fused}
+        out = {"fulltext": ft, "bm25": bm, "dense": dn}
+        if self.headings is not None:
+            t = time.perf_counter()
+            out["headings"] = [cid for cid, _ in self.headings.search(lexemes(self.con, question), arm_k)]
+            self.timings["headings"] = _lap(t)
+        fused = [cid for cid, _ in rrf([out[a] for a in self.arms])]
+        out["fused"] = fused
         if self._rerank_on and fused:
             t = time.perf_counter()
             head = fused[:rerank_k]

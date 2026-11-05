@@ -46,12 +46,17 @@ class BM25:
         return [(self.ids[i], s) for i, s in ranked]
 
     @classmethod
-    def from_store(cls, con: psycopg.Connection, strategy: str) -> BM25:
-        """Build the index from the lexemes Postgres already computed for a strategy's chunks."""
+    def from_store(cls, con: psycopg.Connection, strategy: str, column: str = "text") -> BM25:
+        """Build the index from Postgres lexemes of a strategy's chunks: the full text, or one column."""
+        if column == "text":
+            expr = "title || ' ' || heading_path || ' ' || text"
+        elif column in ("heading_path", "title"):
+            expr = column
+        else:
+            raise ValueError(f"unknown column {column!r}")
         rows = con.execute(
-            """SELECT chunk_id,
-                      tsvector_to_array(to_tsvector('english', title || ' ' || heading_path || ' ' || text))
-               FROM chunks WHERE strategy = %s ORDER BY chunk_id""",
+            f"""SELECT chunk_id, tsvector_to_array(to_tsvector('english', {expr}))
+                FROM chunks WHERE strategy = %s ORDER BY chunk_id""",
             (strategy,),
         ).fetchall()
         return cls([(r[0], list(r[1])) for r in rows])
