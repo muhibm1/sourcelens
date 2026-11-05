@@ -5,6 +5,7 @@
     marginalia search --strategy heading+ "question" # ranked hits with every stage's rank
     marginalia eval   --gold gold/dev.jsonl          # per-stage recall, coverage, MRR; JSON report
     marginalia check-gold --gold gold/dev.jsonl      # every anchor still quotes its file
+    marginalia freshness --commit <newer sha>        # what a newer handbook does to pages, chunks and gold
 
 Exit codes: 0 ran to completion (an evaluation that ran is 0 whatever the numbers say), 1 for a
 broken input (missing corpus, unsound gold set, unreachable database), 2 for a usage error.
@@ -18,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import corpus, store
+from . import corpus, freshness, store
 from .chunking import STRATEGIES, chunk
 from .embed import RERANK_MODEL, Embedder, Reranker
 from .eval import gold as gold_mod
@@ -127,6 +128,12 @@ def cmd_check_gold(args: argparse.Namespace) -> int:
 
 def cmd_eval(args: argparse.Namespace) -> int:
     """Score every stage against the gold set and write a JSON report."""
+    if "heldout" in args.gold.name:
+        pin = args.gold.with_suffix(".sha256")
+        if not args.frozen:
+            return _fail("the held-out split is scored only for a frozen version; pass --frozen <version>")
+        if not pin.exists() or pin.read_text().split()[0] != gold_mod.sha256(args.gold):
+            return _fail(f"{args.gold} does not match its pin {pin}")
     try:
         items = gold_mod.load(args.gold)
     except (ValueError, KeyError, json.JSONDecodeError) as e:
@@ -139,6 +146,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "gold_sha256": gold_mod.sha256(args.gold),
         "arm_k": args.arm_k,
         "rerank_k": args.rerank_k,
+        "frozen": args.frozen,
         "strategies": {},
     }
     try:
@@ -188,6 +196,22 @@ def cmd_eval(args: argparse.Namespace) -> int:
     out = REPORTS / f"{args.gold.stem}-{time.strftime('%Y%m%d-%H%M%S')}.json"
     out.write_text(json.dumps(report, indent=2))
     print(f"\nreport: {out}")
+    return 0
+
+
+def cmd_freshness(args: argparse.Namespace) -> int:
+    """Fetch a newer commit beside the indexed corpus and report what moved."""
+    new_root = args.corpus.parent / f"{args.corpus.name}@{args.commit[:12]}"
+    if not (new_root / "manifest.json").exists():
+        old_m = corpus.Manifest.read(args.corpus / "manifest.json")
+        corpus.fetch(args.commit, new_root, old_m.sections)
+    gold_files = [p for p in (Path("gold/dev.jsonl"), Path("gold/heldout.jsonl")) if p.exists()]
+    fr = freshness.compare(args.corpus, new_root, gold_files)
+    print(freshness.render(fr))
+    REPORTS.mkdir(exist_ok=True)
+    out = REPORTS / f"freshness-{fr.old_commit[:12]}-{fr.new_commit[:12]}.json"
+    out.write_text(json.dumps(fr.as_dict(), indent=2))
+    print(f"report: {out}")
     return 0
 
 
@@ -253,7 +277,12 @@ def main(argv: list[str] | None = None) -> int:
         "--rerank-chars", type=int, default=None, help="pass only the first N characters of a passage"
     )
     e.add_argument("--no-rerank", action="store_true")
+    e.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
     e.set_defaults(fn=cmd_eval)
+
+    fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")
+    fr.add_argument("--commit", required=True)
+    fr.set_defaults(fn=cmd_freshness)
 
     args = p.parse_args(argv)
     return args.fn(args)
