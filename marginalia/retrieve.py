@@ -14,6 +14,7 @@ was lost: never retrieved, retrieved but not fused high enough, or fused and the
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,6 +30,30 @@ from .vectors import VectorIndex
 
 RRF_K = 60
 STAGES = ("fulltext", "bm25", "dense", "headings", "fused", "reranked")
+# A clause boundary: ", and" or " and" followed by a word that starts a new question.
+_CLAUSE = re.compile(
+    r",?\s+and\s+(?=(?:what|how|is|are|does|do|can|could|who|where|when|will|should|which)\b)",
+    re.IGNORECASE,
+)
+
+
+def clauses(question: str) -> list[str]:
+    """Split a two-part question at ' and <question word>'; a one-part question comes back whole."""
+    parts = [p.strip(" ,?") for p in _CLAUSE.split(question)]
+    parts = [p for p in parts if len(p.split()) >= 3]
+    return parts if len(parts) > 1 else [question]
+
+
+def interleave(lists: list[list[str]]) -> list[str]:
+    """Rank 1 of each list, then rank 2 of each, without repeats; the merge for split questions."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for i in range(max((len(x) for x in lists), default=0)):
+        for x in lists:
+            if i < len(x) and x[i] not in seen:
+                seen.add(x[i])
+                out.append(x[i])
+    return out
 
 
 @dataclass
@@ -118,11 +143,17 @@ class Retriever:
         arm_k: int = 20,
         rerank_k: int = 20,
         groups: frozenset[str] | None = None,
+        split: bool = False,
     ) -> dict[str, list[str]]:
         """Ranked chunk ids per stage; `reranked` only when a reranker was given.
 
-        With `groups`, every arm ranks only the chunks the policy lets those groups read.
+        With `groups`, every arm ranks only the chunks the policy lets those groups read. With
+        `split`, a two-part question is retrieved once per part and each stage's lists are
+        interleaved, so each part's best passage reaches the top.
         """
+        if split and len(parts := clauses(question)) > 1:
+            runs = [self.stages(p, arm_k=arm_k, rerank_k=rerank_k, groups=groups) for p in parts]
+            return {name: interleave([r[name] for r in runs]) for name in runs[0]}
         pats, ids = self.allowed(groups)
         t = time.perf_counter()
         ft = [cid for cid, _ in store.fulltext(self.con, self.strategy, question, arm_k, pats)]

@@ -380,6 +380,29 @@ both halves of the question and each passage answers only one half. That is the 
 decomposing a question into two retrievals, which is the multi-hop milestone, and the baseline
 it will be measured against. The set is small; a one-question change is 0.067.
 
+The cheapest form of that decomposition was tried without a model: `eval --split` cuts a
+question at "and" followed by a question word (`clauses()` in `retrieve.py`; "desk and chair"
+and "family and friends" stay whole), retrieves each part on its own, reranks each part against
+its own clause, and interleaves the lists rank by rank. Raw:
+`multi-base-headingplus-hybrid-split.json`, `dev2-base-headingplus-hybrid-split.json`,
+`dev-base-headingplus-hybrid-split.json`.
+
+| gold set | recall@5 whole | recall@5 split | coverage@5 whole | coverage@5 split | recall@20 whole | recall@20 split |
+| --- | --- | --- | --- | --- | --- | --- |
+| multi | 0.800 | 0.800 | 0.700 | 0.667 | 0.867 | 1.000 |
+| dev2 | 0.478 | 0.457 | | | 0.717 | 0.609 |
+| dev | 0.804 | 0.804 | | | 0.891 | 0.913 |
+
+It does what it was built for and no more. The two cross-page questions move from ranks 36 and
+23 to 2 and 9, and every multi-passage answer is now within the top 20; but coverage@5 does not
+rise, because five slots shared between two parts leave each part two or three, and a question
+whose two passages sat together on one page (`m-06`, 9 to 18; `m-04`, 5 to 8) is split into two
+weaker queries. On dev2 one question is lost and recall@20 falls, since several asker-language
+questions contain an "and" that joins one thought rather than two. Latency doubles on a split
+question (two rerank passes). So splitting is kept as an option and not made the default: the
+gain is in the pool, and the pool only pays off when the answer step reads more than five
+passages or answers each part separately, which is the model-side half of the multi-hop step.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares

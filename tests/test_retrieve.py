@@ -96,3 +96,20 @@ def test_embedder_adds_the_prefixes_a_model_was_trained_with(monkeypatch):
     e.passages(["a passage"])
     e.query("a question")
     assert seen == [["a passage"], ["a question"]]
+
+
+def test_clauses_split_only_at_a_second_question():
+    """'and' between two questions splits; 'and' inside a noun phrase does not; short parts are kept whole."""
+    from marginalia.retrieve import clauses, interleave
+
+    assert clauses("How long is parental leave, and can I ease back in part time afterwards?") == [
+        "How long is parental leave",
+        "can I ease back in part time afterwards",
+    ]
+    assert clauses("Is there any money to set up a desk and chair at home?") == [
+        "Is there any money to set up a desk and chair at home?"
+    ]
+    assert clauses("Where did the extra day off for family and friends come from?") == [
+        "Where did the extra day off for family and friends come from?"
+    ]
+    assert interleave([["a", "b", "c"], ["b", "d"]]) == ["a", "b", "d", "c"]

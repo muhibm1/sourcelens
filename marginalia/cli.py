@@ -160,6 +160,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "rerank_k": args.rerank_k,
         "frozen": args.frozen,
         "arms": args.arms,
+        "split": args.split,
         "index": str(args.index),
         "strategies": {},
     }
@@ -182,7 +183,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
                 stage_ms: dict[str, list[float]] = {}
                 for item in items:
                     t0 = time.perf_counter()
-                    st = r.stages(item.question, arm_k=args.arm_k, rerank_k=args.rerank_k)
+                    st = r.stages(item.question, arm_k=args.arm_k, rerank_k=args.rerank_k, split=args.split)
                     lat.append((time.perf_counter() - t0) * 1000)
                     for name, ms in r.timings.items():
                         stage_ms.setdefault(name, []).append(ms)
@@ -495,6 +496,9 @@ def main(argv: list[str] | None = None) -> int:
         "--arms",
         default="bm25,dense",
         help="comma-separated arms to fuse, each with an optional weight: bm25, dense:2, headings",
+    )
+    e.add_argument(
+        "--split", action="store_true", help="retrieve a two-part question once per part and interleave"
     )
     e.set_defaults(fn=cmd_eval)
 

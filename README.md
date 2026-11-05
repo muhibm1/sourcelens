@@ -59,8 +59,10 @@ What the measurement decided, each written up in the report:
   into the page's register, which is a model call.
 - Questions that need two passages (`gold/multi.jsonl`, 15 of them in the asker's words) get
   both into the top five 9 times out of 15 (coverage@5 0.70); the two that span pages or
-  sections sit at ranks 23 and 36, because one query carries both halves of the question. That
-  is the baseline for the multi-hop step.
+  sections sit at ranks 23 and 36, because one query carries both halves of the question.
+  Splitting the question at "and" and retrieving each part (`eval --split`, no model) brings
+  every multi-passage answer within the top 20 and those two to ranks 2 and 9, but does not lift
+  coverage@5, because two parts share five slots. That is the baseline for the multi-hop step.
 - Fixed 250-word windows beat heading-based chunks on dev after reranking (0.978 against 0.848),
   part real, part an artefact of overlap; on held-out the heading chunkers fuse better (0.583,
   0.792 at 20) and the reranker hurts them.
