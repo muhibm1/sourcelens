@@ -72,7 +72,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     matrix = cache.matrix_for([c.embed_text for c in chunks])
     VectorIndex([c.chunk_id for c in chunks], matrix, emb.model).save(args.index, args.strategy)
     t_embed = time.perf_counter() - t1
-    long = sum(1 for c in chunks if len(c.embed_text) > 2000)
+    long = sum(1 for c in chunks if len(c.text) > 2000)
     print(
         f"{args.strategy}: {n} chunks from {manifest.files} files ({long} over 2,000 chars); "
         f"chunking {t_chunk:.1f}s, embedding {len(new)} new texts in {t_embed:.1f}s"
@@ -138,6 +138,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "gold": str(args.gold),
         "gold_sha256": gold_mod.sha256(args.gold),
         "arm_k": args.arm_k,
+        "rerank_k": args.rerank_k,
         "strategies": {},
     }
     try:
@@ -167,7 +168,9 @@ def cmd_eval(args: argparse.Namespace) -> int:
                     "p50": round(lat[len(lat) // 2], 1),
                     "p95": round(lat[int(len(lat) * 0.95) - 1], 1),
                     "max": round(lat[-1], 1),
+                    "by_stage_p50": {n: round(sorted(v)[len(v) // 2], 1) for n, v in stage_ms.items()},
                 }
+                summary["rerank"] = {"model": reranker.model if reranker else None, "k": args.rerank_k}
                 summary["per_question"] = {
                     res.item.id: {s: res.first(s) for s in stages}
                     for res in results
@@ -186,9 +189,10 @@ def cmd_eval(args: argparse.Namespace) -> int:
 
 def _print_summary(strategy: str, s: dict, stages: tuple[str, ...]) -> None:
     """One table per strategy: stage rows, recall@k columns."""
+    by = " ".join(f"{n}={v}" for n, v in s["latency_ms"]["by_stage_p50"].items())
     print(
         f"\n{strategy}: {s['questions']} scored questions, {s['traps']} traps; "
-        f"latency p50 {s['latency_ms']['p50']} ms, p95 {s['latency_ms']['p95']} ms"
+        f"latency p50 {s['latency_ms']['p50']} ms, p95 {s['latency_ms']['p95']} ms (p50 by stage, ms: {by})"
     )
     print(
         f"{'stage':<10}"
