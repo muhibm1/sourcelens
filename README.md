@@ -40,6 +40,8 @@ number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the reas
 | `fixed`, `bge-small`, fused, reranked (v0.1.0 default) | **0.978** | 0.304 | 0.542 | 5.7 s |
 | `heading+`, `bge-base`, fused, reranked (current default) | 0.804 | 0.478 | not scored | 4.8 s |
 | `heading+`, `bge-base`, dense only, reranked | 0.717 | **0.543** | not scored | 4.8 s |
+| `heading+`, `nomic-embed-text-v1.5` with its prefixes, fused, reranked | 0.804 | 0.457 | not scored | 4.8 s |
+| `heading+`, `nomic-embed-text-v1.5`, dense only, no reranker | 0.783 | **0.543** | not scored | 0.1 s |
 
 The held-out column is scored once per frozen version and stays at v0.1.0 until v0.2.0.
 
@@ -51,8 +53,10 @@ What the measurement decided, each written up in the report:
 - A keyword arm with nothing to find does harm: fusing BM25 halves the rank of passages only the
   dense arm found, pushing them past the reranker. Weighting the arms is not a middle path, and
   a third arm over heading paths makes it worse. A larger embedder (`bge-base`) is the one lever
-  that lifts the ceiling, 0.63 to 0.74 recall@20 on asker-language questions. The twelve answers
-  it still never sees need the query rewritten into the page's register, which is a model call.
+  that lifts the ceiling, 0.63 to 0.74 recall@20 on asker-language questions. A second embedder
+  with a longer window (`nomic-embed-text-v1.5`, once given the prefixes it was trained with)
+  reaches the same ceiling and misses the same twelve. Those answers need the query rewritten
+  into the page's register, which is a model call.
 - Fixed 250-word windows beat heading-based chunks on dev after reranking (0.978 against 0.848),
   part real, part an artefact of overlap; on held-out the heading chunkers fuse better (0.583,
   0.792 at 20) and the reranker hurts them.

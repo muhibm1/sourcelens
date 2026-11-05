@@ -52,7 +52,10 @@ one this produces. Swapping the `VectorIndex` for a pgvector table is a containe
 moves recall on questions in the asker's words) and the reranker is `BAAI/bge-reranker-base`,
 both run on CPU through ONNX. Each embedding model gets its own `--index` directory, and the
 retriever reads the model name from the index, so the query is always embedded with the model
-that embedded the passages. Nothing is sent anywhere; retrieval evaluation costs nothing to rerun.
+that embedded the passages. The `Embedder` also owns any prefix a model was trained with
+(`search_document:` and `search_query:` for nomic-embed), because fastembed does not add them and
+an index built without them is not the model being compared. Nothing is sent anywhere; retrieval
+evaluation costs nothing to rerun.
 
 **Two development sets, one held-out split.** `gold/dev.jsonl` was written by the person who
 had just read the pages and reuses their vocabulary. `gold/dev2.jsonl` rewrites every one of

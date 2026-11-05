@@ -249,6 +249,11 @@ the numbers is the vocabulary alone. Every run below reranks with `bge-reranker-
 | bge-base | fixed | bm25 + dense weighted 2 (or 3) | 0.826 | 0.413 | 0.196 | 0.652 | `dev2-base-fixed-dense-weight2.json` |
 | bge-base | heading+ | bm25 + dense | 0.804 | 0.478 | 0.217 | 0.739 | `dev2-base-headingplus-hybrid.json` |
 | bge-base | heading+ | dense only | 0.717 | **0.543** | 0.196 | **0.739** | `dev2-base-headingplus-dense.json` |
+| nomic-embed-text-v1.5, no prefixes | heading+ | bm25 + dense | 0.783 | 0.413 | 0.217 | 0.696 | run on 2026-11-05, `reports/` |
+| nomic-embed-text-v1.5, no prefixes | heading+ | dense only | 0.674 | 0.478 | 0.196 | 0.696 | `reports/` |
+| nomic-embed-text-v1.5 | heading+ | bm25 + dense | 0.804 | 0.457 | 0.196 | **0.739** | `dev2-nomic-headingplus-hybrid.json` |
+| nomic-embed-text-v1.5 | heading+ | dense only | 0.739 | 0.457 | 0.174 | **0.739** | `dev2-nomic-headingplus-dense.json` |
+| nomic-embed-text-v1.5 | heading+ | dense only, no reranker | 0.783 | **0.543** | 0.239 | **0.739** | same file, `dense` stage |
 
 Five findings.
 
@@ -284,6 +289,24 @@ Five findings.
    touches these; they need the query rewritten into the page's register before retrieval, or an
    embedder trained on exactly this gap. Rewriting needs a language model call and is the first
    step of this project that spends API credit; it is costed in the README's "not here yet".
+6. **A second embedder with a longer window reaches the same ceiling, and the reranker then
+   gives part of it back.** `nomic-embed-text-v1.5` (768 dimensions, an 8,192-token window, so no
+   chunk here is truncated) was scored twice. The first index was built the way fastembed serves
+   the model, with no prefixes, and lost to bge-base on both sets (dev2 dense recall@20 0.696).
+   The model card says the `search_document:` and `search_query:` prefixes are required; the
+   second index adds them (the `Embedder` now owns them per model) and dense recall@20 on dev2
+   rises to 0.739, exactly bge-base's figure, with the same twelve answers missed. Two things
+   differ. On dev2 nomic's own dense ranking is the best first-stage ranking in this report
+   (recall@5 0.543 before any reranker, 50 ms), and the cross-encoder then lowers it to 0.457,
+   where on bge-base it raised 0.457 to 0.543: the pools hold the same answers in a different
+   order, and the reranker's top five depends on which neighbours came with them. Four questions
+   separate those numbers, which on 46 questions is not a verdict for either model. On dev, with
+   the page's words, nomic fused and reranked gives 0.804, the same as bge-base. So the second
+   embedder confirms the ceiling rather than moving it, and leaves one option worth knowing:
+   nomic dense with no reranker gives dev 0.783 and dev2 0.543 in about a tenth of a second per
+   question against 4.8 seconds, the same asker-language recall as the best reranked
+   configuration at a fiftieth of the latency. Index time at batch size 1 (the only size that fits
+   the 8k window in 16 GB) was 27 minutes for the one chunker.
 
 Two smaller measurements from the same round. Reranking the top 10 instead of 20 on `bge-base`
 `heading+` gives dev 0.826 and dev2 0.435 (against 0.804 and 0.478 at 20): the shallower pool helps
@@ -299,7 +322,9 @@ The configuration going forward is `bge-base` with `heading+` chunks and both ar
 0.804, dev2 0.478, 4.8 s per question on CPU): it gives up 0.17 on dev against the v0.1.0 default
 to gain 0.17 on the questions people actually ask, and keeps BM25 for the questions that quote
 the page. Dense only is the alternative when the askers are known to be unfamiliar with the
-corpus. Nothing here was scored against the held-out split, which stays frozen until v0.2.0.
+corpus, and nomic dense without a reranker is the alternative when latency matters more than
+the dev-set recall it gives up. Nothing here was scored against the held-out split, which stays
+frozen until v0.2.0.
 
 ## Freshness: what three months of edits do to the index and the questions
 

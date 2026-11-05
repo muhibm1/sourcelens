@@ -1,0 +1,557 @@
+{
+  "gold": "gold/dev.jsonl",
+  "gold_sha256": "921dabb4048c7e30df20add1e39169f717c621d95c8c6b9513ecf6808fffde93",
+  "arm_k": 20,
+  "rerank_k": 20,
+  "frozen": null,
+  "arms": "bm25,dense",
+  "index": "index-nomic",
+  "strategies": {
+    "heading+": {
+      "questions": 46,
+      "traps": 5,
+      "stages": {
+        "fulltext": {
+          "recall@1": 0.1522,
+          "coverage@1": 0.1522,
+          "recall@3": 0.2174,
+          "coverage@3": 0.2174,
+          "recall@5": 0.3261,
+          "coverage@5": 0.3261,
+          "recall@10": 0.3913,
+          "coverage@10": 0.3913,
+          "recall@20": 0.5,
+          "coverage@20": 0.5,
+          "mrr@10": 0.2192,
+          "missed": [
+            "card-02",
+            "co-02",
+            "com-02",
+            "com-03",
+            "exp-02",
+            "exp-03",
+            "exp-06",
+            "exp-07",
+            "exp-10",
+            "exp-11",
+            "hire-01",
+            "hire-02",
+            "ppl-02",
+            "ppl-05",
+            "ppl-07",
+            "ppl-08",
+            "ppl-10",
+            "pto-02",
+            "sec-01",
+            "tr-01",
+            "tr-02",
+            "tr-03",
+            "tr-07"
+          ]
+        },
+        "bm25": {
+          "recall@1": 0.2391,
+          "coverage@1": 0.2391,
+          "recall@3": 0.4348,
+          "coverage@3": 0.4348,
+          "recall@5": 0.5652,
+          "coverage@5": 0.5652,
+          "recall@10": 0.6957,
+          "coverage@10": 0.6957,
+          "recall@20": 0.913,
+          "coverage@20": 0.913,
+          "mrr@10": 0.3695,
+          "missed": [
+            "co-02",
+            "exp-05",
+            "ppl-05",
+            "ppl-07"
+          ]
+        },
+        "dense": {
+          "recall@1": 0.3696,
+          "coverage@1": 0.3696,
+          "recall@3": 0.6304,
+          "coverage@3": 0.6304,
+          "recall@5": 0.7826,
+          "coverage@5": 0.7826,
+          "recall@10": 0.8043,
+          "coverage@10": 0.8043,
+          "recall@20": 0.8478,
+          "coverage@20": 0.8478,
+          "mrr@10": 0.5281,
+          "missed": [
+            "card-02",
+            "com-02",
+            "com-03",
+            "exp-05",
+            "exp-10",
+            "hire-01",
+            "ppl-05"
+          ]
+        },
+        "fused": {
+          "recall@1": 0.4565,
+          "coverage@1": 0.4565,
+          "recall@3": 0.6522,
+          "coverage@3": 0.6522,
+          "recall@5": 0.8261,
+          "coverage@5": 0.8261,
+          "recall@10": 0.8913,
+          "coverage@10": 0.8913,
+          "recall@20": 0.913,
+          "coverage@20": 0.913,
+          "mrr@10": 0.5903,
+          "missed": [
+            "exp-05",
+            "ppl-05"
+          ]
+        },
+        "reranked": {
+          "recall@1": 0.5217,
+          "coverage@1": 0.5217,
+          "recall@3": 0.7609,
+          "coverage@3": 0.7609,
+          "recall@5": 0.8043,
+          "coverage@5": 0.8043,
+          "recall@10": 0.8696,
+          "coverage@10": 0.8696,
+          "recall@20": 0.913,
+          "coverage@20": 0.913,
+          "mrr@10": 0.6557,
+          "missed": [
+            "exp-05",
+            "ppl-05"
+          ]
+        }
+      },
+      "by_kind@5": {
+        "fulltext": {
+          "lookup": {
+            "n": 43,
+            "hit": 14,
+            "recall@5": 0.3256
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 1,
+            "recall@5": 0.5
+          }
+        },
+        "bm25": {
+          "lookup": {
+            "n": 43,
+            "hit": 24,
+            "recall@5": 0.5581
+          },
+          "multi": {
+            "n": 1,
+            "hit": 0,
+            "recall@5": 0.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 2,
+            "recall@5": 1.0
+          }
+        },
+        "dense": {
+          "lookup": {
+            "n": 43,
+            "hit": 33,
+            "recall@5": 0.7674
+          },
+          "multi": {
+            "n": 1,
+            "hit": 1,
+            "recall@5": 1.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 2,
+            "recall@5": 1.0
+          }
+        },
+        "fused": {
+          "lookup": {
+            "n": 43,
+            "hit": 35,
+            "recall@5": 0.814
+          },
+          "multi": {
+            "n": 1,
+            "hit": 1,
+            "recall@5": 1.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 2,
+            "recall@5": 1.0
+          }
+        },
+        "reranked": {
+          "lookup": {
+            "n": 43,
+            "hit": 34,
+            "recall@5": 0.7907
+          },
+          "multi": {
+            "n": 1,
+            "hit": 1,
+            "recall@5": 1.0
+          },
+          "temporal": {
+            "n": 2,
+            "hit": 2,
+            "recall@5": 1.0
+          }
+        }
+      },
+      "latency_ms": {
+        "p50": 6372.4,
+        "p95": 7181.0,
+        "max": 7726.5,
+        "by_stage_p50": {
+          "fulltext": 28.2,
+          "bm25": 4.2,
+          "dense": 47.2,
+          "rerank": 6250.5
+        }
+      },
+      "rerank": {
+        "model": "BAAI/bge-reranker-base",
+        "k": 20,
+        "chars": null
+      },
+      "per_question": {
+        "exp-01": {
+          "fulltext": 5,
+          "bm25": 4,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-02": {
+          "fulltext": null,
+          "bm25": 18,
+          "dense": 16,
+          "fused": 3,
+          "reranked": 2
+        },
+        "exp-03": {
+          "fulltext": null,
+          "bm25": 6,
+          "dense": 7,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-04": {
+          "fulltext": 1,
+          "bm25": 3,
+          "dense": 15,
+          "fused": 2,
+          "reranked": 2
+        },
+        "exp-05": {
+          "fulltext": 5,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "exp-06": {
+          "fulltext": null,
+          "bm25": 4,
+          "dense": 2,
+          "fused": 2,
+          "reranked": 1
+        },
+        "exp-07": {
+          "fulltext": null,
+          "bm25": 4,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-08": {
+          "fulltext": 7,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "exp-09": {
+          "fulltext": 2,
+          "bm25": 9,
+          "dense": 3,
+          "fused": 3,
+          "reranked": 2
+        },
+        "exp-10": {
+          "fulltext": null,
+          "bm25": 16,
+          "dense": null,
+          "fused": 30,
+          "reranked": 30
+        },
+        "exp-11": {
+          "fulltext": null,
+          "bm25": 7,
+          "dense": 4,
+          "fused": 2,
+          "reranked": 1
+        },
+        "card-01": {
+          "fulltext": 1,
+          "bm25": 11,
+          "dense": 2,
+          "fused": 4,
+          "reranked": 1
+        },
+        "card-02": {
+          "fulltext": null,
+          "bm25": 3,
+          "dense": null,
+          "fused": 5,
+          "reranked": 2
+        },
+        "pto-01": {
+          "fulltext": 14,
+          "bm25": 3,
+          "dense": 2,
+          "fused": 1,
+          "reranked": 2
+        },
+        "pto-02": {
+          "fulltext": null,
+          "bm25": 3,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "pto-03": {
+          "fulltext": 15,
+          "bm25": 1,
+          "dense": 4,
+          "fused": 1,
+          "reranked": 2
+        },
+        "ppl-01": {
+          "fulltext": 2,
+          "bm25": 12,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "ppl-02": {
+          "fulltext": null,
+          "bm25": 10,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 2
+        },
+        "ppl-03": {
+          "fulltext": 4,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "ppl-04": {
+          "fulltext": 20,
+          "bm25": 13,
+          "dense": 3,
+          "fused": 5,
+          "reranked": 9
+        },
+        "ppl-05": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": null,
+          "fused": null,
+          "reranked": null
+        },
+        "ppl-06": {
+          "fulltext": 8,
+          "bm25": 15,
+          "dense": 5,
+          "fused": 7,
+          "reranked": 1
+        },
+        "ppl-07": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 4,
+          "fused": 14,
+          "reranked": 11
+        },
+        "ppl-08": {
+          "fulltext": null,
+          "bm25": 6,
+          "dense": 4,
+          "fused": 3,
+          "reranked": 10
+        },
+        "ppl-09": {
+          "fulltext": 14,
+          "bm25": 16,
+          "dense": 2,
+          "fused": 2,
+          "reranked": 2
+        },
+        "ppl-10": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": 2,
+          "fused": 2,
+          "reranked": 2
+        },
+        "ppl-11": {
+          "fulltext": 1,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "ppl-12": {
+          "fulltext": 2,
+          "bm25": 1,
+          "dense": 3,
+          "fused": 1,
+          "reranked": 4
+        },
+        "ppl-13": {
+          "fulltext": 11,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "tr-01": {
+          "fulltext": null,
+          "bm25": 4,
+          "dense": 4,
+          "fused": 4,
+          "reranked": 2
+        },
+        "tr-02": {
+          "fulltext": null,
+          "bm25": 1,
+          "dense": 2,
+          "fused": 1,
+          "reranked": 1
+        },
+        "tr-03": {
+          "fulltext": null,
+          "bm25": 12,
+          "dense": 1,
+          "fused": 4,
+          "reranked": 6
+        },
+        "tr-04": {
+          "fulltext": 6,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "tr-05": {
+          "fulltext": 1,
+          "bm25": 4,
+          "dense": 1,
+          "fused": 2,
+          "reranked": 1
+        },
+        "tr-06": {
+          "fulltext": 4,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "tr-07": {
+          "fulltext": null,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 3
+        },
+        "com-01": {
+          "fulltext": 1,
+          "bm25": 16,
+          "dense": 2,
+          "fused": 4,
+          "reranked": 15
+        },
+        "com-02": {
+          "fulltext": null,
+          "bm25": 13,
+          "dense": null,
+          "fused": 24,
+          "reranked": 24
+        },
+        "com-03": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": null,
+          "fused": 5,
+          "reranked": 1
+        },
+        "com-04": {
+          "fulltext": 4,
+          "bm25": 7,
+          "dense": 5,
+          "fused": 5,
+          "reranked": 5
+        },
+        "co-01": {
+          "fulltext": 1,
+          "bm25": 3,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "co-02": {
+          "fulltext": null,
+          "bm25": null,
+          "dense": 1,
+          "fused": 9,
+          "reranked": 1
+        },
+        "leg-01": {
+          "fulltext": 1,
+          "bm25": 2,
+          "dense": 2,
+          "fused": 1,
+          "reranked": 1
+        },
+        "sec-01": {
+          "fulltext": null,
+          "bm25": 1,
+          "dense": 1,
+          "fused": 1,
+          "reranked": 1
+        },
+        "hire-01": {
+          "fulltext": null,
+          "bm25": 4,
+          "dense": null,
+          "fused": 10,
+          "reranked": 1
+        },
+        "hire-02": {
+          "fulltext": null,
+          "bm25": 2,
+          "dense": 2,
+          "fused": 1,
+          "reranked": 1
+        }
+      }
+    }
+  }
+}

@@ -97,6 +97,7 @@ attribution every fix is a guess.
 | both fused, then reranked (first version) | 0.978 | 0.304 | 0.542 |
 | larger embedding model, heading-scoped passages, fused | 0.804 | 0.478 | not yet scored |
 | larger embedding model, meaning search only, reranked | 0.717 | 0.543 | not yet scored |
+| second embedding model (longer window), meaning search only, no reranker | 0.783 | 0.543 | not yet scored |
 
 Recall@5: the share of questions whose answering passage is among the top five returned.
 
@@ -112,6 +113,11 @@ Recall@5: the share of questions whose answering passage is among the top five r
   asker-language answers reachable within 20 from 0.63 to 0.74. The twelve it still never sees
   are pure vocabulary: "the original paperwork" for receipt, "move abroad" for relocation. Those
   need the question rewritten before retrieval, which is what the answer step does.
+- **A second embedder confirms the ceiling instead of raising it.** A model with a window long
+  enough that no passage is truncated, once given the prefixes it was trained with, reaches the
+  same reachable-within-20 share and misses the same twelve questions. Its own ranking is good
+  enough that dropping the reranker keeps the asker-language recall and cuts the time per
+  question from 4.8 seconds to about a tenth of a second.
 - **A handbook moves.** A third of the pages changed in three months, and two gold answers did
   not exist then. An index built once is stale within weeks; the vector cache keyed by text makes
   the monthly re-index embed about 800 passages instead of 5,000.
