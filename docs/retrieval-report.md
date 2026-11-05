@@ -285,6 +285,16 @@ Five findings.
    embedder trained on exactly this gap. Rewriting needs a language model call and is the first
    step of this project that spends API credit; it is costed in the README's "not here yet".
 
+Two smaller measurements from the same round. Reranking the top 10 instead of 20 on `bge-base`
+`heading+` gives dev 0.826 and dev2 0.435 (against 0.804 and 0.478 at 20): the shallower pool helps
+when the gold passage is already near the top and hurts when it is not, which is the asker-language
+case; the latency it saves could not be measured cleanly because the runs shared the CPU with an
+indexing job. And a count worth knowing: 414 of 8,154 `heading+` chunks (5 percent) and 681 of
+5,124 `fixed` chunks (13 percent) embed more than 2,000 characters, which `bge` truncates at about
+512 tokens; the longest is a 10,968-character single-paragraph page. No gold answer in either set
+sits in one of those chunks, so splitting them would not change a number here and is deferred
+rather than done.
+
 The configuration going forward is `bge-base` with `heading+` chunks and both arms fused (dev
 0.804, dev2 0.478, 4.8 s per question on CPU): it gives up 0.17 on dev against the v0.1.0 default
 to gain 0.17 on the questions people actually ask, and keeps BM25 for the questions that quote
