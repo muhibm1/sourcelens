@@ -141,6 +141,43 @@ known and unmeasured: a GPU or an ONNX int8 build of the reranker, reranking few
 passages (the `heading` chunkers are shorter than `fixed` windows and should rerank faster), or
 a dense model strong enough to need no reranker. Those are the next experiments, in that order.
 
+## Run 5: five more reranker configurations, chunker `fixed`
+
+Measured after run 4, same questions, no other load. Raw: `jina-turbo-k20.json`,
+`minilm-l12-k20.json`, `bge-base-k20-600chars.json`, `bge-v2-m3-int8-k20.json`,
+`bge-v2-m3-int8-k10.json`. The fused-only and `bge-reranker-base` rows repeat run 3 and run 4
+for comparison.
+
+| reranker | passages read | r@1 | r@3 | r@5 | r@10 | MRR@10 | rerank p50 | total p50 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| none (fused only) | 0 | 0.413 | 0.652 | 0.804 | 0.935 | 0.573 | 0 | about 60 ms |
+| `ms-marco-MiniLM-L-6-v2` | 10 | 0.457 | 0.630 | 0.826 | 0.935 | 0.602 | about 0.6 s | 0.64 s |
+| `jina-reranker-v1-turbo-en` | 20 | 0.478 | 0.717 | 0.848 | 0.935 | 0.625 | 1.8 s | 1.8 s |
+| `ms-marco-MiniLM-L-12-v2` | 20 | 0.500 | 0.696 | 0.913 | 0.978 | 0.648 | 2.3 s | 2.3 s |
+| `bge-reranker-base`, first 600 chars only | 20 | 0.391 | 0.609 | 0.609 | 0.804 | 0.510 | 2.3 s | 2.3 s |
+| `bge-reranker-base` | 10 | 0.652 | 0.870 | 0.935 | 0.935 | 0.770 | 2.8 s | 2.9 s |
+| `bge-reranker-base` | 20 | 0.652 | 0.913 | 0.978 | 0.978 | 0.791 | 5.7 s | 5.7 s |
+| `bge-reranker-v2-m3-int8` | 10 | 0.674 | 0.891 | 0.935 | 0.935 | 0.780 | 3.8 s | 3.9 s |
+| `bge-reranker-v2-m3-int8` | 20 | 0.674 | 0.935 | 0.957 | 0.978 | 0.794 | 9.5 s | 9.6 s |
+
+What this settles:
+
+- **Truncating passages to speed up the reranker is a trap.** Cutting each 250-word window to
+  its first 600 characters halved the time and took recall@5 from 0.978 to 0.609, *below fusion
+  alone*: the answering sentence is usually not at the start of a window, and a reranker that
+  cannot see it confidently demotes the right passage. If the reranker is to read less, the chunks
+  themselves must be shorter, not clipped on the way in.
+- **Bigger is not better here.** The 568 MB int8 multilingual reranker is slower than the base
+  model and no better in the top five; it wins only at rank one. The 33 MB MiniLM-L-6 is fast
+  and useless. MiniLM-L-12 is the one real middle point: 0.913 recall@5 in 2.3 s.
+- **On a four-core CPU there is no configuration under one second that beats fusion alone by
+  more than two questions.** The honest options for a served system are: fusion only at about
+  60 ms (0.804), MiniLM-L-12 at 2.3 s (0.913), or the base reranker at 5.7 s (0.978). Getting the
+  last of those into a fraction of a second needs a GPU, or a different idea: rerank fewer,
+  shorter chunks (`heading` chunks average 850 characters against about 1,500 for `fixed`, but a
+  split list item carries less context), or a dense model good enough to retire the reranker.
+  Both are measurable with the harness as it stands; neither has been.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
@@ -177,6 +214,7 @@ and is pinned by hash once it exists.
 1. Fuse BM25 with dense; report `ts_rank_cd` but do not fuse it.
 2. Keep all three chunkers indexed; default to `fixed` for the answering increment, and keep
    measuring `heading+`, whose cited passages are cleaner to read and cite.
-3. Latency is the first thing to fix before any of this is served to a person: the base reranker
-   over 10 to 20 passages is 3 to 6 s on a CPU, and the small reranker that is fast enough adds
-   nothing.
+3. Latency is the first thing to fix before any of this is served to a person. Nine reranker
+   configurations later: nothing under a second beats fusion alone, truncating passages is a
+   trap, and MiniLM-L-12 (0.913 at 2.3 s) is the only middle point. Shorter chunks and a GPU are
+   the unmeasured routes.

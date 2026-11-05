@@ -43,8 +43,13 @@ Three things the measurement decided, each a surprise worth reading about in the
 - Postgres's own `ts_rank_cd` found the right passage within twenty for only half the questions.
   BM25 over the same stemmed words found it for 94 percent. Fusing a weak arm with a strong one
   made results worse; fusing BM25 with dense made them better.
-- The reranker is almost all of the top-five gain and all of the latency. A reranker small enough
-  to run in 0.6 s added nothing. Latency is the open problem and the next experiment.
+- The reranker is almost all of the top-five gain and all of the latency. Nine reranker
+  configurations were measured: nothing under a second beats fusion alone, truncating passages
+  to save time is a trap (recall@5 fell to 0.609), and `ms-marco-MiniLM-L-12-v2` is the one
+  middle point (0.913 in 2.3 s). Latency on a CPU is the open problem.
+- A third of these pages were edited in three months (`marginalia freshness`), and two gold
+  answers did not exist in the handbook three months ago. The index carries the commit date on
+  every chunk; answering with it is not built yet.
 
 Latency figures are from a four-core CPU container with no GPU.
 
