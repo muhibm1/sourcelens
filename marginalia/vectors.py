@@ -40,11 +40,21 @@ class VectorIndex:
         np.save(root / f"{strategy}.npy", self.matrix)
         (root / f"{strategy}.json").write_text(json.dumps({"ids": self.ids, "model": self.model}))
 
-    def search(self, query: np.ndarray, k: int) -> list[tuple[str, float]]:
-        """The `k` chunk ids with the highest cosine similarity to `query`, best first."""
+    def search(self, query: np.ndarray, k: int, allowed: set[str] | None = None) -> list[tuple[str, float]]:
+        """The `k` chunk ids with the highest cosine similarity to `query`, best first.
+
+        With `allowed`, every other row is masked out before the top `k` is taken, so a
+        forbidden passage never occupies a rank.
+        """
         if self.matrix.shape[0] == 0:
             return []
         sims = self.matrix @ query.astype(np.float32)
+        if allowed is not None:
+            mask = np.fromiter((cid in allowed for cid in self.ids), dtype=bool, count=len(self.ids))
+            if not mask.any():
+                return []
+            sims = np.where(mask, sims, -np.inf)
+            k = min(k, int(mask.sum()))
         k = min(k, sims.shape[0])
         top = np.argpartition(-sims, k - 1)[:k]
         top = top[np.argsort(-sims[top])]

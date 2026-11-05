@@ -56,3 +56,27 @@ def test_bm25_from_store_uses_postgres_lexemes():
         assert len(idx.ids) == 2
         hits = idx.search(lexemes(con, "booking flights"), 5)
         assert hits and hits[0][0] == "c1"
+
+
+def test_fulltext_and_id_sets_honour_path_patterns():
+    """A path filter keeps a matching chunk out of the full-text arm and out of the allowed id set."""
+    with store.connect(URL) as con:
+        con.execute("DROP TABLE IF EXISTS chunks; DROP TABLE IF EXISTS corpus_runs")
+        store.ensure_schema(con)
+        store.record_run(con, _Manifest())
+        store.replace_chunks(
+            con,
+            "heading",
+            "deadbeef",
+            [
+                _chunk("c1", "content/handbook/finance/travel.md", "T", "Flights are booked ahead."),
+                _chunk("c2", "content/handbook/about/values.md", "T", "Flights of fancy are valued."),
+            ],
+        )
+        assert store.sections(con, "heading") == ["about", "finance"]
+        assert [c for c, _ in store.fulltext(con, "heading", "flights", 5)] == ["c1", "c2"]
+        only_about = ["content/handbook/about/%"]
+        assert [c for c, _ in store.fulltext(con, "heading", "flights", 5, only_about)] == ["c2"]
+        assert store.fulltext(con, "heading", "flights", 5, []) == []
+        assert store.chunk_ids_under(con, "heading", only_about) == {"c2"}
+        assert store.chunk_ids_under(con, "heading", []) == set()

@@ -99,9 +99,21 @@ list and the reranked list. The evaluation reports recall@k, coverage@k and MRR@
 stage, so a miss is attributed: never retrieved by either arm, retrieved but fused too low, or
 fused high and reranked out. That attribution is what decides what to fix next.
 
+**Permissions are an input to ranking, not a filter on results.** `access.py` holds a policy
+from handbook section to the groups that may read it, and `Retriever.stages` takes the asker's
+groups. Each arm receives the set of allowed chunk ids (the full-text arm as a path filter in
+the SQL, BM25 and dense search as a mask) before it ranks anything. The alternative, filtering
+the fused or reranked list, leaks in two ways: a forbidden passage that took rank 1 pushes every
+allowed one down, and a page of results that comes back empty tells the asker the answer exists.
+The handbook is public, so the policy is simulated and says so; what is measured is the
+property, not the company. `eval-access` runs every gold question as the groups that may read
+its answer and as the groups that may not, and reports authorised recall beside the number of
+chunks a denied asker saw at any stage, which must be zero. Both dev sets are clean.
+
 **Exit codes.** Running the evaluation exits 0 whatever the numbers are; exit 1 means the
 evaluation could not run (no corpus, unsound gold, no database). A scheduler should alert on
-the second, never the first.
+the second, never the first. `eval-access --strict` is the one exception, for a CI gate: a leak
+is a broken property, not a number.
 
 ## Rules carried over from earlier work
 
@@ -120,6 +132,6 @@ the second, never the first.
    the reranker, a smaller reranker gated by a confidence threshold, or a GPU are the routes.
 3. Answering with time: every chunk carries its commit date, and two gold answers did not exist
    three months ago (`marginalia freshness`); surfacing "since when" in an answer is not built.
-4. Permission-aware retrieval (roles that see different subsets), and multi-hop questions, as
-   later milestones on this harness.
+4. Multi-hop questions, as a later milestone on this harness; permission-aware retrieval is
+   built and measured (above).
 5. A second corpus, to show the harness is not tied to one dataset.

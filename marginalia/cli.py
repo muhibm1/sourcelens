@@ -5,6 +5,8 @@
     marginalia search --strategy heading+ "question" # ranked hits with every stage's rank
     marginalia eval   --gold gold/dev.jsonl          # per-stage recall, coverage, MRR; JSON report
     marginalia check-gold --gold gold/dev.jsonl      # every anchor still quotes its file
+    marginalia eval-access --gold gold/dev.jsonl     # a denied asker never sees a forbidden passage
+    marginalia search "..." --as finance            # ask as a member of some groups
     marginalia freshness --commit <newer sha>        # what a newer handbook does to pages, chunks and gold
     marginalia answer "question"                     # rewrite, retrieve, answer with citations
     marginalia eval-answers --gold gold/dev2.jsonl   # prints the estimated cost and stops unless --yes
@@ -26,8 +28,10 @@ from pathlib import Path
 
 from . import answer as ans
 from . import corpus, freshness, store
+from .access import Policy, parse_groups
 from .chunking import STRATEGIES, chunk
 from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
+from .eval import access as access_mod
 from .eval import answers as answers_mod
 from .eval import gold as gold_mod
 from .eval import metrics
@@ -100,7 +104,7 @@ def cmd_search(args: argparse.Namespace) -> int:
         with store.connect(args.database_url) as con:
             r = _retriever(args, con, not args.no_rerank)
             t0 = time.perf_counter()
-            hits = r.search(args.question, k=args.k)
+            hits = r.search(args.question, k=args.k, groups=parse_groups(args.as_groups))
             ms = (time.perf_counter() - t0) * 1000
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
@@ -366,6 +370,56 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval_access(args: argparse.Namespace) -> int:
+    """Score the permission filter: recall for authorised askers, leaks for denied ones."""
+    try:
+        items = gold_mod.load(args.gold)
+    except (ValueError, KeyError, json.JSONDecodeError) as e:
+        return _fail(f"{args.gold}: {e}")
+    if problems := gold_mod.check_anchors(items, args.corpus):
+        return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
+    policy = Policy.load(args.policy) if args.policy else Policy.default()
+    try:
+        with store.connect(args.database_url) as con:
+            if store.count(con, args.strategy) == 0:
+                return _fail(f"{args.strategy}: not indexed")
+            r = Retriever(
+                con,
+                args.strategy,
+                args.index,
+                reranker=None if args.no_rerank else Reranker(args.rerank_model),
+                arms=args.arms,
+                policy=policy,
+            )
+            rows: dict[str, dict] = {}
+
+            def stages(question: str, groups: frozenset[str] | None) -> dict[str, list[str]]:
+                st = r.stages(question, arm_k=args.arm_k, rerank_k=args.rerank_k, groups=groups)
+                missing = {cid for ids in st.values() for cid in ids} - rows.keys()
+                if missing:
+                    rows.update(store.fetch_chunks(con, list(missing)))
+                return st
+
+            summary = access_mod.run(items, stages, rows.__getitem__, policy, k=5)
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    print(access_mod.render(summary))
+    REPORTS.mkdir(exist_ok=True)
+    out = REPORTS / f"access-{args.gold.stem}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    report = {
+        "gold": str(args.gold),
+        "gold_sha256": gold_mod.sha256(args.gold),
+        "strategy": args.strategy,
+        "arms": args.arms,
+        "index": str(args.index),
+        "policy": policy.rules,
+        **summary.as_dict(),
+    }
+    out.write_text(json.dumps(report, indent=1))
+    print(f"report: {out}")
+    return 1 if args.strict and not summary.clean else 0
+
+
 def _model_args(p: argparse.ArgumentParser) -> None:
     """Options shared by the two commands that call a model."""
     p.add_argument("--model", default=ans.DEFAULT_MODEL, help=f"default {ans.DEFAULT_MODEL}")
@@ -416,6 +470,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--no-rerank", action="store_true")
     s.add_argument("--rerank-model", default=RERANK_MODEL)
     s.add_argument("--json", action="store_true")
+    s.add_argument(
+        "--as", dest="as_groups", default=None, help="ask as these groups (comma-separated); see access.py"
+    )
     s.set_defaults(fn=cmd_search)
 
     g = sub.add_parser("check-gold", help="validate a gold file against the corpus")
@@ -439,6 +496,18 @@ def main(argv: list[str] | None = None) -> int:
         help="comma-separated arms to fuse, each with an optional weight: bm25, dense:2, headings",
     )
     e.set_defaults(fn=cmd_eval)
+
+    ac = sub.add_parser("eval-access", help="score the permission filter: authorised recall, denied leaks")
+    ac.add_argument("--gold", type=Path, default=Path("gold/dev.jsonl"))
+    ac.add_argument("--strategy", choices=STRATEGIES, default="heading+")
+    ac.add_argument("--arm-k", type=int, default=20)
+    ac.add_argument("--rerank-k", type=int, default=20)
+    ac.add_argument("--rerank-model", default=RERANK_MODEL)
+    ac.add_argument("--no-rerank", action="store_true")
+    ac.add_argument("--arms", default="bm25,dense")
+    ac.add_argument("--policy", type=Path, default=None, help="JSON section -> groups; default: access.py")
+    ac.add_argument("--strict", action="store_true", help="exit 1 on any leak (for a CI gate)")
+    ac.set_defaults(fn=cmd_eval_access)
 
     an = sub.add_parser("answer", help="answer one question with citations (model call)")
     an.add_argument("question")

@@ -48,6 +48,7 @@ answer numbers are a placeholder until the model step has run.
 - 12 of 46 asker-language answers never retrieved by the best configuration, every one a
   vocabulary gap
 - 204 of 624 pages edited in three months; 2 gold answers did not exist three months ago
+- 0 passages leaked to a denied asker, across every retrieval stage, on 92 questions
 
 ## Sections
 
@@ -82,6 +83,11 @@ attribution every fix is a guess.
   its own; and a held-out set written afterwards, pinned by hash, refused by the evaluation
   unless a version is named, and scored once per version. Each set has trap questions with no
   answer in the corpus, for the refusal step.
+- **Permissions as an input to ranking.** Each handbook section has an audience; the asker's
+  groups go into every search arm before anything is ranked, so a forbidden passage never takes
+  a rank and an empty result never confirms a page exists. An evaluation asks every question as
+  someone who may read the answer and as someone who may not: zero passages leaked across all
+  stages on both question sets, and authorised recall is slightly higher than unfiltered.
 - **A cited-answer step behind one interface.** The question is rewritten into the handbook's
   register, the top passages are shown numbered, and the answer cites them or says exactly "Not
   in the handbook." Every reply is recorded so a rerun replays it; a run prints what it will cost

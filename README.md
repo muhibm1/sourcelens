@@ -94,6 +94,24 @@ Latency figures are from a four-core CPU container with no GPU.
    missed. Two lexical arms are computed, Postgres `ts_rank_cd` and BM25 over the same lexemes;
    only BM25 is fused, and `ts_rank_cd` stays in the report as the comparison.
 
+6. **Filter by who is asking.** A policy in `marginalia/access.py` maps each handbook section to
+   the groups that may read it (simulated: the handbook is public, so the policy is a plausible
+   company, not GitLab's). `search --as finance,managers` and the answer step take the asker's
+   groups, and every arm ranks only the chunks those groups may read, before any ranking
+   happens, so a forbidden passage never takes a rank and an empty result never says the answer
+   exists. `marginalia eval-access` proves it on the gold set: for every question it asks as the
+   groups that may read the answer and as the groups that may not, and counts any chunk a denied
+   asker saw at any stage.
+
+   | gold set | recall@5, no filter | recall@5, authorised asker | chunks leaked to denied askers | gold passages surfaced when denied |
+   | --- | --- | --- | --- | --- |
+   | dev | 0.804 | 0.826 | 0 | 0 of 36 |
+   | dev2 (asker's words) | 0.478 | 0.543 | 0 | 0 of 36 |
+
+   Authorised recall is a little higher than unfiltered because the filter removes competing
+   passages from sections the asker cannot read. The policy is a table, so a real deployment
+   swaps in its own (`--policy policy.json`).
+
 Full reasoning in [docs/design.md](docs/design.md).
 
 ## Run it
@@ -129,7 +147,7 @@ another model: recall of the rewritten question against the original, how often 
 passage that quotes the gold anchor, false refusals, refusals on traps. Both commands print the
 estimated token count and price and stop before the first call unless `--yes` is passed; every
 reply is recorded in `replay/` so a rerun replays it for free, and a run with `--replay-only`
-never calls out. The first results go here once the step has run. Latency on a CPU,
-permission-aware retrieval and a second corpus follow, listed in [docs/design.md](docs/design.md).
+never calls out. The first results go here once the step has run. Latency on a CPU and a
+second corpus follow, listed in [docs/design.md](docs/design.md).
 None of the numbers above say anything about answer quality yet; they say whether the right
 passage was found.

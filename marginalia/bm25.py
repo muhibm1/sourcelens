@@ -31,8 +31,10 @@ class BM25:
         n = len(docs)
         self.idf = {t: math.log(1 + (n - len(p) + 0.5) / (len(p) + 0.5)) for t, p in self.postings.items()}
 
-    def search(self, query_lexemes: list[str], k: int) -> list[tuple[str, float]]:
-        """Top `k` chunk ids by BM25 score, best first, ties by id."""
+    def search(
+        self, query_lexemes: list[str], k: int, allowed: set[str] | None = None
+    ) -> list[tuple[str, float]]:
+        """Top `k` chunk ids by BM25 score, best first, ties by id; only `allowed` ids when given."""
         scores: dict[int, float] = {}
         for term in set(query_lexemes):
             plist = self.postings.get(term)
@@ -40,6 +42,8 @@ class BM25:
                 continue
             idf = self.idf[term]
             for i, tf in plist:
+                if allowed is not None and self.ids[i] not in allowed:
+                    continue
                 norm = self.k1 * (1 - self.b + self.b * self.lengths[i] / (self.avg_len or 1.0))
                 scores[i] = scores.get(i, 0.0) + idf * tf * (self.k1 + 1) / (tf + norm)
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], self.ids[kv[0]]))[:k]

@@ -124,19 +124,46 @@ def tsquery(question: str) -> str:
     return " | ".join(sorted(words))
 
 
-def fulltext(con: psycopg.Connection, strategy: str, question: str, k: int) -> list[tuple[str, float]]:
-    """Top `k` chunk ids by `ts_rank_cd`, best first; an empty query returns nothing."""
+def fulltext(
+    con: psycopg.Connection,
+    strategy: str,
+    question: str,
+    k: int,
+    path_patterns: Sequence[str] | None = None,
+) -> list[tuple[str, float]]:
+    """Top `k` chunk ids by `ts_rank_cd`, best first; an empty query returns nothing.
+
+    With `path_patterns`, only chunks whose path matches one of the LIKE patterns are ranked at
+    all; an empty list means no page is readable and nothing is returned.
+    """
     q = tsquery(question)
-    if not q:
+    if not q or path_patterns is not None and not path_patterns:
         return []
+    where = "strategy = %s AND tsv @@ query"
+    params: list[Any] = [q, strategy]
+    if path_patterns is not None:
+        where += " AND path LIKE ANY(%s)"
+        params.append(list(path_patterns))
+    params.append(k)
     rows = con.execute(
-        """SELECT chunk_id, ts_rank_cd(tsv, query, 32) AS rank
-           FROM chunks, to_tsquery('english', %s) query
-           WHERE strategy = %s AND tsv @@ query
-           ORDER BY rank DESC, chunk_id LIMIT %s""",
-        (q, strategy, k),
+        f"""SELECT chunk_id, ts_rank_cd(tsv, query, 32) AS rank
+            FROM chunks, to_tsquery('english', %s) query
+            WHERE {where}
+            ORDER BY rank DESC, chunk_id LIMIT %s""",
+        params,
     ).fetchall()
     return [(r[0], float(r[1])) for r in rows]
+
+
+def chunk_ids_under(con: psycopg.Connection, strategy: str, path_patterns: Sequence[str]) -> set[str]:
+    """The chunk ids of a strategy whose path matches one of the LIKE patterns."""
+    if not path_patterns:
+        return set()
+    rows = con.execute(
+        "SELECT chunk_id FROM chunks WHERE strategy = %s AND path LIKE ANY(%s)",
+        (strategy, list(path_patterns)),
+    ).fetchall()
+    return {r[0] for r in rows}
 
 
 def fetch_chunks(con: psycopg.Connection, ids: Sequence[str]) -> dict[str, dict[str, Any]]:
@@ -168,6 +195,16 @@ def all_chunks(con: psycopg.Connection, strategy: str) -> list[tuple[str, str]]:
         "SELECT chunk_id, embed_text FROM chunks WHERE strategy = %s ORDER BY chunk_id", (strategy,)
     ).fetchall()
     return [(r[0], r[1]) for r in rows]
+
+
+def sections(con: psycopg.Connection, strategy: str) -> list[str]:
+    """The handbook sections (path segment after content/handbook/) a strategy has chunks in."""
+    rows = con.execute(
+        """SELECT DISTINCT split_part(path, '/', 3) FROM chunks
+           WHERE strategy = %s AND path LIKE 'content/handbook/%%'""",
+        (strategy,),
+    ).fetchall()
+    return sorted(r[0] for r in rows)
 
 
 def count(con: psycopg.Connection, strategy: str) -> int:

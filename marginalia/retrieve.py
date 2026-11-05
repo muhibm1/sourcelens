@@ -22,6 +22,7 @@ from typing import Any
 import psycopg
 
 from . import store
+from .access import Policy, prefixes
 from .bm25 import BM25, lexemes
 from .embed import Embedder, Reranker
 from .vectors import VectorIndex
@@ -80,9 +81,12 @@ class Retriever:
         reranker: Reranker | None = None,
         rerank_chars: int | None = None,
         arms: str = "bm25,dense",
+        policy: Policy | None = None,
     ):
         self.con = con
         self.strategy = strategy
+        self.policy = policy or Policy.default()
+        self._allowed: dict[frozenset[str], tuple[list[str], set[str]]] = {}
         self.vectors = VectorIndex.load(index_root, strategy)
         self.embedder = embedder or Embedder(self.vectors.model)
         self._reranker = reranker
@@ -97,21 +101,44 @@ class Retriever:
         )
         self.timings: dict[str, float] = {}
 
-    def stages(self, question: str, *, arm_k: int = 20, rerank_k: int = 20) -> dict[str, list[str]]:
-        """Ranked chunk ids per stage; `reranked` only when a reranker was given."""
+    def allowed(self, groups: frozenset[str] | None) -> tuple[list[str] | None, set[str] | None]:
+        """(path patterns, chunk ids) an asker may see; (None, None) when nothing is filtered."""
+        if groups is None:
+            return None, None
+        if groups not in self._allowed:
+            sections = tuple(sorted(store.sections(self.con, self.strategy)))
+            pats = prefixes(self.policy.readable_sections(groups, sections))
+            self._allowed[groups] = (pats, store.chunk_ids_under(self.con, self.strategy, pats))
+        return self._allowed[groups]
+
+    def stages(
+        self,
+        question: str,
+        *,
+        arm_k: int = 20,
+        rerank_k: int = 20,
+        groups: frozenset[str] | None = None,
+    ) -> dict[str, list[str]]:
+        """Ranked chunk ids per stage; `reranked` only when a reranker was given.
+
+        With `groups`, every arm ranks only the chunks the policy lets those groups read.
+        """
+        pats, ids = self.allowed(groups)
         t = time.perf_counter()
-        ft = [cid for cid, _ in store.fulltext(self.con, self.strategy, question, arm_k)]
+        ft = [cid for cid, _ in store.fulltext(self.con, self.strategy, question, arm_k, pats)]
         self.timings["fulltext"] = _lap(t)
         t = time.perf_counter()
-        bm = [cid for cid, _ in self.bm25.search(lexemes(self.con, question), arm_k)]
+        bm = [cid for cid, _ in self.bm25.search(lexemes(self.con, question), arm_k, ids)]
         self.timings["bm25"] = _lap(t)
         t = time.perf_counter()
-        dn = [cid for cid, _ in self.vectors.search(self.embedder.query(question), arm_k)]
+        dn = [cid for cid, _ in self.vectors.search(self.embedder.query(question), arm_k, ids)]
         self.timings["dense"] = _lap(t)
         out = {"fulltext": ft, "bm25": bm, "dense": dn}
         if self.headings is not None:
             t = time.perf_counter()
-            out["headings"] = [cid for cid, _ in self.headings.search(lexemes(self.con, question), arm_k)]
+            out["headings"] = [
+                cid for cid, _ in self.headings.search(lexemes(self.con, question), arm_k, ids)
+            ]
             self.timings["headings"] = _lap(t)
         fused = [cid for cid, _ in rrf([out[a] for a in self.arms], weights=self.weights)]
         out["fused"] = fused
@@ -128,9 +155,17 @@ class Retriever:
             self.timings["rerank"] = _lap(t)
         return out
 
-    def search(self, question: str, k: int = 5, *, arm_k: int = 20, rerank_k: int = 20) -> list[Hit]:
+    def search(
+        self,
+        question: str,
+        k: int = 5,
+        *,
+        arm_k: int = 20,
+        rerank_k: int = 20,
+        groups: frozenset[str] | None = None,
+    ) -> list[Hit]:
         """The final top `k` hits with every stage's rank attached."""
-        st = self.stages(question, arm_k=arm_k, rerank_k=rerank_k)
+        st = self.stages(question, arm_k=arm_k, rerank_k=rerank_k, groups=groups)
         final = st.get("reranked", st["fused"])[:k]
         rows = store.fetch_chunks(self.con, final)
         hits = []

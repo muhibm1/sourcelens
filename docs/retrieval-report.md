@@ -326,6 +326,34 @@ corpus, and nomic dense without a reranker is the alternative when latency matte
 the dev-set recall it gives up. Nothing here was scored against the held-out split, which stays
 frozen until v0.2.0.
 
+## Permissions: a denied asker never sees a forbidden passage, at any stage
+
+Raw: `access-dev-base-headingplus.json`, `access-dev2-base-headingplus.json`. The policy in
+`access.py` gives six of the eleven sections an audience (finance to finance and managers,
+total-rewards and hiring to people and managers, people-group to people, leadership to managers,
+legal to legal); the other five are readable by everyone. For each scored question the
+evaluation runs three times on `bge-base` `heading+` fused and reranked: with no filter, as an
+asker in every group that may read the answer's page, and as an asker in every group that may
+read none of them (36 of 46 questions have such an asker; the other ten are answered from a
+public section).
+
+| gold set | recall@5, no filter | recall@5, authorised | chunks leaked to a denied asker, all stages | gold passages surfaced when denied |
+| --- | --- | --- | --- | --- |
+| dev | 0.804 | 0.826 | 0 | 0 of 36 |
+| dev2 | 0.478 | 0.543 | 0 | 0 of 36 |
+
+Two readings. The leak count is zero because the allowed set is an input to every arm, not a
+filter on the output: the full-text arm carries it as a path predicate in the SQL, BM25 and the
+dense search as a mask before the top 20 is taken. A filter applied after fusion would have
+passed this test on the gold passage too, but every forbidden chunk that took a rank would have
+pushed an allowed one down, and a question whose only answers are forbidden would have come back
+empty, which tells the asker the page exists. Second, authorised recall is higher than
+unfiltered (one question on dev, a net three on dev2) because the filter removes competitors:
+`com-02` and `co-01` are answered from public sections and lose nothing by never seeing finance
+or legal passages. One dev2 question (`ppl-09`) drops out of the top five under the filter; the
+reranker reorders a smaller pool differently. The policy is simulated, since the handbook is
+public, and the evaluation measures the property rather than any real company's rules.
+
 ## Freshness: what three months of edits do to the index and the questions
 
 `marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
