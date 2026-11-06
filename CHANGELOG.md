@@ -2,6 +2,9 @@
 
 ## v0.2.0 (2026-11-06)
 
+Held-out, scored once: recall@5 0.542 (unchanged), recall@20 0.833 (from 0.583), 12 of 24
+answered citing the gold passage.
+
 - Asker-language development set (`gold/dev2.jsonl`): the same 51 questions as `dev`, rewritten
   the way a new hire types them; recall@5 0.978 to 0.304 on the same index.
 - Default embedder `BAAI/bge-base-en-v1.5` and default chunker `heading+`; one `--index`

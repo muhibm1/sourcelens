@@ -38,12 +38,16 @@ number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the reas
 | `fixed`, `bge-small`, dense alone, no rerank | 0.522 | 0.196 | 0.292 | 25 ms |
 | `fixed`, `bge-small`, BM25 + dense fused, no rerank | 0.804 | 0.152 | 0.542 | about 60 ms |
 | `fixed`, `bge-small`, fused, reranked (v0.1.0 default) | **0.978** | 0.304 | 0.542 | 5.7 s |
-| `heading+`, `bge-base`, fused, reranked (current default) | 0.804 | 0.478 | not scored | 4.8 s |
+| `heading+`, `bge-base`, fused, reranked (current default) | 0.804 | 0.478 | 0.542 (v0.2.0) | 4.8 s |
 | `heading+`, `bge-base`, dense only, reranked | 0.717 | **0.543** | not scored | 4.8 s |
 | `heading+`, `nomic-embed-text-v1.5` with its prefixes, fused, reranked | 0.804 | 0.457 | not scored | 4.8 s |
 | `heading+`, `nomic-embed-text-v1.5`, dense only, no reranker | 0.783 | **0.543** | not scored | 0.1 s |
 
-The held-out column is scored once per frozen version and stays at v0.1.0 until v0.2.0.
+The held-out column is scored once per frozen version. For v0.2.0 the top-five number did not
+move (0.542, the same as v0.1.0), but the pool under it did: the share of held-out answers
+anywhere in the top 20 rose from 0.583 to 0.833, so the loss moved from search to ranking. With
+the model step on top (`--combine`), 12 of 24 held-out questions were answered citing the gold
+passage. That is the honest number for this version; the report has the breakdown.
 
 What the measurement decided, each written up in the report:
 
@@ -195,6 +199,6 @@ What it shows:
 
 ## What is not here yet
 
-The held-out split is scored once per frozen version and waits for v0.2.0. Latency on a CPU,
+The next version is chosen on the dev sets, not on the held-out result. Latency on a CPU,
 refusing when the passages shown do not answer the question, and a second corpus follow, listed
 in [docs/design.md](docs/design.md).

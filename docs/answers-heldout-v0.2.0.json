@@ -1,0 +1,579 @@
+{
+ "gold": "gold/heldout.jsonl",
+ "gold_sha256": "ad130c0da6966fa4fce5ed5d9e516dd8c04392d41223e294a9046846e4da3e88",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index-bge-base",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": true,
+ "combine": true,
+ "frozen": "v0.2.0",
+ "estimate": {
+  "model": "claude-haiku-5-5",
+  "questions": 28,
+  "calls": 56,
+  "input_tokens": 60326,
+  "output_tokens": 5320,
+  "dollars": 0.0087,
+  "priced": true
+ },
+ "summary": {
+  "scored": 24,
+  "traps": 4,
+  "k": 5,
+  "recall_original": 0.542,
+  "recall_rewritten": 0.5,
+  "answered_with_correct_citation": 0.5,
+  "citation_precision": 0.293,
+  "false_refusals": 4,
+  "trap_refusals": 2,
+  "ledger": {
+   "model": "claude-haiku-5-5",
+   "calls": 56,
+   "cached": 0,
+   "input_tokens": 477368,
+   "output_tokens": 21011,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "per_question": [
+   {
+    "id": "h-01",
+    "kind": "lookup",
+    "rewritten": "What is the maximum duration of paid parental leave following the birth of a child, and is there a deadline or expiration window within which the leave must be taken?",
+    "rank_original": 9,
+    "rank_rewritten": 13,
+    "answer": {
+     "text": "You have 16 weeks of paid parental leave, which you can take all at once or split into up to three segments [5]. The leave must be used within your child's first birthday (or first anniversary of adoption) [5]. If you're based in the UAE, Poland, Denmark, or Luxembourg, country-specific rules may apply instead [1][2][3][4].",
+     "citations": [
+      5,
+      1,
+      2,
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "h-02",
+    "kind": "lookup",
+    "rewritten": "Does parental leave eligibility extend to adoption and foster placement, or is it limited to childbirth?",
+    "rank_original": 9,
+    "rank_rewritten": 13,
+    "answer": {
+     "text": "Yes, the leave covers adoption as well as birth. GitLab Parental Leave applies to team members who become parents through childbirth, adoption, fostering, or surrogacy [2]. The US policy covers a child who was born or newly adopted during employment [4], and France's Additional Birth Leave covers children born or adopted on or after 1 January 2026 [1].",
+     "citations": [
+      2,
+      4,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     4,
+     1
+    ]
+   },
+   {
+    "id": "h-03",
+    "kind": "lookup",
+    "rewritten": "Is there a tuition reimbursement or professional development benefit for certification course fees, and what is the maximum reimbursable amount?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. The Growth and Development Fund provides up to $10,000 each year for career development [5]. Certifications relevant to your development may be reimbursed through the fund, but a final grade report or certificate of completion is required [3]. Eligibility is subject to tenure, performance, and available budget [5].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5,
+     3
+    ]
+   },
+   {
+    "id": "h-04",
+    "kind": "temporal",
+    "rewritten": "What is the approved process and system for submitting an educational assistance reimbursement request for a course now that the issue tracker is retired?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "New G&D requests, including course reimbursements, must be submitted through Compass [2]. Shorter non-academic courses relevant to your development can qualify, but you'll need a final grade report or certificate of completion [3]. Claim the cost afterward in Navan using the G&D expense type [4].",
+     "citations": [
+      2,
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "h-05",
+    "kind": "lookup",
+    "rewritten": "Is there any employer-provided benefit coverage for employees in my country, such as group life insurance or statutory death-in-service benefits, if no company life insurance plan is offered locally?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Yes, if local life insurance isn't available in your country, GitLab provides $20,000 in coverage that you can direct to any beneficiary you choose [2]. This applies only where no separate entity-specific life insurance exists, and you must choose the beneficiary and submit the Expression of Wishes form through Workday [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-06",
+    "kind": "lookup",
+    "rewritten": "What is the deadline for submitting written interview documentation and feedback after a candidate interview under the hiring policy?",
+    "rank_original": null,
+    "rank_rewritten": 9,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-07",
+    "kind": "lookup",
+    "rewritten": "Is it permitted to store candidate interview notes in an approved cloud document platform and reference them through a shared link under the recruiting and hiring records policy?",
+    "rank_original": 9,
+    "rank_rewritten": 17,
+    "answer": {
+     "text": "The handbook doesn't address interview notes specifically. For Google Docs referred to in the handbook, it advises against linking directly and instead naming the doc, because linked docs can lead to unintended sharing and access requests [3]. The handbook also asks that a synchronous discussion captured in a Google Doc be summarized into the related issue or MR, with a bookmark to the agenda item [1].",
+     "citations": [
+      3,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     1
+    ]
+   },
+   {
+    "id": "h-08",
+    "kind": "lookup",
+    "rewritten": "Which procurement role or department is responsible for approving and managing a marketing services vendor contract with an annual value of $40,000?",
+    "rank_original": 12,
+    "rank_rewritten": 16,
+    "answer": {
+     "text": "The GitLab Procurement team manages the execution and archiving of all vendor contracts [5]. Depending on the amount of spend, Procurement will assist or lead in negotiating pricing and commercial terms [3]. For questions about a specific agreement, tag the relevant Procurement team member in your existing request [5].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5,
+     3
+    ]
+   },
+   {
+    "id": "h-09",
+    "kind": "lookup",
+    "rewritten": "When does access to the alumni/former-employees Slack channel begin following an employee's separation date?",
+    "rank_original": 19,
+    "rank_rewritten": 27,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-10",
+    "kind": "lookup",
+    "rewritten": "What is the process for submitting a voluntary resignation notice for an employee working remotely from France, and which people team, manager, or payroll contact receives it?",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "Resignations from France go to the legal department at legal-employment@gitlab.com, in addition to submitting your resignation in Workday [1]. Send a copy of your resignation letter to that address [1][3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "h-11",
+    "kind": "lookup",
+    "rewritten": "What is the offboarding procedure for handling open code review requests (merge requests) before separation from the company?",
+    "rank_original": 4,
+    "rank_rewritten": 6,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-12",
+    "kind": "lookup",
+    "rewritten": "What is the required timeline for managers to deliver 360 feedback results to employees after the feedback cycle closes?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Managers should send the results within 48 hours of the feedback cycle closing, so they can prepare for the meeting [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-13",
+    "kind": "lookup",
+    "rewritten": "Is 360-degree feedback intended to be the primary input to the annual performance review process?",
+    "rank_original": 4,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "No. The 360 is meant to support development and should not be used as a performance management tool [2]. It should not be the only data point used to evaluate performance, and because it is a single, anonymous snapshot, it should not be the core data point [4][5].",
+     "citations": [
+      2,
+      4,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     2,
+     4
+    ]
+   },
+   {
+    "id": "h-14",
+    "kind": "lookup",
+    "rewritten": "Is there a people policy on written communication in a language other than the company's working language when all parties share that language?",
+    "rank_original": 8,
+    "rank_rewritten": 13,
+    "answer": {
+     "text": "Yes, using another language is optional, and this guidance covers written one-to-one communication, such as merge request comments between an author and reviewer [1]. Stick to the few simple phrases in the handbook's table, such as \"hello,\" \"thank you,\" or \"well done,\" and always include the language used and an English translation [1]. This guidance does not cover merge request descriptions or commit messages, and when in doubt, use American English [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "h-15",
+    "kind": "lookup",
+    "rewritten": "Which approved authenticator app should I use to store one-time multi-factor authentication codes?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "GitLab team members should use 1Password to manage TOTP codes, which are the six-digit one-time codes that change every 30 seconds [1]. Your 1Password is also where you'd keep your Adaptive Insights password if you're assigned that access [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4
+    ]
+   },
+   {
+    "id": "h-16",
+    "kind": "lookup",
+    "rewritten": "Is personal use of a company-issued laptop permitted under the acceptable use policy for company devices and equipment?",
+    "rank_original": null,
+    "rank_rewritten": 6,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-17",
+    "kind": "lookup",
+    "rewritten": "What do the company's people policies mean by the term \"manager of one\"?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "In an all-remote organization, each team member is expected to be a manager of one, an attribute tied to the Efficiency value [1]. It means setting your own daily priorities, the tone of your work, and what needs to get done, so self-leadership is essential in any role [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-18",
+    "kind": "lookup",
+    "rewritten": "Usually yes, for internal discussion. Competitive research often involves looking at public products, and sharing what you saw with your team in Slack is normal. A few things can change the answer:",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Yes, if the screenshot comes from a publicly available source and you share it with commentary or critical analysis [1]. Screenshots taken from a competitor's free trial or paid account for benchmarking, or posted without commentary, are not allowed [2]. The guidelines don't address Slack specifically, so check with #legal if you're unsure [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "h-19",
+    "kind": "lookup",
+    "rewritten": "What does the company's fraud policy define as fraud, including what counts as fraudulent conduct, misrepresentation, or misappropriation?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Fraud is defined as knowingly misrepresenting the truth or concealing a material fact to induce another person to act to their detriment [1]. It can involve conduct such as falsifying records, misappropriating assets, or disclosing confidential and proprietary information to outside parties [1]. There is no set monetary threshold that defines fraud [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-20",
+    "kind": "lookup",
+    "rewritten": "Where can employees find the organizational chart showing reporting lines and manager-to-direct-report relationships?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You can see the most up-to-date org chart by logging into Workday, choosing the Profile section, and selecting Team from the left sidebar to view Org Chart [1]. Workday is the HRIS and the Single Source of Truth for team member and organizational information [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-21",
+    "kind": "lookup",
+    "rewritten": "What is the approximate length of the employee handbook, in pages or word count?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The handbook is over two thousand pages long [1]. Page counts are estimated by counting words across the handbook's Markdown files and converting that total to pages [2][5].",
+     "citations": [
+      1,
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     5
+    ]
+   },
+   {
+    "id": "h-22",
+    "kind": "lookup",
+    "rewritten": "What is the company's communication guideline on providing full context in messages, and what is the rationale behind it?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "The handbook says GitLab is remote-only with people located all over the world, so teams should be explicit and provide as much context as possible to avoid confusion [5]. Co-founder Sid Sijbrandij adds that when information arrives without context, people have to recreate the context themselves because there is no clear place to put it [3].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "h-23",
+    "kind": "lookup",
+    "rewritten": "Where does the public employee handbook state the company's ten-year vision or long-term strategy?",
+    "rank_original": 5,
+    "rank_rewritten": 8,
+    "answer": {
+     "text": "Yes, the company vision is on a 10-year cadence and has its own page at /handbook/company/vision/ [1][2]. The vision is the inspiration for the company's 30-year mission and is reflected in the 3-year company strategy [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "h-24",
+    "kind": "multi",
+    "rewritten": "What is the company's parental leave policy, and what is the annual professional development or learning stipend amount?",
+    "rank_original": 19,
+    "rank_rewritten": 29,
+    "answer": {
+     "text": "GitLab offers paid Parental Leave to any team member, regardless of gender, who becomes a parent through birth or adoption [3]. The leave is 16 weeks of paid time, available from your first day, and must be used within the child's first birthday or first adoption anniversary; it can be taken all at once or split into up to three segments [4]. Learning budget: Not in the handbook.",
+     "citations": [
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "h-trap-01",
+    "kind": "trap",
+    "rewritten": "How many paid time off (PTO) days is an employee entitled to per calendar year under the company's time off policy?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Your statutory vacation entitlement depends on your employing entity: Netherlands team members get at least 20 vacation days per year [1], UK team members get 28 days total, including 8 public holidays [3], and Belgian team members get 20 statutory vacation days [5]. GitLab's Flexible PTO sets no annual limit, provided you coordinate with your manager and make a coverage plan [4].",
+     "citations": [
+      1,
+      3,
+      5,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     3,
+     5,
+     4
+    ]
+   },
+   {
+    "id": "h-trap-02",
+    "kind": "trap",
+    "rewritten": "What is the company policy on dress code and attire for employees during customer calls?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Team members must be properly dressed for all video calls, which means wearing clothing that covers the top and bottom of the body [1]. There is no strict dress code, but if you cannot be properly dressed for the whole call, you should not join and should watch the recording later instead [1]. For customer calls, avoid eating while presenting or facilitating, and if unavoidable, turn off your video and mute your mic [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "h-trap-03",
+    "kind": "trap",
+    "rewritten": "What is the on-call compensation rate for engineering employees under the company's compensation and pay policy?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "h-trap-04",
+    "kind": "trap",
+    "rewritten": "What is the employer contribution rate for the company retirement and pension plan for employees working in Germany?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   }
+  ]
+ }
+}

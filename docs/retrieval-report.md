@@ -226,6 +226,32 @@ levers that attack vocabulary mismatch at the retrieval stage, in this order: a 
 model (`bge-base`, `e5-base`), query expansion from the handbook's own glossary and page titles,
 and fusing a third arm over heading paths alone. Each is one `eval` run on a new dev set.
 
+## Held-out split, scored once for v0.2.0
+
+Raw: `heldout-v0.2.0.json`, `answers-heldout-v0.2.0.json`. Version v0.2.0 (`heading+`,
+`bge-base`, BM25 and dense fused, reranked; answers on `claude-haiku-5-5` with the rewrite
+combined with the original question) was frozen and the 28-question held-out split scored once,
+after every choice in this report had been made on the dev sets.
+
+| stage | recall@5 v0.1.0 | recall@5 v0.2.0 | recall@20 v0.1.0 | recall@20 v0.2.0 |
+| --- | --- | --- | --- | --- |
+| dense | 0.292 | 0.542 | 0.583 | 0.708 |
+| fused | 0.542 | 0.583 | 0.583 | 0.833 |
+| reranked | 0.542 | 0.542 | 0.583 | 0.833 |
+
+Answers: 12 of 24 cited the gold passage, every one of them a case where it was among the five
+shown; 4 refused and 8 answered from other passages when it was not. Combining the rewrite gave
+0.500 retrieval against 0.542 for the question alone, the opposite of both dev sets. Two of the
+four held-out traps were answered with citations that do address the question (statutory
+vacation by country, the video-call dress code), so, like `trap-02` in dev, they look answerable;
+the pinned split is not edited.
+
+What it says. The work since v0.1.0 fixed the problem it was aimed at: ten of 24 held-out
+answers never reached the reranker's pool then, four do not now. It did not move the top five,
+because the reranker places what the pool gained no better than before, and the rewrite gain
+measured on dev2 did not carry over. Both are observations, not inputs: the next change is
+chosen on the dev sets, and this split waits for the next frozen version.
+
 ## Round three: a second dev set in the asker's words, a larger embedder, weighted fusion
 
 The held-out result said the system fails when a question does not use the page's words. To work
