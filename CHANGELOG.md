@@ -7,9 +7,12 @@
   questions whose passage was not shown; correct answers 28 to 29 (dev 40 to 41).
 - Ten passages shown to the model by default (`--k 10`, was 5): with the combined search and the
   strict prompt, 32 of 46 on the asker's words, 43 of 46 on the page's, 15 of 15 two-passage.
-- `scripts/rank_variants.py` scores eleven reordering rules on one reranker pass (dev sets
-  only). None holds on both sets, so the reranker's ordering stays; see round four in
-  `docs/retrieval-report.md`.
+- `gold/dev3.jsonl`: 123 more dev questions over pages no other split cites, drafted with
+  `scripts/draft_gold.py` (anchors checked verbatim, a second model judges each answerable).
+- The reranker's score now gets a small prior from the fused rank (`--rank-prior`, default 0.5;
+  0 restores v0.2.0). Of the eleven rules `scripts/rank_variants.py` scores, it is the only one
+  at the same cost never worse on dev, dev2 or dev3; recall@5 0.804 to 0.826, 0.478 to 0.500,
+  0.854 to 0.870. The answer-step numbers in the README were measured before it.
 - The answer summary splits refusals by whether the gold passage was shown, so a refusal on a
   retrieval miss is no longer counted as a false refusal.
 

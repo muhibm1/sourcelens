@@ -35,7 +35,7 @@ from .eval import access as access_mod
 from .eval import answers as answers_mod
 from .eval import gold as gold_mod
 from .eval import metrics
-from .retrieve import STAGES, Retriever
+from .retrieve import RANK_PRIOR, STAGES, Retriever
 from .vectors import VectorCache, VectorIndex
 
 CORPUS = Path("corpus/handbook")
@@ -177,6 +177,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
                     args.index,
                     reranker=reranker,
                     rerank_chars=args.rerank_chars,
+                    rank_prior=args.rank_prior,
                     arms=args.arms,
                 )
                 results, lat = [], []
@@ -204,6 +205,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
                     "model": reranker.model if reranker else None,
                     "k": args.rerank_k,
                     "chars": args.rerank_chars,
+                    "rank_prior": args.rank_prior,
                 }
                 summary["per_question"] = {
                     res.item.id: {s: res.first(s) for s in stages}
@@ -527,6 +529,12 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--rerank-model", default=RERANK_MODEL)
     e.add_argument(
         "--rerank-chars", type=int, default=None, help="pass only the first N characters of a passage"
+    )
+    e.add_argument(
+        "--rank-prior",
+        type=float,
+        default=RANK_PRIOR,
+        help="subtract this times log(1 + fused rank) from each reranker score; 0 turns it off",
     )
     e.add_argument("--no-rerank", action="store_true")
     e.add_argument("--frozen", default=None, help="version label; required to score the held-out split")

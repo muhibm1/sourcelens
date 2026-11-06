@@ -38,7 +38,8 @@ number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the reas
 | `fixed`, `bge-small`, dense alone, no rerank | 0.522 | 0.196 | 0.292 | 25 ms |
 | `fixed`, `bge-small`, BM25 + dense fused, no rerank | 0.804 | 0.152 | 0.542 | about 60 ms |
 | `fixed`, `bge-small`, fused, reranked (v0.1.0 default) | **0.978** | 0.304 | 0.542 | 5.7 s |
-| `heading+`, `bge-base`, fused, reranked (current default) | 0.804 | 0.478 | 0.542 (v0.2.0) | 4.8 s |
+| `heading+`, `bge-base`, fused, reranked (v0.2.0 default) | 0.804 | 0.478 | 0.542 (v0.2.0) | 4.8 s |
+| the same, reranker score less 0.5 log(fused rank) (current default) | 0.826 | 0.500 | not scored | 4.8 s |
 | `heading+`, `bge-base`, dense only, reranked | 0.717 | **0.543** | not scored | 4.8 s |
 | `heading+`, `nomic-embed-text-v1.5` with its prefixes, fused, reranked | 0.804 | 0.457 | not scored | 4.8 s |
 | `heading+`, `nomic-embed-text-v1.5`, dense only, no reranker | 0.783 | **0.543** | not scored | 0.1 s |
@@ -61,6 +62,12 @@ What the measurement decided, each written up in the report:
   with a longer window (`nomic-embed-text-v1.5`, once given the prefixes it was trained with)
   reaches the same ceiling and misses the same twelve. Those answers need the query rewritten
   into the page's register, which is a model call.
+- A third dev set (`gold/dev3.jsonl`, 123 model-drafted questions over 123 pages no other set
+  uses, each answer quote checked verbatim and judged by a second model) is big enough to tell
+  ranking rules apart. One rule held on all three sets: let the reranker overturn the fused
+  order only by a clear margin. It gains one to two questions per set at no extra cost and is
+  now the default. The set is easier than the asker-language one, so it measures ordering,
+  not vocabulary.
 - Questions that need two passages (`gold/multi.jsonl`, 15 of them in the asker's words) get
   both into the top five 9 times out of 15 (coverage@5 0.70); the two that span pages or
   sections sit at ranks 23 and 36, because one query carries both halves of the question.

@@ -49,13 +49,17 @@ def rules(st: dict, scores: list[float]) -> dict[str, list[str]]:
     fused = st["fused"]
     head = fused[: len(scores)]
     sc = dict(zip(head, scores, strict=True))
-    out = {"fused": fused}
+    out = {"bm25": st["bm25"], "dense": st["dense"], "fused": fused}
     for n in (10, 20, 30, 40):
         out[f"rerank top {n}"] = sorted(fused[:n], key=lambda c: (-sc[c], c)) + fused[n:]
     rr40 = out["rerank top 40"]
     for w in (0.25, 0.5, 1.0):
         out[f"rrf(rerank, fused) w{w}"] = [c for c, _ in rrf([rr40, fused], weights=[1.0, w])]
     out["rrf(rerank, dense) w0.5"] = [c for c, _ in rrf([rr40, st["dense"]], weights=[1.0, 0.5])]
+    for n in (20, 30):
+        out[f"top {n}: score - 0.5 log(rank)"] = (
+            sorted(fused[:n], key=lambda c: (-(sc[c] - 0.5 * math.log(1 + fused.index(c))), c)) + fused[n:]
+        )
     for a in (0.5, 1.0):
         out[f"score - {a} log(fused rank)"] = (
             sorted(head, key=lambda c: (-(sc[c] - a * math.log(1 + fused.index(c))), c)) + fused[len(head) :]

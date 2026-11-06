@@ -14,6 +14,7 @@ was lost: never retrieved, retrieved but not fused high enough, or fused and the
 
 from __future__ import annotations
 
+import math
 import re
 import time
 from dataclasses import dataclass, field
@@ -29,6 +30,7 @@ from .embed import Embedder, Reranker
 from .vectors import VectorIndex
 
 RRF_K = 60
+RANK_PRIOR = 0.5  # 0 is the reranker alone; chosen on dev, dev2 and dev3, see the report
 STAGES = ("fulltext", "bm25", "dense", "headings", "fused", "reranked")
 # A clause boundary: ", and" or " and" followed by a word that starts a new question.
 _CLAUSE = re.compile(
@@ -94,6 +96,16 @@ def rrf(
     return sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
 
 
+def rerank_order(head: list[str], scores: list[float], prior: float = RANK_PRIOR) -> list[str]:
+    """Order the fused head by reranker score less `prior * log(1 + fused position)`.
+
+    With `prior` 0 this is the reranker alone. A small prior breaks the reranker's near-ties in
+    favour of what fusion already ranked high; round four in the report measured it.
+    """
+    adj = [s - prior * math.log(1 + i) for i, s in enumerate(scores)]
+    return [c for c, _ in sorted(zip(head, adj, strict=True), key=lambda p: (-p[1], p[0]))]
+
+
 class Retriever:
     """Searches one chunking strategy's index with all four stages available."""
 
@@ -105,6 +117,7 @@ class Retriever:
         embedder: Embedder | None = None,
         reranker: Reranker | None = None,
         rerank_chars: int | None = None,
+        rank_prior: float = RANK_PRIOR,
         arms: str = "bm25,dense",
         policy: Policy | None = None,
     ):
@@ -117,6 +130,7 @@ class Retriever:
         self._reranker = reranker
         self._rerank_on = reranker is not None
         self.rerank_chars = rerank_chars
+        self.rank_prior = rank_prior
         self.bm25 = BM25.from_store(con, strategy)
         parsed = [a.strip().split(":") for a in arms.split(",") if a.strip()]
         self.arms = tuple(a[0] for a in parsed)
@@ -181,8 +195,7 @@ class Retriever:
                 rows[c]["text"][: self.rerank_chars] if self.rerank_chars else rows[c]["text"] for c in head
             ]
             scores = self._reranker.score(question, texts)
-            order = sorted(zip(head, scores, strict=True), key=lambda p: (-p[1], p[0]))
-            out["reranked"] = [cid for cid, _ in order] + fused[rerank_k:]
+            out["reranked"] = rerank_order(head, scores, self.rank_prior) + fused[rerank_k:]
             self.timings["rerank"] = _lap(t)
         return out
 

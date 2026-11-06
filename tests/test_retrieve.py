@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from marginalia.retrieve import rrf
+from marginalia.retrieve import rerank_order, rrf
 from marginalia.vectors import VectorIndex
 
 
@@ -113,3 +113,14 @@ def test_clauses_split_only_at_a_second_question():
         "Where did the extra day off for family and friends come from?"
     ]
     assert interleave([["a", "b", "c"], ["b", "d"]]) == ["a", "b", "d", "c"]
+
+
+def test_rerank_order_with_no_prior_is_the_reranker_alone():
+    assert rerank_order(["a", "b", "c"], [0.1, 0.9, 0.5], prior=0) == ["b", "c", "a"]
+
+
+def test_rerank_prior_breaks_near_ties_toward_the_fused_order():
+    # b scores a hair above a, but a was fused first: the prior keeps a ahead
+    assert rerank_order(["a", "b"], [1.00, 1.05], prior=0.5) == ["a", "b"]
+    # a clear reranker win still overrides the fused order
+    assert rerank_order(["a", "b"], [1.0, 3.0], prior=0.5) == ["b", "a"]

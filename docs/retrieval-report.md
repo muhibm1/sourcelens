@@ -451,7 +451,8 @@ chunk, which the index already does, is the start of fixing that; answering with
 
 ## Round four: the step from the pool to the top five
 
-Raw: `rank-variants.txt`; rerun with `scripts/rank_variants.py`. The v0.2.0 held-out result
+Raw: `rank-variants.txt`, `dev2-rank-prior.json` (the new default run end to end); rerun with
+`scripts/rank_variants.py`. The v0.2.0 held-out result
 showed the loss sitting between the top 20 (0.833) and the top 5 (0.542). This round asked
 whether a different reordering rule closes that gap, chosen on the two dev sets only.
 `bge-reranker-base` scored everything fusion pools (up to 40 passages) once, and eleven rules
@@ -468,13 +469,46 @@ were scored on that same output. One question is 0.022 on either set.
 | RRF of reranked and dense, dense weight 0.5 | 0.739 | 0.826 | 0.565 | 0.652 |
 | reranker score minus 0.5 log(fused rank) | 0.870 | 0.913 | 0.457 | 0.630 |
 
-What it says. No rule wins on both sets. Every rule that gains on one set loses on the other,
-or moves one to three questions: within what 46 questions can tell apart. Letting dense vote
-again helps the asker's wording by four questions and costs the page's wording three. Reranking
-deeper (30 or 40) adds two questions at recall@10 on each set, which is the depth the model
-now reads, but doubles the reranker's time, already the slowest step. So the default stays as
-it is. The top-five gap is better closed where v0.3 already closed it: the model reads ten
-passages, and on dev2 that took correct cited answers from 29 to 32 of 46.
+What it said on two sets. No rule won on both. Every rule that gained on one set lost on the
+other, or moved one to three questions, within what 46 questions can tell apart. Letting dense
+vote again helps the asker's wording by four questions and costs the page's wording three.
+
+### A third dev set, to tell the rules apart
+
+`gold/dev3.jsonl`, 123 questions, made with `scripts/draft_gold.py`:
+
+1. 159 pages sampled with a fixed seed, in proportion to each handbook section's size, from the
+   pages no other split cites (held-out included), so the set adds pages instead of repeating
+   them.
+2. A model (`claude-sonnet-5-5`) read each page and wrote one question in a new hire's words,
+   told not to reuse the page's terms, plus the exact words that answer it.
+3. Dropped: 20 drafts whose anchor was not verbatim in the page, under eight words, or shared
+   more than half the question's words; then 16 more that a second model (`claude-haiku-5-5`),
+   reading only the question and the text around the anchor, did not judge answerable and
+   worth asking.
+
+What it is and is not. It is three times the size of dev2 and covers 123 pages the other sets
+never touch. It is easier than dev2: BM25 alone finds 0.683 at recall@5 against 0.130, so its
+wording sits much closer to the page's than a real asker's, even though the drafting prompt
+asked otherwise. It measures ordering well and vocabulary mismatch poorly. One question is
+0.008 on it.
+
+| rule | dev r@5 / r@10 | dev2 r@5 / r@10 | dev3 r@5 / r@10 | reranker reads |
+| --- | --- | --- | --- | --- |
+| rerank top 20 (v0.2.0) | 0.804 / 0.870 | 0.478 / 0.587 | 0.854 / 0.927 | 20 |
+| rerank top 20, score less 0.5 log(fused rank) | 0.826 / 0.870 | 0.500 / 0.609 | 0.870 / 0.927 | 20 |
+| rerank top 30, score less 0.5 log(fused rank) | 0.870 / 0.913 | 0.478 / 0.652 | 0.886 / 0.943 | 30 |
+| rerank top 40, score less 0.5 log(fused rank) | 0.870 / 0.913 | 0.457 / 0.630 | 0.878 / 0.951 | 40 |
+| rerank top 30 | 0.848 / 0.913 | 0.457 / 0.609 | 0.878 / 0.935 | 30 |
+
+What it says. The rank prior (subtract half the log of a passage's fused position from its
+reranker score, so the reranker needs a clear margin to overturn what both arms agreed on) is
+the one rule at the same cost that is never worse than the v0.2.0 order on any of the three
+sets at recall@1, 3, 5 or 10. The gain is small: one question on dev, one on dev2, two on dev3 at
+recall@5, and five more first-place hits on dev3. Reading 30 passages with the same prior gains
+more at recall@10 (the depth the model now reads) on every set, for half again the reranker's
+time, so it is an option (`--rerank-k 30`), not the default. The prior was chosen on these
+three sets, so the next held-out score is its real test.
 
 ## What the gold set is, and what it is not
 
@@ -508,7 +542,8 @@ and is pinned by hash once it exists.
    fills the pool but not the top five. The multi-hop step is a model-side change (answer per
    part, or read more than five passages), measured against `gold/multi.jsonl`. Reading ten
    answered all 15.
-6. The reranker's ordering stays. Eleven reordering rules on one reranker pass found nothing
-   that holds on both dev sets; the gap between the pool and the top five is met by showing
-   the model ten passages, not by reordering. A larger gold set is what would tell these rules
-   apart.
+6. The reranker's score gets a small prior from the fused rank (`--rank-prior 0.5`, the default
+   since v0.3). Two dev sets could not tell eleven rules apart; a third, model-drafted set of
+   123 questions could, and this was the only rule at the same cost never worse on any of the
+   three. Its gain is
+   small and the held-out split has not seen it.
