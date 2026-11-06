@@ -83,7 +83,7 @@ def run(
     on_question: Callable[[QuestionResult], None] | None = None,
 ) -> Summary:
     """Run every gold question; `retrieve` returns the top rows (with chunk_id, path, text) for a query."""
-    ledger = ans.Ledger(provider.model)
+    ledger = ans.Ledger(provider.model, billed=getattr(provider, "billed", True))
     results: list[QuestionResult] = []
     for item in items:
         rows = retrieve(item.question)

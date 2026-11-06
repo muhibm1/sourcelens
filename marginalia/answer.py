@@ -16,6 +16,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -73,6 +75,8 @@ class Provider(Protocol):
 class AnthropicProvider:
     """The real call. Reads ANTHROPIC_API_KEY from the environment; imports the SDK lazily."""
 
+    billed = True
+
     def __init__(self, model: str = DEFAULT_MODEL, effort: str = "low"):
         self.model = model
         self.effort = effort
@@ -97,6 +101,71 @@ class AnthropicProvider:
         return Completion(text, r.usage.input_tokens, r.usage.output_tokens, r.stop_reason or "end_turn")
 
 
+class CliProvider:
+    """The same call through the `claude` command line, billed to a subscription, not API credit.
+
+    The command line adds a short fixed preamble of its own to the system prompt, so token counts
+    are higher than the API's and replies can differ slightly; `max_tokens` is not enforced on
+    this route. Reported token counts include that preamble and any cached prompt tokens.
+    """
+
+    billed = False
+
+    def __init__(self, model: str = DEFAULT_MODEL, binary: str = "claude", timeout: int = 300):
+        self.model = model
+        self.binary = binary
+        self.timeout = timeout
+
+    def command(self, system: str) -> list[str]:
+        """The argument array for one call: no tools, no settings, no saved session, our system prompt."""
+        return [
+            self.binary,
+            "-p",
+            "--model",
+            self.model,
+            "--tools",
+            "",
+            "--no-session-persistence",
+            "--setting-sources",
+            "",
+            "--strict-mcp-config",
+            "--system-prompt",
+            system,
+            "--output-format",
+            "json",
+        ]
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> Completion:
+        """One call; the user prompt goes on stdin; an error reply raises instead of scoring as empty."""
+        if shutil.which(self.binary) is None:
+            raise RuntimeError(f"{self.binary} is not on PATH")
+        r = subprocess.run(
+            self.command(system),
+            input=user,
+            capture_output=True,
+            text=True,
+            timeout=self.timeout,
+            check=False,
+        )
+        try:
+            d = json.loads(r.stdout)
+        except json.JSONDecodeError as e:
+            raise RuntimeError(f"{self.binary} returned no JSON (exit {r.returncode})") from e
+        if d.get("is_error"):
+            raise RuntimeError(f"{self.binary}: {str(d.get('result', ''))[:200]}")
+        u = d.get("usage", {})
+        inp = (
+            int(u.get("input_tokens", 0))
+            + int(u.get("cache_creation_input_tokens", 0))
+            + int(u.get("cache_read_input_tokens", 0))
+        )
+        text = str(d.get("result", "")).strip()
+        stop = d.get("stop_reason") or "end_turn"
+        if stop == "refusal":
+            text = ""
+        return Completion(text, inp, int(u.get("output_tokens", 0)), stop)
+
+
 class ReplayProvider:
     """Records every completion in a JSONL file and serves repeats from it, so reruns cost nothing.
 
@@ -107,6 +176,7 @@ class ReplayProvider:
         self.path = path
         self.inner = inner
         self.model = inner.model if inner else self._stored_model()
+        self.billed = getattr(inner, "billed", True) if inner else False
         self._cache: dict[str, dict[str, Any]] = {}
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -165,6 +235,7 @@ class Ledger:
     output_tokens: int = 0
     calls: int = 0
     cached: int = 0
+    billed: bool = True
 
     def add(self, c: Completion) -> None:
         """Record one completion."""
@@ -176,8 +247,8 @@ class Ledger:
         self.output_tokens += c.output_tokens
 
     def dollars(self) -> float:
-        """Cost at the first-party list price; 0 for an unknown model."""
-        return cost(self.model, self.input_tokens, self.output_tokens)
+        """API cost at the first-party list price; 0 for an unknown model or a subscription route."""
+        return cost(self.model, self.input_tokens, self.output_tokens) if self.billed else 0.0
 
     def as_dict(self) -> dict[str, Any]:
         """Plain data for the report."""
@@ -187,6 +258,7 @@ class Ledger:
             "cached": self.cached,
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
+            "billed": self.billed,
             "dollars": round(self.dollars(), 4),
         }
 

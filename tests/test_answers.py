@@ -132,3 +132,50 @@ def test_run_scores_citations_refusals_and_rewrite_recall():
     assert s.false_refusals == 0 and s.trap_refusals == 1
     assert s.ledger["calls"] == 4 and s.ledger["dollars"] > 0
     assert "refusals on traps                    1 of 1" in answers_mod.render(s)
+
+
+def test_cli_provider_builds_a_toolless_call_and_reads_its_json(monkeypatch):
+    """The command has no tools and our system prompt; usage sums cached tokens; an error reply raises."""
+    import subprocess
+
+    calls = []
+
+    class R:
+        returncode = 0
+        stdout = json.dumps(
+            {
+                "result": "Bank statements are not accepted [1].",
+                "is_error": False,
+                "stop_reason": "end_turn",
+                "usage": {
+                    "input_tokens": 3,
+                    "cache_creation_input_tokens": 100,
+                    "cache_read_input_tokens": 50,
+                    "output_tokens": 9,
+                },
+            }
+        )
+
+    def fake_run(cmd, **kw):
+        calls.append((cmd, kw))
+        return R()
+
+    monkeypatch.setattr(ans.shutil, "which", lambda b: "/usr/bin/claude")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    p = ans.CliProvider("claude-haiku-5-5")
+    c = p.complete("SYS", "the question", max_tokens=10)
+    cmd, kw = calls[0]
+    assert cmd[cmd.index("--tools") + 1] == "" and cmd[cmd.index("--system-prompt") + 1] == "SYS"
+    assert kw["input"] == "the question" and "the question" not in cmd
+    assert c.text.startswith("Bank") and c.input_tokens == 153 and c.output_tokens == 9
+    assert not p.billed
+    R.stdout = json.dumps({"result": "Authentication error", "is_error": True})
+    with pytest.raises(RuntimeError):
+        p.complete("SYS", "q", max_tokens=10)
+
+
+def test_ledger_on_a_subscription_route_counts_tokens_but_no_dollars():
+    """Calls and tokens are kept; dollars are zero and the report says it was not billed."""
+    led = ans.Ledger("claude-haiku-5-5", billed=False)
+    led.add(ans.Completion("x", 1000, 100))
+    assert led.calls == 1 and led.dollars() == 0.0 and led.as_dict()["billed"] is False

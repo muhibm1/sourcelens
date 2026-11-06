@@ -259,14 +259,30 @@ def _print_summary(strategy: str, s: dict, stages: tuple[str, ...]) -> None:
 
 
 def _provider(args: argparse.Namespace) -> ans.Provider:
-    """The recorded provider: replay-only with --replay-only, else the real call behind the record."""
-    path = args.replay or REPLAY / f"{args.model}.jsonl"
-    inner = None if args.replay_only else ans.AnthropicProvider(args.model, args.effort)
+    """The recorded provider: replay-only with --replay-only, else the real call behind the record.
+
+    Each route keeps its own record, so a reply from the command line never stands in for an API
+    reply or the other way round.
+    """
+    suffix = "" if args.via == "api" else f"-{args.via}"
+    path = args.replay or REPLAY / f"{args.model}{suffix}.jsonl"
+    if args.replay_only:
+        inner = None
+    elif args.via == "cli":
+        inner = ans.CliProvider(args.model)
+    else:
+        inner = ans.AnthropicProvider(args.model, args.effort)
     return ans.ReplayProvider(path, inner)
 
 
-def _print_estimate(est: dict, yes: bool) -> int | None:
-    """Print the plan; return 1 when the run must stop for a go-ahead, None to continue."""
+def _print_estimate(est: dict, yes: bool, via: str = "api") -> int | None:
+    """Print the plan; return 1 when an API run must stop for a go-ahead, None to continue."""
+    if via == "cli":
+        print(
+            f"plan: {est['questions']} questions, {est['calls']} model calls on {est['model']} "
+            "through the claude command line (subscription, no API credit)"
+        )
+        return None
     price = f"${est['dollars']:.4f}" if est["priced"] else "unpriced model, cost unknown"
     print(
         f"plan: {est['questions']} questions, {est['calls']} model calls on {est['model']}, "
@@ -282,7 +298,7 @@ def _print_estimate(est: dict, yes: bool) -> int | None:
 def cmd_answer(args: argparse.Namespace) -> int:
     """Answer one question with citations, rewriting it first unless --no-rewrite."""
     est = ans.estimate(1, args.k * 1500, model=args.model, rewrite_step=not args.no_rewrite)
-    if (stop := _print_estimate(est, args.yes)) is not None:
+    if (stop := _print_estimate(est, args.yes, args.via)) is not None:
         return stop
     try:
         with store.connect(args.database_url) as con:
@@ -290,7 +306,7 @@ def cmd_answer(args: argparse.Namespace) -> int:
                 con, args.strategy, args.index, reranker=Reranker(args.rerank_model), arms=args.arms
             )
             provider = _provider(args)
-            ledger = ans.Ledger(provider.model)
+            ledger = ans.Ledger(provider.model, billed=provider.billed)
             query = args.question
             if not args.no_rewrite:
                 query, c = ans.rewrite(provider, args.question)
@@ -324,7 +340,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
     except (ValueError, KeyError, json.JSONDecodeError) as e:
         return _fail(f"{args.gold}: {e}")
     est = ans.estimate(len(items), args.k * 1500, model=args.model, rewrite_step=not args.no_rewrite)
-    if (stop := _print_estimate(est, args.yes)) is not None:
+    if (stop := _print_estimate(est, args.yes, args.via)) is not None:
         return stop
     if problems := gold_mod.check_anchors(items, args.corpus):
         return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
@@ -349,7 +365,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
             )
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
-    except LookupError as e:
+    except (LookupError, RuntimeError) as e:
         return _fail(str(e))
     print(answers_mod.render(summary))
     REPORTS.mkdir(exist_ok=True)
@@ -361,7 +377,8 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         "arms": args.arms,
         "index": str(args.index),
         "model": args.model,
-        "effort": args.effort,
+        "via": args.via,
+        "effort": args.effort if args.via == "api" else None,
         "rewrite": not args.no_rewrite,
         "frozen": args.frozen,
         "estimate": est,
@@ -436,6 +453,12 @@ def _model_args(p: argparse.ArgumentParser) -> None:
         "--replay-only", action="store_true", help="never call the model; fail on an unseen prompt"
     )
     p.add_argument("--yes", action="store_true", help="run after printing the estimate")
+    p.add_argument(
+        "--via",
+        choices=["api", "cli"],
+        default="api",
+        help="api: Messages API, needs --yes; cli: the claude command line on a subscription",
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
