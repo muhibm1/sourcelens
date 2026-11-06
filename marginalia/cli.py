@@ -361,7 +361,13 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
                 print(f"  {qr.id:8} {mark}", file=sys.stderr)
 
             summary = answers_mod.run(
-                items, retrieve, provider, k=args.k, rewrite_step=not args.no_rewrite, on_question=progress
+                items,
+                retrieve,
+                provider,
+                k=args.k,
+                rewrite_step=not args.no_rewrite,
+                on_question=progress,
+                combine=args.combine,
             )
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
@@ -380,6 +386,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         "via": args.via,
         "effort": args.effort if args.via == "api" else None,
         "rewrite": not args.no_rewrite,
+        "combine": args.combine,
         "frozen": args.frozen,
         "estimate": est,
         "summary": summary.as_dict(),
@@ -546,6 +553,11 @@ def main(argv: list[str] | None = None) -> int:
     ea = sub.add_parser("eval-answers", help="score the model step over a gold set (model calls)")
     ea.add_argument("--gold", type=Path, default=Path("gold/dev2.jsonl"))
     ea.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
+    ea.add_argument(
+        "--combine",
+        action="store_true",
+        help="interleave passages for the original and the rewritten question instead of replacing",
+    )
     _model_args(ea)
     ea.set_defaults(fn=cmd_eval_answers)
 

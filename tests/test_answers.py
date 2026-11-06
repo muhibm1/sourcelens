@@ -179,3 +179,15 @@ def test_ledger_on_a_subscription_route_counts_tokens_but_no_dollars():
     led = ans.Ledger("claude-haiku-5-5", billed=False)
     led.add(ans.Completion("x", 1000, 100))
     assert led.calls == 1 and led.dollars() == 0.0 and led.as_dict()["billed"] is False
+
+
+def test_combine_keeps_what_the_original_found_and_adds_what_the_rewrite_found():
+    """Interleaved, the original's top row stays first and the rewrite's top row is second."""
+
+    def retrieve(q: str) -> list[dict]:
+        return list(reversed(ROWS)) if "receipt" not in q else ROWS
+
+    p = FakeProvider({"bank statement": "receipt rules", "Passages:": "Not accepted [2]."})
+    s = answers_mod.run([ITEM], retrieve, p, k=2, rewrite_step=True, combine=True)
+    assert s.recall_original == 1.0 and s.recall_rewritten == 1.0
+    assert s.per_question[0]["rank_rewritten"] == 2

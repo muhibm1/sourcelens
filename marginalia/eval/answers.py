@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .. import answer as ans
+from ..retrieve import interleave
 from .gold import GoldItem
 
 
@@ -81,8 +82,14 @@ def run(
     k: int = 5,
     rewrite_step: bool = True,
     on_question: Callable[[QuestionResult], None] | None = None,
+    combine: bool = False,
 ) -> Summary:
-    """Run every gold question; `retrieve` returns the top rows (with chunk_id, path, text) for a query."""
+    """Run every gold question; `retrieve` returns the top rows (with chunk_id, path, text) for a query.
+
+    With `combine`, the rows for the original and the rewritten question are interleaved rank by
+    rank instead of the rewrite replacing the original, so a rewrite can add passages but not
+    push out the ones the asker's own words found.
+    """
     ledger = ans.Ledger(provider.model, billed=getattr(provider, "billed", True))
     results: list[QuestionResult] = []
     for item in items:
@@ -93,7 +100,13 @@ def run(
         if rewrite_step:
             rewritten, c = ans.rewrite(provider, item.question)
             ledger.add(c)
-            rows = retrieve(rewritten)
+            rw_rows = retrieve(rewritten)
+            if combine:
+                by_id = {r["chunk_id"]: r for r in rows + rw_rows}
+                ids = interleave([[r["chunk_id"] for r in rows], [r["chunk_id"] for r in rw_rows]])
+                rows = [by_id[c] for c in ids]
+            else:
+                rows = rw_rows
             row_of = {r["chunk_id"]: r for r in rows}.__getitem__
             rank_rw = _best_rank(item, [r["chunk_id"] for r in rows], row_of) if item.answers else None
         a = ans.answer(provider, item.question, rows[:k])

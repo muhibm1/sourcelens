@@ -129,9 +129,10 @@ is a broken property, not a number.
 
 ## Planned, not built
 
-1. Retrieving with the original and the rewritten question together, since rewriting helps the
-   asker's words and hurts the page's; then v0.2.0 and the second scoring of the held-out split.
-   (The model step has run: see the README.)
+1. v0.2.0 and the second scoring of the held-out split, with the rewrite combined with the
+   original question (`--combine`, the best setting on both dev sets; see the README). Then the
+   failure the answer runs exposed: when the right passage is missing, the model answers from
+   neighbouring passages far more often than it refuses.
 2. Latency: the reranker is 99 percent of the 4.8 s per question on a CPU. Shorter passages for
    the reranker, a smaller reranker gated by a confidence threshold, or a GPU are the routes.
 3. Answering with time: every chunk carries its commit date, and two gold answers did not exist

@@ -13,6 +13,9 @@
   `claude-haiku-5-5` through the command line (`--via cli`): with rewriting, 27 of 46
   asker-language questions answered citing the gold passage (22 without), 34 of 46 on the
   page's words, 13 of 15 two-passage questions. Every gold passage shown was cited.
+- `eval-answers --combine`: the rewrite's passages interleaved with the original question's
+  instead of replacing them. 28 of 46 on the asker's words, 40 of 46 on the page's words, no
+  false refusals on the page's words.
 - Permission-aware retrieval: a section policy, `--as <groups>` on `search` and `answer`,
   `eval-access` (zero leaks on both dev sets).
 - Multi-passage set (`gold/multi.jsonl`, 15 questions) scored by coverage; `eval --split`.

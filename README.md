@@ -156,16 +156,29 @@ without calling a model. Scoring is code against the gold anchors, not another m
 | dev2 (asker's words) | yes | 0.478 | **0.587** | **27 of 46** | 4 | 15 |
 | dev (page's words) | yes | **0.804** | 0.739 | 34 of 46 | 5 | 7 |
 | multi (two passages) | yes | 0.800 | **0.867** | 13 of 15 | 0 | 2 |
+| dev2 (asker's words) | combined | 0.478 | **0.630** | **28 of 46** | 4 | 13 |
+| dev (page's words) | combined | 0.804 | **0.891** | **40 of 46** | 0 | 5 |
+| multi (two passages) | combined | 0.800 | 0.800 | 12 of 15 | 0 | 3 |
+
+"Combined" (`--combine`) keeps the passages found with the asker's own words and interleaves
+those found with the rewrite, rank by rank, so the rewrite can add a passage but not push one
+out. It is the best setting on both single-answer sets, and the recommended one: on the page's
+words it turns the rewrite's loss (0.804 to 0.739) into a gain (0.891), with no false refusals.
+On the two-passage set it gives back one question to rewrite-only, because interleaving two
+lists leaves fewer slots for the second passage.
 
 What it shows:
 
-- **The model never wastes a passage it is given.** In all 96 cases where the gold passage was
-  in the five shown, the answer cited it and did not refuse. Every miss is a retrieval miss, so
-  answer quality on this corpus is retrieval quality.
+- **The model almost never wastes a passage it is given.** In the first four runs, all 96 times
+  the gold passage was among the five shown, the answer cited it. In the combined runs it cited
+  a different passage stating the same rule twice (`pto-01`, `leg-01`), which the anchor scorer
+  counts as a miss. Every other miss is a retrieval miss, so answer quality on this corpus is
+  retrieval quality.
 - **Rewriting the question helps exactly where vocabulary is the problem.** On the asker's words
   it lifts retrieval from 0.478 to 0.587 and turns five wrong-passage answers into correct ones.
   On the page's words it hurts (0.804 to 0.739), because the question was already in the
-  handbook's register. A rewrite should be added to the original query, not replace it.
+  handbook's register. Adding the rewrite to the original query instead of replacing it fixes
+  that: 0.630 and 0.891.
 - **When the right passage is missing, the model usually answers anyway.** On the asker's words
   it refused in 4 of the 19 misses and answered from neighbouring passages in 15. Those answers
   cite real text, but not the text that answers the question, which is the failure a user would
@@ -182,6 +195,6 @@ What it shows:
 
 ## What is not here yet
 
-The held-out split is scored once per frozen version and waits for v0.2.0. Retrieving with the
-original and the rewritten question together, latency on a CPU, and a second corpus follow,
-listed in [docs/design.md](docs/design.md).
+The held-out split is scored once per frozen version and waits for v0.2.0. Latency on a CPU,
+refusing when the passages shown do not answer the question, and a second corpus follow, listed
+in [docs/design.md](docs/design.md).
