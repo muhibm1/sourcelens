@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (towards v0.2.0)
+## v0.2.0 (2026-11-06)
 
 - Asker-language development set (`gold/dev2.jsonl`): the same 51 questions as `dev`, rewritten
   the way a new hire types them; recall@5 0.978 to 0.304 on the same index.
