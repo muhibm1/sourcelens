@@ -449,6 +449,33 @@ ago. A question-answering system that cannot say *when* an answer became true wi
 quarter's policy with the same confidence as this quarter's. Carrying the commit date on every
 chunk, which the index already does, is the start of fixing that; answering with it is not built.
 
+## Round four: the step from the pool to the top five
+
+Raw: `rank-variants.txt`; rerun with `scripts/rank_variants.py`. The v0.2.0 held-out result
+showed the loss sitting between the top 20 (0.833) and the top 5 (0.542). This round asked
+whether a different reordering rule closes that gap, chosen on the two dev sets only.
+`bge-reranker-base` scored everything fusion pools (up to 40 passages) once, and eleven rules
+were scored on that same output. One question is 0.022 on either set.
+
+| rule | dev r@5 | dev r@10 | dev2 r@5 | dev2 r@10 |
+| --- | --- | --- | --- | --- |
+| fused, no reranker | 0.804 | 0.870 | 0.348 | 0.500 |
+| rerank top 20 (current default) | 0.804 | 0.870 | 0.478 | 0.587 |
+| rerank top 10 | 0.826 | 0.870 | 0.435 | 0.500 |
+| rerank top 30 | 0.848 | 0.913 | 0.457 | 0.609 |
+| rerank top 40 | 0.848 | 0.913 | 0.413 | 0.630 |
+| RRF of reranked and fused, fused weight 1 | 0.870 | 0.935 | 0.435 | 0.652 |
+| RRF of reranked and dense, dense weight 0.5 | 0.739 | 0.826 | 0.565 | 0.652 |
+| reranker score minus 0.5 log(fused rank) | 0.870 | 0.913 | 0.457 | 0.630 |
+
+What it says. No rule wins on both sets. Every rule that gains on one set loses on the other,
+or moves one to three questions: within what 46 questions can tell apart. Letting dense vote
+again helps the asker's wording by four questions and costs the page's wording three. Reranking
+deeper (30 or 40) adds two questions at recall@10 on each set, which is the depth the model
+now reads, but doubles the reranker's time, already the slowest step. So the default stays as
+it is. The top-five gap is better closed where v0.3 already closed it: the model reads ten
+passages, and on dev2 that took correct cited answers from 29 to 32 of 46.
+
 ## What the gold set is, and what it is not
 
 Fifty-one questions written by one person in one sitting against pages he had just read. That
@@ -479,4 +506,9 @@ and is pinned by hash once it exists.
    stage on both dev sets is the property; `eval-access --strict` is the gate.
 5. Multi-passage questions are scored by coverage, and splitting the question without a model
    fills the pool but not the top five. The multi-hop step is a model-side change (answer per
-   part, or read more than five passages), measured against `gold/multi.jsonl`.
+   part, or read more than five passages), measured against `gold/multi.jsonl`. Reading ten
+   answered all 15.
+6. The reranker's ordering stays. Eleven reordering rules on one reranker pass found nothing
+   that holds on both dev sets; the gap between the pool and the top five is met by showing
+   the model ten passages, not by reordering. A larger gold set is what would tell these rules
+   apart.
