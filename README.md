@@ -163,6 +163,8 @@ without calling a model. Scoring is code against the gold anchors, not another m
 | dev2 (asker's words) | combined | 0.478 | **0.630** | **28 of 46** | 4 | 13 |
 | dev (page's words) | combined | 0.804 | **0.891** | **40 of 46** | 0 | 5 |
 | multi (two passages) | combined | 0.800 | 0.800 | 12 of 15 | 0 | 3 |
+| dev2 (asker's words) | combined, strict prompt | 0.478 | 0.630 | **29 of 46** | **10** | **7** |
+| dev (page's words) | combined, strict prompt | 0.804 | 0.891 | **41 of 46** | 0 | 5 |
 
 "Combined" (`--combine`) keeps the passages found with the asker's own words and interleaves
 those found with the rewrite, rank by rank, so the rewrite can add a passage but not push one
@@ -183,10 +185,14 @@ What it shows:
   On the page's words it hurts (0.804 to 0.739), because the question was already in the
   handbook's register. Adding the rewrite to the original query instead of replacing it fixes
   that: 0.630 and 0.891.
-- **When the right passage is missing, the model usually answers anyway.** On the asker's words
-  it refused in 4 of the 19 misses and answered from neighbouring passages in 15. Those answers
-  cite real text, but not the text that answers the question, which is the failure a user would
-  not notice.
+- **When the right passage is missing, the model usually answers anyway, unless told what not
+  to accept.** On the asker's words it refused in 4 of the 19 misses and answered from
+  neighbouring passages in 15. Those answers cite real text, but not the text that answers the
+  question, which is the failure a user would not notice. A stricter answer prompt (now the
+  default, `--answer-prompt strict`) says a passage on a related topic, or a rule for a
+  different situation, is not enough. With it, wrong-passage answers fall from 13 to 7 on the
+  asker's words, refusals rise from 4 to 10, every one of them on a question whose passage was
+  not shown, and correct answers do not fall (28 to 29, and 40 to 41 on the page's words).
 - **Traps.** On the page's words, every real trap got the exact refusal line. `trap-02` turns
   out not to be a trap: the handbook does state Brazil's parental leave terms, and the model
   answered them correctly with citations. It stays in the files, so earlier numbers stay
@@ -199,6 +205,6 @@ What it shows:
 
 ## What is not here yet
 
-The next version is chosen on the dev sets, not on the held-out result. Latency on a CPU,
-refusing when the passages shown do not answer the question, and a second corpus follow, listed
-in [docs/design.md](docs/design.md).
+The next version is chosen on the dev sets, not on the held-out result. Latency on a CPU, the
+ranking step (the held-out loss now sits between the top 20 and the top five), and a second
+corpus follow, listed in [docs/design.md](docs/design.md).

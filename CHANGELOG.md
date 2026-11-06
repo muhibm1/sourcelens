@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- A stricter answer prompt, now the default (`--answer-prompt strict`; `v0.2.0` keeps the old
+  one): on the asker's words, wrong-passage answers 13 to 7 and refusals 4 to 10, all on
+  questions whose passage was not shown; correct answers 28 to 29 (dev 40 to 41).
+- The answer summary splits refusals by whether the gold passage was shown, so a refusal on a
+  retrieval miss is no longer counted as a false refusal.
+
 ## v0.2.0 (2026-11-06)
 
 Held-out, scored once: recall@5 0.542 (unchanged), recall@20 0.833 (from 0.583), 12 of 24

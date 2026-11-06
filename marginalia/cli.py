@@ -314,7 +314,7 @@ def cmd_answer(args: argparse.Namespace) -> int:
                 print(f"rewritten: {query}")
             hits = r.search(query, k=args.k, groups=parse_groups(args.as_groups))
             rows = [h.row | {"chunk_id": h.chunk_id} for h in hits]
-            a = ans.answer(provider, args.question, rows)
+            a = ans.answer(provider, args.question, rows, ans.ANSWER_PROMPTS[args.answer_prompt])
             if a.completion:
                 ledger.add(a.completion)
     except store.psycopg.Error as e:
@@ -368,6 +368,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
                 rewrite_step=not args.no_rewrite,
                 on_question=progress,
                 combine=args.combine,
+                answer_system=ans.ANSWER_PROMPTS[args.answer_prompt],
             )
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
@@ -387,6 +388,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         "effort": args.effort if args.via == "api" else None,
         "rewrite": not args.no_rewrite,
         "combine": args.combine,
+        "answer_prompt": args.answer_prompt,
         "frozen": args.frozen,
         "estimate": est,
         "summary": summary.as_dict(),
@@ -460,6 +462,12 @@ def _model_args(p: argparse.ArgumentParser) -> None:
         "--replay-only", action="store_true", help="never call the model; fail on an unseen prompt"
     )
     p.add_argument("--yes", action="store_true", help="run after printing the estimate")
+    p.add_argument(
+        "--answer-prompt",
+        choices=["strict", "v0.2.0"],
+        default="strict",
+        help="strict: refuse unless a passage states the fact asked for; v0.2.0: the earlier prompt",
+    )
     p.add_argument(
         "--via",
         choices=["api", "cli"],

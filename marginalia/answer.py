@@ -48,6 +48,17 @@ ANSWER_SYSTEM = (
     "nothing else. Never use knowledge from outside the passages."
 )
 
+ANSWER_SYSTEM_STRICT = (
+    "You answer questions from GitLab team members using only the numbered handbook passages "
+    "given. First decide whether one of the passages states the specific fact the question asks "
+    "for. A passage on a related topic is not enough, and neither is a rule for a different "
+    "situation, place or group of people. If none states it, reply exactly "
+    f'"{REFUSAL}" and nothing else: do not describe what the handbook does say instead. '
+    "Otherwise answer in at most three sentences and cite the passage that supports each claim "
+    "as [n]. Never use knowledge from outside the passages."
+)
+ANSWER_PROMPTS = {"v0.2.0": ANSWER_SYSTEM, "strict": ANSWER_SYSTEM_STRICT}
+
 _CITE = re.compile(r"\[(\d+)\]")
 
 
@@ -303,10 +314,12 @@ class Answer:
         return {"text": self.text, "citations": self.citations, "refused": self.refused}
 
 
-def answer(provider: Provider, question: str, rows: list[dict[str, Any]]) -> Answer:
+def answer(
+    provider: Provider, question: str, rows: list[dict[str, Any]], system: str = ANSWER_SYSTEM
+) -> Answer:
     """Answer from the passages or refuse; citations are the distinct [n] in order of appearance."""
     user = f"Passages:\n\n{format_passages(rows)}\n\nQuestion: {question}"
-    c = provider.complete(ANSWER_SYSTEM, user, max_tokens=400)
+    c = provider.complete(system, user, max_tokens=400)
     text = c.text.strip()
     refused = text.rstrip(".").casefold() == REFUSAL.rstrip(".").casefold() or not text
     cites: list[int] = []

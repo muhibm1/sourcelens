@@ -58,6 +58,8 @@ class Summary:
     false_refusals: int
     trap_refusals: int
     ledger: dict[str, Any]
+    refused_gold_missing: int = 0
+    answered_gold_missing: int = 0
     per_question: list[dict[str, Any]] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
@@ -83,6 +85,7 @@ def run(
     rewrite_step: bool = True,
     on_question: Callable[[QuestionResult], None] | None = None,
     combine: bool = False,
+    answer_system: str = ans.ANSWER_SYSTEM,
 ) -> Summary:
     """Run every gold question; `retrieve` returns the top rows (with chunk_id, path, text) for a query.
 
@@ -109,7 +112,7 @@ def run(
                 rows = rw_rows
             row_of = {r["chunk_id"]: r for r in rows}.__getitem__
             rank_rw = _best_rank(item, [r["chunk_id"] for r in rows], row_of) if item.answers else None
-        a = ans.answer(provider, item.question, rows[:k])
+        a = ans.answer(provider, item.question, rows[:k], answer_system)
         if a.completion:
             ledger.add(a.completion)
         correct = [n for n in a.citations if item.matches(rows[n - 1]["path"], rows[n - 1]["text"])]
@@ -121,6 +124,12 @@ def run(
         if on_question:
             on_question(qr)
     return summarise(results, k, ledger, rewrite_step)
+
+
+def _shown(r: QuestionResult, k: int, rewrite_step: bool) -> bool:
+    """Whether a gold passage was among the k passages the model was shown."""
+    rank = r.rank_rewritten if rewrite_step else r.rank_original
+    return rank is not None and rank <= k
 
 
 def summarise(results: list[QuestionResult], k: int, ledger: ans.Ledger, rewrite_step: bool) -> Summary:
@@ -144,7 +153,11 @@ def summarise(results: list[QuestionResult], k: int, ledger: ans.Ledger, rewrite
             sum(1 for r in scored if r.cited_correct and not r.answer.refused) / n, 3
         ),
         citation_precision=round(cited_correct / cited_total, 3) if cited_total else None,
-        false_refusals=sum(1 for r in scored if r.answer.refused),
+        false_refusals=sum(1 for r in scored if r.answer.refused and _shown(r, k, rewrite_step)),
+        refused_gold_missing=sum(1 for r in scored if r.answer.refused and not _shown(r, k, rewrite_step)),
+        answered_gold_missing=sum(
+            1 for r in scored if not r.answer.refused and not _shown(r, k, rewrite_step)
+        ),
         trap_refusals=sum(1 for r in traps if r.answer.refused),
         ledger=ledger.as_dict(),
         per_question=[r.as_dict() for r in results],
@@ -163,7 +176,9 @@ def render(s: Summary) -> str:
         f"answered with a correct citation     {s.answered_with_correct_citation:.3f}",
         "citation precision                   "
         + (f"{s.citation_precision:.3f}" if s.citation_precision is not None else "n/a"),
-        f"false refusals (scored)              {s.false_refusals} of {s.scored}",
+        f"refused with the gold passage shown  {s.false_refusals} of {s.scored}",
+        f"gold passage not shown: refused {s.refused_gold_missing}, answered anyway "
+        f"{s.answered_gold_missing}",
         f"refusals on traps                    {s.trap_refusals} of {s.traps}",
         "model calls {calls} (+{cached} replayed), {input_tokens} in / {output_tokens} out, "
         "${dollars:.4f}".format(**s.ledger),
