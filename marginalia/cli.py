@@ -455,7 +455,7 @@ def _model_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--strategy", choices=STRATEGIES, default="heading+")
     p.add_argument("--arms", default="bm25,dense")
     p.add_argument("--rerank-model", default=RERANK_MODEL)
-    p.add_argument("--k", type=int, default=5, help="passages shown to the model")
+    p.add_argument("--k", type=int, default=10, help="passages shown to the model (5 before v0.3)")
     p.add_argument("--no-rewrite", action="store_true", help="retrieve with the question as asked")
     p.add_argument("--replay", type=Path, default=None, help="record file; default replay/<model>.jsonl")
     p.add_argument(

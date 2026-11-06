@@ -5,6 +5,8 @@
 - A stricter answer prompt, now the default (`--answer-prompt strict`; `v0.2.0` keeps the old
   one): on the asker's words, wrong-passage answers 13 to 7 and refusals 4 to 10, all on
   questions whose passage was not shown; correct answers 28 to 29 (dev 40 to 41).
+- Ten passages shown to the model by default (`--k 10`, was 5): with the combined search and the
+  strict prompt, 32 of 46 on the asker's words, 43 of 46 on the page's, 15 of 15 two-passage.
 - The answer summary splits refusals by whether the gold passage was shown, so a refusal on a
   retrieval miss is no longer counted as a false refusal.
 

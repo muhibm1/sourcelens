@@ -166,6 +166,20 @@ without calling a model. Scoring is code against the gold anchors, not another m
 | dev2 (asker's words) | combined, strict prompt | 0.478 | 0.630 | **29 of 46** | **10** | **7** |
 | dev (page's words) | combined, strict prompt | 0.804 | 0.891 | **41 of 46** | 0 | 5 |
 
+Showing the model ten passages instead of five (now the default, `--k 10`), with the combined
+search and the strict prompt; the recall columns are then recall@10:
+
+| gold set | recall@10 as asked | recall@10 combined | answered citing the gold passage | refused, gold not shown | answered from other passages, gold not shown |
+| --- | --- | --- | --- | --- | --- |
+| dev2 (asker's words) | 0.587 | 0.717 | **32 of 46** | 5 | 8 |
+| dev (page's words) | 0.870 | 0.935 | **43 of 46** | 0 | 3 |
+| multi (two passages) | 0.867 | 1.000 | **15 of 15** | 0 | 0 |
+
+Because the model uses what it is shown and the strict prompt keeps it from leaning on
+neighbours, a longer list is close to free accuracy: three more correct answers on the asker's
+words, two on the page's, and every two-passage question answered. The cost is about a fifth
+more input per question; one question on the asker's words was refused with its passage shown.
+
 "Combined" (`--combine`) keeps the passages found with the asker's own words and interleaves
 those found with the rewrite, rank by rank, so the rewrite can add a passage but not push one
 out. It is the best setting on both single-answer sets, and the recommended one: on the page's

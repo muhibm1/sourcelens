@@ -1,0 +1,360 @@
+{
+ "gold": "gold/multi.jsonl",
+ "gold_sha256": "eb4fd4c4335e4e656fa1384cdfbf4901a3c297ef13a338023102a6962a19ff8a",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index-bge-base",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": true,
+ "combine": true,
+ "answer_prompt": "strict",
+ "frozen": null,
+ "estimate": {
+  "model": "claude-haiku-5-5",
+  "questions": 15,
+  "calls": 30,
+  "input_tokens": 60442,
+  "output_tokens": 2850,
+  "dollars": 0.0075,
+  "priced": true
+ },
+ "summary": {
+  "scored": 15,
+  "traps": 0,
+  "k": 10,
+  "recall_original": 0.867,
+  "recall_rewritten": 1.0,
+  "answered_with_correct_citation": 1.0,
+  "citation_precision": 0.625,
+  "false_refusals": 0,
+  "trap_refusals": 0,
+  "ledger": {
+   "model": "claude-haiku-5-5",
+   "calls": 15,
+   "cached": 15,
+   "input_tokens": 169710,
+   "output_tokens": 8949,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 0,
+  "answered_gold_missing": 0,
+  "per_question": [
+   {
+    "id": "m-01",
+    "kind": "multi",
+    "rewritten": "What is the approved monthly budget for renting a coworking desk, and how are occasional day passes handled under the expense reimbursement policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Monthly coworking rent is reimbursable up to $700 per month, but you need pre-approval before submitting claims, and the space must be within 50 km of your primary residence [1]. Day passes are reimbursable up to $100 per day, and up to 5 one-off days in a calendar month need no Manager or Finance approval [2]. If more than 5 days are booked in a month, Manager and Finance approval is required before submitting expenses [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-02",
+    "kind": "multi",
+    "rewritten": "What home office stipend or reimbursement is available to new employees at onboarding, and is there any home office expense benefit in later years?",
+    "rank_original": 3,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "New hires get a $1,500 USD (or local equivalent) stipend for home office setup during their first year [2]. After that, existing team members get a yearly refresh of $500 USD for upgrades, replacements, or enhancements, but only if they were employed the entire previous calendar year, and laptops are excluded [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-03",
+    "kind": "multi",
+    "rewritten": "What is the maximum reimbursable lodging rate per night under the travel policy, and how is lodging reimbursed when an employee books directly instead of through the approved travel booking tool?",
+    "rank_original": 3,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "Hotel stays are reimbursable up to $300 USD (or local equivalent) per night, inclusive of tax, for standard rooms [4]. If you book a room outside Navan, it requires approval from your Manager and AP Admin [4], but the handbook doesn't state a separate per-night cap for that case. An Airbnb booked on its own platform follows the same amount restrictions as a hotel [8].",
+     "citations": [
+      4,
+      8
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     8
+    ]
+   },
+   {
+    "id": "m-04",
+    "kind": "multi",
+    "rewritten": "Is the purchase of books eligible for reimbursement under the expense policy, and what pre-approval, receipt, or documentation requirements apply before submitting an expense reimbursement claim for a conference registration fee?",
+    "rank_original": 5,
+    "rank_rewritten": 8,
+    "answer": {
+     "text": "The passages don't state whether books can be expensed. A conference registration fee is eligible for G&D reimbursement [1]. Before you expense it, you need an approved G&D request in Compass, noted on the expense report, and the \"Growth and Development\" tag in Navan [8]. Requests opened before June 23, 2026 use the approved G&D GitLab issue instead of Compass [8].",
+     "citations": [
+      1,
+      8
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     8
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "m-05",
+    "kind": "multi",
+    "rewritten": "What is the annual limit on professional development and training course expenses, and what approval authority is required for a $3,000 course reimbursement or expenditure?",
+    "rank_original": null,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "The Growth and Development Fund is capped at $10,000 per calendar year, and certifications and shorter non-academic courses are reimbursed from that fund, so the cap covers your courses along with everything else the fund pays for [3][10]. A $3,000 course falls in the $1,000.01 to $10,000 tier, so it needs Manager + VP approval [4]. Reimbursement also requires a final grade report or certificate of completion [10].",
+     "citations": [
+      3,
+      10,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     3,
+     10
+    ]
+   },
+   {
+    "id": "m-06",
+    "kind": "multi",
+    "rewritten": "What is the maximum duration of parental leave under the company's family and medical leave policy, and is a phased or part-time return to work available after leave?",
+    "rank_original": 9,
+    "rank_rewritten": 7,
+    "answer": {
+     "text": "GitLab parental leave is 16 weeks of paid leave for a birth or adoption. It must be used within the child's first birthday or first adoption anniversary, and you can take it all at once or split it into up to three segments [1]. You can return at 50% capacity for a standard two to four weeks, arranged with your manager, and this doesn't need Absence Management approval [7].",
+     "citations": [
+      1,
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     7
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "m-07",
+    "kind": "multi",
+    "rewritten": "What is the policy for an extended continuous time off request of five weeks, including whether special approval is required and the required advance notice period?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Yes, that needs special permission. Time off over 25 consecutive calendar days requires approval from your Manager, your People Business Partner, and the Absence Management Team at leaves@gitlab.com [5]. Give at least twice as many days of notice as the absence is long, so roughly 70 days for 35 days off [3].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "m-08",
+    "kind": "multi",
+    "rewritten": "What is the minimum number of days per year an employee must spend at their home base location, and what tenure is required before becoming eligible for relocation under the relocation policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You must reside in your primary location for at least 183 days within a calendar year, consecutive or not [1]. To be eligible for a long-term relocation, you must have completed the required one year of tenure [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1,
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-09",
+    "kind": "multi",
+    "rewritten": "What is the post-separation exercise period for stock options, and what minimum length of service is required to be considered for a refresh equity grant?",
+    "rank_original": 3,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "After you leave, you have a three-month window to exercise your vested options or lose them [1]. The handbook also says this is 90 days post-termination [6]. To be considered for a refresh grant, you need six months of service, though participation also depends on talent assessments and good standing [2].",
+     "citations": [
+      1,
+      6,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     6,
+     2
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "m-10",
+    "kind": "multi",
+    "rewritten": "What salary increase comes with a promotion, and what bonus or compensation applies for an interim or acting assignment covering a manager's role for several months?",
+    "rank_original": null,
+    "rank_rewritten": 10,
+    "answer": {
+     "text": "A promotion typically comes with a recommended cash increase of 5% to 10%, and increases above 10% need added business justification to the Total Rewards team and executive approver [3]. For an interim role on a base salary plan, the bonus is the greater of the $1,000 standard discretionary amount or (annual base salary / 365) x 10% x the number of calendar days in the interim role, paid when the interim role ends [10]. The interim role must be at a higher level than the team member's current role and last longer than 30 days to be considered [2].",
+     "citations": [
+      3,
+      10,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     10
+    ],
+    "cited_wrong": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "m-11",
+    "kind": "multi",
+    "rewritten": "What is the maximum length of an employee probationary period, and when is the employee's manager notified that the probationary period is ending?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Probation periods vary by location and can run between 1 and 9 months, with the contract in each country usually setting the maximum allowed [4]. Your manager receives a Workday reminder 28 days before your probation period ends, or 14 days before if you are located in the Netherlands or Austria [1].",
+     "citations": [
+      4,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4,
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-12",
+    "kind": "multi",
+    "rewritten": "What is the required timeline for completing offboarding procedures upon employee separation, and when must the separation be communicated to staff?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Offboarding tasks by all Departments must be completed within 5 days of the offboarding date, and critical, time-sensitive systems such as 1Password and Slack must be handled within the first 24 hours [2]. Key stakeholders should be told about a departure as soon as possible, with a maximum of 2 business days after the team member's departure [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "m-13",
+    "kind": "multi",
+    "rewritten": "What is the maximum duration of the Dutch expatriate tax ruling (30% ruling) for relocated employees, and what minimum period of prior non-Netherlands residence is required for eligibility under the relocation policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The 30% ruling is granted for five years [1]. To qualify, you must have lived outside the Netherlands for more than 16 months in the two years before a Dutch employer hires you, at least 150 kilometers from the Dutch border [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-14",
+    "kind": "multi",
+    "rewritten": "How often must a Dutch work permit (tewerkstellingsvergunning or work-based residence permit) be renewed, and what is the maximum processing time for the Immigration and Naturalisation Service (IND) to decide an application?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Dutch work permits must be renewed at the end of each contract period, and at minimum once every 5 years [1]. The IND typically takes about 4 to 6 weeks to decide on a renewal, but it officially has 90 days [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "m-15",
+    "kind": "multi",
+    "rewritten": "Under the learning and development policy, are airfare costs for a conference attended on an approved learning request included in that reimbursement claim, or submitted separately as a travel expense reimbursement?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The flight is not part of the G&D claim. Travel to and from a conference must be expensed separately under the Travel and Expense policy and is funded from your department's Travel & Expense budget [2][3]. Manager approval is needed for the travel cost, and airfare must be purchased through Navan [1][5].",
+     "citations": [
+      2,
+      3,
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2,
+     1
+    ],
+    "cited_wrong": [
+     3,
+     5
+    ]
+   }
+  ]
+ }
+}
