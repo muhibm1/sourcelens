@@ -143,17 +143,45 @@ about a third of that with `bge-base`). Vectors are cached by text, so re-chunki
 Exit codes: `eval` exits 0 when it ran, whatever the numbers; 1 when it could not run (no
 corpus, unsound gold set, unreachable database); 2 for a usage error.
 
+## Answers
+
+The model step has run once per set on `claude-haiku-5-5`, through the `claude` command line
+(`--via cli`), over the current default retrieval with the top five passages shown. Every reply
+is recorded in `replay/`, so `eval-answers --via cli --replay-only` reproduces these numbers
+without calling a model. Scoring is code against the gold anchors, not another model.
+
+| gold set | rewrite first | recall@5 as asked | recall@5 rewritten | answered citing the gold passage | refused, gold not shown | answered from other passages, gold not shown |
+| --- | --- | --- | --- | --- | --- | --- |
+| dev2 (asker's words) | no | 0.478 | | 22 of 46 | 3 | 21 |
+| dev2 (asker's words) | yes | 0.478 | **0.587** | **27 of 46** | 4 | 15 |
+| dev (page's words) | yes | **0.804** | 0.739 | 34 of 46 | 5 | 7 |
+| multi (two passages) | yes | 0.800 | **0.867** | 13 of 15 | 0 | 2 |
+
+What it shows:
+
+- **The model never wastes a passage it is given.** In all 96 cases where the gold passage was
+  in the five shown, the answer cited it and did not refuse. Every miss is a retrieval miss, so
+  answer quality on this corpus is retrieval quality.
+- **Rewriting the question helps exactly where vocabulary is the problem.** On the asker's words
+  it lifts retrieval from 0.478 to 0.587 and turns five wrong-passage answers into correct ones.
+  On the page's words it hurts (0.804 to 0.739), because the question was already in the
+  handbook's register. A rewrite should be added to the original query, not replace it.
+- **When the right passage is missing, the model usually answers anyway.** On the asker's words
+  it refused in 4 of the 19 misses and answered from neighbouring passages in 15. Those answers
+  cite real text, but not the text that answers the question, which is the failure a user would
+  not notice.
+- **Traps.** On the page's words, every real trap got the exact refusal line. `trap-02` turns
+  out not to be a trap: the handbook does state Brazil's parental leave terms, and the model
+  answered them correctly with citations. It stays in the files, so earlier numbers stay
+  comparable, and is reported here as a gold-set error. On the asker's words, `trap-01` got an
+  honest "the handbook doesn't say" with a related citation instead of the exact line, which the
+  strict scorer counts as not refused.
+- **Citation precision is a lower bound.** Answers cite 1.7 passages on average; a cited passage
+  counts as correct only when it quotes the gold anchor, so a supporting passage that does not
+  quote it counts against precision (0.33 on the asker's words, 0.45 on the page's).
+
 ## What is not here yet
 
-Answer numbers. The model step is built but has not been run: `marginalia answer` rewrites the
-asker's question into the handbook's register, retrieves, and writes a cited answer from the top
-passages or replies exactly "Not in the handbook." when none holds one (the five trap questions in
-each set exist to measure that). `marginalia eval-answers` scores a whole gold set by code, not by
-another model: recall of the rewritten question against the original, how often the answer cites a
-passage that quotes the gold anchor, false refusals, refusals on traps. Both commands print the
-estimated token count and price and stop before the first call unless `--yes` is passed; every
-reply is recorded in `replay/` so a rerun replays it for free, and a run with `--replay-only`
-never calls out. The first results go here once the step has run. Latency on a CPU and a
-second corpus follow, listed in [docs/design.md](docs/design.md).
-None of the numbers above say anything about answer quality yet; they say whether the right
-passage was found.
+The held-out split is scored once per frozen version and waits for v0.2.0. Retrieving with the
+original and the rewritten question together, latency on a CPU, and a second corpus follow,
+listed in [docs/design.md](docs/design.md).

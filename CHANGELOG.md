@@ -9,7 +9,10 @@
   nomic-embed was trained with.
 - Weighted fusion (`--arms bm25,dense:2`) and a heading-path arm, both measured and rejected.
 - The model step: `answer` and `eval-answers`, with a cost estimate before any call, a replay
-  record so reruns are free, refusal on traps, and code-only scoring. Not yet run.
+  record so reruns are free, refusal on traps, and code-only scoring. First run on
+  `claude-haiku-5-5` through the command line (`--via cli`): with rewriting, 27 of 46
+  asker-language questions answered citing the gold passage (22 without), 34 of 46 on the
+  page's words, 13 of 15 two-passage questions. Every gold passage shown was cited.
 - Permission-aware retrieval: a section policy, `--as <groups>` on `search` and `answer`,
   `eval-access` (zero leaks on both dev sets).
 - Multi-passage set (`gold/multi.jsonl`, 15 questions) scored by coverage; `eval --split`.

@@ -1,0 +1,1026 @@
+{
+ "gold": "gold/dev2.jsonl",
+ "gold_sha256": "09a12255269985e3af83a0aa00d8bf9f01c491ec8926ae01d4ba807a41ef2f35",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index-bge-base",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": false,
+ "frozen": null,
+ "estimate": {
+  "model": "claude-haiku-5-5",
+  "questions": 51,
+  "calls": 51,
+  "input_tokens": 102420,
+  "output_tokens": 7650,
+  "dollars": 0.0141,
+  "priced": true
+ },
+ "summary": {
+  "scored": 46,
+  "traps": 5,
+  "k": 5,
+  "recall_original": 0.478,
+  "recall_rewritten": null,
+  "answered_with_correct_citation": 0.478,
+  "citation_precision": 0.275,
+  "false_refusals": 3,
+  "trap_refusals": 4,
+  "ledger": {
+   "model": "claude-haiku-5-5",
+   "calls": 51,
+   "cached": 0,
+   "input_tokens": 477520,
+   "output_tokens": 27190,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "per_question": [
+   {
+    "id": "exp-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, US team members only need receipts for expenses over $50 USD [2]. The same $50 threshold applies to Navan purchasing card charges [5]. Receipts over $50 must show the vendor name, purchase date, items bought, and a breakout of subtotal and tax, and screenshots or card statements aren't acceptable [2].",
+     "citations": [
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "exp-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "It will likely be bounced. A receipt must show the vendor name, purchase date, a listing of what was bought, and a full breakout of subtotal and tax [1], and card receipts must also be fully legible and show the description, total, and taxes [5]. Non-US team members need receipts for all expenses, while US team members only need them for expenses over $50 USD [1]. The handbook doesn't say how a slip with only a total is handled, so it doesn't confirm whether one would be accepted [1][5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "exp-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "exp-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Monitors are on the handbook's list of home office items you can expense from your stipend [4]. However, the stipend is capped at $1,500 for new hires or $500 per year for existing team members, and anything over that amount is at your expense with no exceptions [4]. For items outside the list or an exception to the cap, submit a request under `Expenses -> Home Office Equipment` in Compass before you buy, since your manager and accounting still review purchases [4][1].",
+     "citations": [
+      4,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     4,
+     1
+    ]
+   },
+   {
+    "id": "exp-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Probably, yes. Expense claims over 90 days from the purchase date will not be reimbursed unless your Manager approves them [5], and a spring purchase is more than 90 days old as of today. You can still ask your Manager for approval and submit the expense report, since the sooner it is submitted, the sooner reimbursement can happen [5].",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "exp-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, new hires receive a 1,500 USD (or local equivalent) stipend in their first year for home office setup, and a desk and chair are among the essential items it covers [1]. You buy the items with your own funds and submit a claim in Navan under the Expense Type \"Work From Home – New Hire Stipend\" [1]. Alternatively, you'll receive a virtual card with those funds once you start, so wait until your start date before purchasing [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "exp-07",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, a replacement chair can be covered: existing team members get a yearly refresh of 500 USD (or equivalent local currency) for upgrades, replacements, or enhancements, if they were employed the entire previous calendar year [2]. An ergonomic office chair is on the approved home office equipment list [5].",
+     "citations": [
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "exp-08",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For up to 5 one-off days in a calendar month, you don't need Manager or Finance approval [1]. The limit is $100 per day [1]. If you book more than 5 days in the month, you need Manager and Finance approval before submitting expenses [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "exp-09",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, the handbook says each Team Member must submit their own receipts, so separate billing is required where practicable [4][5]. If that isn't practicable for the group, the most senior Team Member present should pay and submit the bill [4]. Your boss should claim her own dinner, or if she is the most senior person present, she should pay and submit the group bill [4].",
+     "citations": [
+      4,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "exp-10",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, the description must be filled in even though the box appears optional. The handbook says it is required so each line can be understood without the receipt, and blank entries are bounced back to the team member [1]. Include the items purchased, the period the service relates to, the trip details, the reason for the trip, and any client name [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "exp-11",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 4,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Keep itemized receipts for every business expense. They must show the vendor name, purchase date, items bought, and a full subtotal and tax breakout. US team members only need receipts for expenses over $50 USD, while non-US team members need them for all expenses, and screenshots or card/bank statements are not acceptable [4]. Claims submitted more than 90 days after the purchase date will not be reimbursed unless your manager approves them [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "card-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 6,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Under the handbook, a Purchase Requisition in Zip is required only when a purchase will be over $5,000 USD [1], so smaller purchases can generally go on the card if they are permissible [1][3]. Card use is limited to team members in certain positions, and individual software subscriptions still need a Purchase Request via Zip [2][5]. Customer or partner dinners must go through employee reimbursement or a Virtual Card requested via Zip, regardless of amount [4].",
+     "citations": [
+      1,
+      3,
+      2,
+      5,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     3,
+     2,
+     5,
+     4
+    ]
+   },
+   {
+    "id": "card-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, the company card isn't the right route for a $7k annual purchase. Card purchases should not exceed $5,000 USD per year [1], and anything over $5,000 USD requires a Purchase Requisition in Zip [1]. Go through the Procurement Process (PO) [2], and submit the vendor request in Zip [3].",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "id": "pto-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You should give at least twice as many days of notice as the length of your absence, so for a week (5 business days) that means at least 10 business days [1][3]. The handbook also recommends sharing PTO plans 2-3 weeks in advance or more when possible [2].",
+     "citations": [
+      1,
+      3,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "pto-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "pto-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, the handbook treats them differently. \"Time off\" covers shorter absences like vacation days and sick days, while \"leave\" covers longer, approved absences for specific life circumstances such as parental leave [1]. Parental leave typically requires a separate request and approval process [1]. Where a region has its own rules, you submit it under the parental leave category in Workday at least 30 days before it starts [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "ppl-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Some team members have a probationary period of 1 to 9 months, depending on their location [3]. Contracts in each country commonly use the maximum allowable probationary period [3]. Your probation status is added to Workday as part of onboarding [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 4,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, if your service with GitLab has been uninterrupted and you have already passed the probation period of your original location or contract, you do not need to complete the probation period of your new one [4]. Your probation status is recorded in Workday, and People Operations manages the process [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Team members must reside in their primary location for at least 183 days per calendar year, consecutive or not [2]. At least half of the time worked must also come from that location, and time spent elsewhere is capped at 183 days per year [2]. Extended time in another country may have tax implications, so check with a personal tax advisor [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Moving abroad while keeping your job requires a long-term relocation, and GitLab keeps discretion over whether it can accommodate the move, with any compensation increase going through an approval process [2]. The People Group reviews the compensation impact only after the move has received pre-approval [2]. The passages don't name the specific person who gives the sign-off.",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "ppl-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You can report the comments to your line manager or a People Business Partner [5]. If you don't want to address the colleague directly, or the behavior doesn't stop, the handbook says to report it to one of them, who may try an informal resolution before a formal complaint is made [5]. This procedure is in the UK section, where you may bring a colleague or union representative with you when you report [5].",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "ppl-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Retaliation of any sort for filing a harassment claim will not be tolerated [2]. If you believe you have been retaliated against, you can contact the Chief People Officer, Team Member Relations, or a People Business Partner to start an investigation [2]. Separately, OFCCP rules state that it is illegal for an employer to retaliate against you for filing a complaint or participating in an investigation, including firing or demoting you [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "ppl-07",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 4,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, GitLab does not offer work sponsorship except its Netherlands process and support for highly skilled candidates in certain countries where the candidate is already based [4]. Candidates must already be authorized to work in the country of hire on a full-time basis, and GitLab will not sponsor work visas [3]. GitLab also does not support transferring an existing work permit [4].",
+     "citations": [
+      4,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "ppl-08",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The handbook passages describe tenure-based leave only for two entities. In GitLab Korea Limited, statutory vacation rises from 12 days a year at 0-1 years of service to 15 days at 1-3 years, then gains one day for every two years worked, up to 25 days a year [3]. In GitLab Singapore Pte Ltd, annual leave rises from 7 days a year at one year of service to 14 days at eight years [4]. The passages don't describe a general years-of-service award for other entities, so I can't confirm one applies to you.",
+     "citations": [
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "ppl-09",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 5,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The handbook anticipates that remote onboarding takes at least two full weeks, with the third week designated for team-specific onboarding and training [1]. New team members are encouraged to take part in their team's work during those first two weeks, without pressure to contribute heavily [1][5]. Team-specific onboarding starts in week three [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "ppl-10",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 4,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Don't wipe the laptop yourself. Book an appointment with an IT Ops team member for your last day, and contact IT through the Compass app in Slack or at it-help@gitlab.com [1]. For offboarding laptop wipes, you can also email gitlab-laptop-recovery@gitlab.com [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "ppl-11",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 9,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. If you prefer, you can email Team Member Relations directly at teammemberrelations@gitlab.com instead of going back to your manager [1][3]. This route covers concerns about someone's communication or conduct, and GitLab does not allow retaliation against anyone who raises a concern in good faith [1][4].",
+     "citations": [
+      1,
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "ppl-12",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The passages don't name a general approver for HR rules. For offboarding standards, exceptions must be approved by the People Operations team [3]. For the confidentiality rules, exceptions are tracked under the Information Security Policy Exception Management Process, but the passage doesn't say who approves them [5].",
+     "citations": [
+      3,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     5
+    ]
+   },
+   {
+    "id": "ppl-13",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. Many policies have translations for reference purposes in Dutch, French, German and Spanish [1], and certain policies are available in Dutch, French and German [3]. Belgium's draft work regulations are also provided in Dutch and French as well as English [4].",
+     "citations": [
+      1,
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "tr-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You have a three month window after your employment ends to exercise your vested options, or you lose them [1]. During this window you must pay the exercise price and, in some cases, the tax on the gain [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "tr-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, unvested stock options and RSUs are forfeited on the date your employment ends [3]. Vesting requires you to remain employed or a service provider for a set period before you own the stock [2]. If you leave before your first year, none of your options will be vested because of the one-year cliff [2].",
+     "citations": [
+      3,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "tr-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 12,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a referral hired during a Temporary Add-on Campaign, the Talent Acquisition Manager tracks the hire and notifies People Operations on the first of the month that matches the new hire's three-month employment, and People Operations then processes the bonus [4]. Bonuses are granted only to referrals, so your friend must count as a valid referral under the program rules [3]. The handbook passages I have don't give the payout timing for referrals outside that campaign, so please check with Talent Acquisition.",
+     "citations": [
+      4,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     4,
+     3
+    ]
+   },
+   {
+    "id": "tr-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, referral bonuses don't apply to internships, since contract and temporary roles, including internships, are not eligible [1][2]. A bonus is only paid if the intern is later converted to a full-time, intermediate-level team member [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "tr-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For team members on a base salary plan, you receive an additional 10% of your salary for the duration of the interim role [3]. The bonus is calculated as (annual base salary / 365) x 0.10 x calendar days in the interim role, and it is paid when the interim role ends [3]. The amount is the greater of that calculation or the standard discretionary bonus of $1,000 at the current exchange rate [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "tr-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Directors and above (excluding those on a sales commission plan) are paid their bonus twice per year, semi-annually, based on company performance [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "tr-07",
+    "kind": "temporal",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, pay is still adjusted by location. The handbook says pay is adjusted according to the local market in all cases [5]. A relocation can change compensation, including equity eligibility, based on the location factor, either up or down [1]. When a move changes the country or location factor, salary is adjusted to match that change [3].",
+     "citations": [
+      5,
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5,
+     1,
+     3
+    ]
+   },
+   {
+    "id": "com-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 15,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Internal information falls under the \"Not public\" confidentiality level [2]. For exchanging confidential information internally, you can use an internal note in a public issue [3]. The handbook passages provided do not say who can see internal information.",
+     "citations": [
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "com-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Post it in a public channel and mention the person or group you want to reach, rather than sending a direct message [1]. This makes it easy for others to chime in and learn from the discussion [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "com-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The handbook doesn't require a reply at any particular time, since Slack is asynchronous and you do not need to expect an immediate reply [2]. It suggests setting your notification schedule to match your working hours [2]. It does not specifically address replying in the evening.",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "com-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 9,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Your team can run a lunch & learn with Q&A: team members can lead training on complex topics, and one or a few people build the session while the whole team attends with plenty of time for Q&A [1]. GitLab Assembly's Q&A is different: the People Communications & Engagement DRI partners with Functional Leaders to propose a host, speakers, and segments, which People Leadership must approve [2]. The handbook doesn't say whether a team can run an Assembly segment.",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "co-01",
+    "kind": "temporal",
+    "rewritten": null,
+    "rank_original": 8,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "co-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The passages list only the yearly level, as a numbered list of four items: the annual plan, a 4-quarter rolling forecast, most of Direction, and the Fiscal Year Product Investment Themes [3]. The quarterly rhythm appears in the Quarterly Planning Guide, which sets out the fiscal quarters Q1 through Q4 [2]. No passage covers rhythms below the quarterly level, so I can't say how the list continues down to monthly or daily.",
+     "citations": [
+      3,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "leg-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. For purposes of the Anti-Corruption Laws, \"government official\" generally includes any employee of a company owned or controlled by a government or governmental agency, and the handbook's example is a hospital in another country that is government-owned or controlled [1]. Gifts or entertainment for a foreign government official are capped at $80 USD per person per event unless Ethics and Compliance pre-approves them [2]. No gifts or entertainment may be provided during pending licensing, investigations, or regulatory matters [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "sec-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The recommended solution for team members is Yubico's YubiKeys, such as the YubiKey 5Ci for iPhone users or the YubiKey 5 NFC for Android users [5]. You should also add Touch ID and a mobile device as accepted authentication tokens so you can still log in if the YubiKey is lost or stolen [5].",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "hire-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The handbook lists the stages as: application, screening call, assessment and technical interview (each required only for certain roles), team interviews, references and TMRG connection, then offer and background screening [1]. For internal candidates, once the candidate reaches the offer stage, the recruiter connects the current and new managers over Slack, and a finalized start date is needed before TA submits the offer for approvals [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4
+    ]
+   },
+   {
+    "id": "hire-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 6,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews [3]. The handbook doesn't say what ModernLoop connects to, but it does say the team can book interviews into \"Interviews Only\" or \"Hold for Interviews\" blocks you set up on your Google Calendar [1].",
+     "citations": [
+      3,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     1
+    ]
+   },
+   {
+    "id": "trap-01",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-02",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "New parents in Brazil are eligible for GitLab's 16-week paid Parental Leave, which runs concurrently with statutory leave [1][2][4]. Statutory maternity leave is 120 days, and statutory paternity leave is up to five paid days [1][2]. If eligible, team members receive up to 100% of their regular salary for the full 16 weeks [1].",
+     "citations": [
+      1,
+      2,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "trap-03",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-04",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-05",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   }
+  ]
+ }
+}

@@ -82,7 +82,9 @@ model calls: rewrite the question into the handbook's register, then answer from
 passages with `[n]` citations or refuse with one exact line. A `Provider` protocol separates the
 call from the logic; the real provider is the Anthropic SDK, the test provider is a fake, and a
 `ReplayProvider` records every reply so a rerun replays it for free and `--replay-only` never
-calls out. A run prints its estimated token count and price and stops before the first call
+calls out. A second provider sends the same prompts through the `claude` command line (`--via
+cli`, no tools, our system prompt); the command line adds a short preamble of its own, so its
+replies are kept in a separate record and never stand in for API replies. A run prints its estimated token count and price and stops before the first call
 unless `--yes` is passed, because the first rule of this project's budget is that spend is
 announced before it happens. Answer quality is scored by code against the gold anchors (did a
 cited passage quote the gold answer; did the traps get the refusal line), not by another model.
@@ -127,9 +129,9 @@ is a broken property, not a number.
 
 ## Planned, not built
 
-1. Running the model step (built, estimated, not yet run) and reporting rewrite recall, correct
-   citations and refusals beside the retrieval numbers; then v0.2.0 and the second scoring of
-   the held-out split.
+1. Retrieving with the original and the rewritten question together, since rewriting helps the
+   asker's words and hurts the page's; then v0.2.0 and the second scoring of the held-out split.
+   (The model step has run: see the README.)
 2. Latency: the reranker is 99 percent of the 4.8 s per question on a CPU. Shorter passages for
    the reranker, a smaller reranker gated by a confidence threshold, or a GPU are the routes.
 3. Answering with time: every chunk carries its commit date, and two gold answers did not exist
