@@ -181,6 +181,12 @@ search and the strict prompt; the recall columns are then recall@10:
 | dev2 (asker's words) | 0.587 | 0.717 | **32 of 46** | 5 | 8 |
 | dev (page's words) | 0.870 | 0.935 | **43 of 46** | 0 | 3 |
 | multi (two passages) | 0.867 | 1.000 | **15 of 15** | 0 | 0 |
+| dev2, with the fused-rank prior (current default) | 0.609 | 0.696 | 31 of 46 | 5 | 9 |
+| dev3 (123 drafted questions), current default | 0.927 | 0.935 | **103 of 123** | 5 | 3 |
+
+With the rank prior, dev2 moved from 32 to 31 of 46, a one-question difference too small to
+call: the prior's retrieval gain does not show up in answers at ten passages. On dev3, 5 of the 20 misses were refusals with the gold passage shown and 8 had no
+gold passage to cite; the rest cited a different passage. Raw: `docs/answers-*-prior.json`.
 
 Because the model uses what it is shown and the strict prompt keeps it from leaning on
 neighbours, a longer list is close to free accuracy: three more correct answers on the asker's

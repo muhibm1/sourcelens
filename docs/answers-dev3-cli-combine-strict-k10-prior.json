@@ -1,0 +1,2349 @@
+{
+ "gold": "gold/dev3.jsonl",
+ "gold_sha256": "431aba0289ca539a8cfa229b22839a158644fc369a1e8ac8e80a0df31a75d7f9",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index-bge-base",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": true,
+ "combine": true,
+ "answer_prompt": "strict",
+ "frozen": null,
+ "estimate": {
+  "model": "claude-haiku-5-5",
+  "questions": 123,
+  "calls": 246,
+  "input_tokens": 495628,
+  "output_tokens": 23370,
+  "dollars": 0.0612,
+  "priced": true
+ },
+ "summary": {
+  "scored": 123,
+  "traps": 0,
+  "k": 10,
+  "recall_original": 0.927,
+  "recall_rewritten": 0.935,
+  "answered_with_correct_citation": 0.837,
+  "citation_precision": 0.638,
+  "false_refusals": 5,
+  "trap_refusals": 0,
+  "ledger": {
+   "model": "claude-haiku-5-5",
+   "calls": 246,
+   "cached": 0,
+   "input_tokens": 2336227,
+   "output_tokens": 107399,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 5,
+  "answered_gold_missing": 3,
+  "per_question": [
+   {
+    "id": "d3-001",
+    "kind": "lookup",
+    "rewritten": "What is the company's procedure for proposing a change to an existing business process, and should the proposal first be submitted as a formal issue or through another channel such as a policy change request?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Skip the issue and submit a merge request to the handbook, since a proposal in a merge request is preferred over an issue description, and mention the people affected by the change in it [1]. Keep the change small and aim to get it merged quickly [1][4]. Once it's merged, announce it by linking to the diff [2].",
+     "citations": [
+      1,
+      4,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4,
+     2
+    ]
+   },
+   {
+    "id": "d3-002",
+    "kind": "lookup",
+    "rewritten": "Is the company planning to migrate the employee handbook to a separate content management system or publishing platform?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No. The handbook's direction page says the company is \"not currently investigating a transition to a separate, external content management system or publishing platform\" [1]. It also rules out moving content into a wiki-style product, since the handbook has outgrown that format [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-003",
+    "kind": "lookup",
+    "rewritten": "What is the retention and inactivity policy for shared external Slack Connect channels with vendors or partners, including the period of inactivity before deletion and the role responsible for deleting the channel?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "External channels (prefixed `ext-`) with no activity in the last year will be removed. CorpSec does the removal [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-004",
+    "kind": "lookup",
+    "rewritten": "You need a **paid Zoom plan**, such as **Pro** or higher. The free plan limits group meetings to **40 minutes**, and only the host's account plan matters, not the attendees'.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You need a Pro Zoom account. It is needed so the call length isn't limited, and it also lets you record to the cloud [1]. You can check your account type on the Zoom web interface [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-005",
+    "kind": "lookup",
+    "rewritten": "Under the employee resource group (ERG) policy, what is the deadline for recording a hosted ERG event in the shared tracking log after it takes place?",
+    "rank_original": 4,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "You need to log it within 48 hours of the activity [3][5]. The handbook also suggests updating the tracker right after each activity, taking 5 minutes or less [2].",
+     "citations": [
+      3,
+      5,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3,
+     2
+    ]
+   },
+   {
+    "id": "d3-006",
+    "kind": "lookup",
+    "rewritten": "When did the company go public (initial public offering), and on which stock exchange are its shares listed?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "GitLab began trading publicly on October 14, 2021, on the Nasdaq Global Select Market under the ticker \"GTLB\" [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-007",
+    "kind": "lookup",
+    "rewritten": "What does the log retention section of the logging lifecycle policy cover, and what retention requirements does it set?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The retention stage of the logging lifecycle requires defining the necessary retention policies for log data, providing means to enforce them, and verifying that they are enforced [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-008",
+    "kind": "lookup",
+    "rewritten": "Which cloud environment type should an employee choose for a short personal test where infrastructure or security may shut it down and data may be lost without notice?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Pick `experiment`, which is also the default. It is for individual experiments that are not impacted if infrastructure or security powers them off, or if data is lost due to a systems change [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-009",
+    "kind": "lookup",
+    "rewritten": "What is the procedure for an employee who has newly joined a women's employee resource group (ERG) Google Group and needs to access a same-day group meeting that has not been added to their calendar?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Post in the #women Slack channel to be added manually, since the calendar invite can take up to 24 hours to appear and this meeting is within that window [1]. Introducing yourself there when you join is also encouraged [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-010",
+    "kind": "lookup",
+    "rewritten": "What proportion of WCAG success criteria can automated accessibility testing verify, based on the share of accessibility defects that automated tools can detect?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "At least 57% of WCAG guidelines, based on the share of accessibility issues that can be automated [1]. The passage describes this as the goal of including axe-core assertions in feature specs and GitLab UI components [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-011",
+    "kind": "lookup",
+    "rewritten": "Did the Kubernetes migration project include moving Gitaly, and if it was excluded, when is the decision scheduled to be revisited?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No, Gitaly was not migrated. The working group deliberately decided not to attempt it because a new architecture will replace it, so the effort would have gone into components that were soon to be replaced [1]. The goal is to revisit it at the end of FY24Q2, once the new architecture is partially in place [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-012",
+    "kind": "lookup",
+    "rewritten": "What is the typical frequency and duration of design pairing sessions?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Design pairs usually meet once a week for 30 minutes to an hour, according to a senior product designer's description of the Pair Design program [1]. The handbook does not set a required cadence or session length.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-013",
+    "kind": "lookup",
+    "rewritten": "Who do I contact to submit a formal request for workplace reasonable accommodations for a disability (ADHD), under the company's people policies?",
+    "rank_original": 9,
+    "rank_rewritten": 8,
+    "answer": {
+     "text": "Submit your request by opening a ticket in Compass, which only the Team Member Relations Team will view, and only the accommodation you request will be shared with your manager or PBP as needed [2]. You can also notify the Team Member Relations Team via Compass or at teammemberrelations@gitlab.com [6][8]. The Company will then work with you to define your needs and try to accommodate them [10].",
+     "citations": [
+      2,
+      6,
+      8,
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     8
+    ],
+    "cited_wrong": [
+     2,
+     6,
+     10
+    ]
+   },
+   {
+    "id": "d3-014",
+    "kind": "lookup",
+    "rewritten": "How do I request membership in the LGBTQ+ and Allies employee resource group, including being added to its meeting invitations?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "To get invited to the meetings, sign up by joining the [GitLab Pride Google Group](https://groups.google.com/a/gitlab.com/g/pride-tmrg) [1]. You should also join the #lgbtq Slack channel [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-015",
+    "kind": "lookup",
+    "rewritten": "Which manager, department, or policy determines the equipment and home-workspace setup eligible for each remote or hybrid employee, including company-issued hardware, home office stipends, and ergonomic reimbursement?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-016",
+    "kind": "lookup",
+    "rewritten": "What is the required weekly time commitment for enrolling in the peer learning program on inclusive support for underrepresented coworkers?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You need the ability to attend one synchronous 30-45 minute meeting per week, at a timezone-convenient time [1]. You also need a higher intent to become an ally [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-017",
+    "kind": "lookup",
+    "rewritten": "Which categories of code in external contributions receive heightened focus during the security review process before acceptance?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Code that gets special focus includes code that processes or stores credentials and tokens, logic for privilege escalation, authorization logic, user and account access controls, and authentication mechanisms [2]. This is part of the security review that GitLab Inc.'s Security team runs with its Developer Relations team for code contributed by JiHu and the open source community in China [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-018",
+    "kind": "lookup",
+    "rewritten": "Who is the executive sponsor of the employee working group chartered to expand test coverage across Operations products?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-019",
+    "kind": "lookup",
+    "rewritten": "What is the company policy for handling existing in-person meetings and recurring meeting commitments during a transition to remote work, beyond converting them to video conference calls?",
+    "rank_original": null,
+    "rank_rewritten": 18,
+    "answer": {
+     "text": "Start by asking whether each old meeting needs to happen at all, and if it does, consider GitLab's guide to asynchronous workflows and communication [10]. Moving an in-office meeting to a video call with the same participants is a Phase 1 pattern, where you aren't yet taking advantage of what remote provides [5]. For meetings that stay, use what remote enables, such as recording them so people who can't attend live can still watch [5].",
+     "citations": [
+      10,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     10,
+     5
+    ]
+   },
+   {
+    "id": "d3-020",
+    "kind": "lookup",
+    "rewritten": "Sandbox compute resource suspension and data retention: how long after a shutdown is data permanently deleted if no one restarts the environment?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Resources are permanently destroyed 90 days after the sandbox scripts power them down, if they have not been powered back up since then [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-021",
+    "kind": "lookup",
+    "rewritten": "Who holds final approval authority over changes to the individual contributor career development framework for product roles, including the career ladder and promotion criteria?",
+    "rank_original": 4,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "The VP of Product Management has the final say. The working group's DRI for the CDF is the VP of Product Management, and all changes to the CDF are approved via the VP [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-022",
+    "kind": "lookup",
+    "rewritten": "How should a view-only Google Docs agenda link be shared with employees in a company AMA calendar invite so attendees cannot edit the document?",
+    "rank_original": 6,
+    "rank_rewritten": 9,
+    "answer": {
+     "text": "Add `/preview` to the end of the agenda document link in the meeting invitation. The invite link should point to the preview version, and the document's instructions should direct anyone with questions to the editable version [9].",
+     "citations": [
+      9
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     9
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-023",
+    "kind": "lookup",
+    "rewritten": "What is the policy for unassigned and unrequested budget funds when a group misses the budget forecast update deadline?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "If your group is a TMxG, TMxG budgets operate on a use-it-or-lose-it basis. Any funds not assigned or requested by the forecast deadline will be reallocated by the DIB team to other initiatives, TMxGs, or external partnerships [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-024",
+    "kind": "lookup",
+    "rewritten": "Which status label should be applied to an issue on the Runtime Upgrade Working Group board when the work is complete and the issue is ready to be closed?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Apply the ~\"workflow::production\" label. The handbook says it means \"The issue has been completed and should be closed\" [2]. The passage covers the Runtime Update Process working group, which I'm assuming is the group you mean by \"runtime upgrade.\"",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-025",
+    "kind": "lookup",
+    "rewritten": "Is the frontend framework migration to the current Vue version still staffed by a working group, or has ownership been reassigned to another person or team?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The Vue 3 Working Group was disbanded on October 10, 2024, in favor of smaller, more focused task groups, and the migration is not complete [1]. Its main items were picked up by related task groups, and the final two will be picked up once they're unblocked [10]. For example, the GitLab UI @vue/compat task group was disbanded on 2025-02-03 after its exit criteria were met, with some low-priority issues remaining [8].",
+     "citations": [
+      1,
+      10,
+      8
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     10,
+     8
+    ]
+   },
+   {
+    "id": "d3-026",
+    "kind": "lookup",
+    "rewritten": "What prerequisites block an immediate cutover to a new self-service procurement system, and what customer authentication and login issues must be resolved first?",
+    "rank_original": 3,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "The working group requires several prerequisites to be complete before it will pursue a recommendation, because those gaps have already blocked progress and would get worse under new build or buy investment [3]. For logins, a customer can currently have two accounts, one on GitLab.com and one on customers.gitlab.com, and these must be merged into a single SSO system based on the GitLab.com account [3]. The related \"Customer as a First Class Citizen\" prerequisite also needs resolving, since users are mapped to subscriptions while a Zuora account maps to a customer [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-027",
+    "kind": "lookup",
+    "rewritten": "What issue tracker labels (priority and severity) should engineering managers and product managers use when reporting the urgency and impact of a customer-reported bug?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Engineering Managers and Product Managers are trained to use **Priority and Severity labels** for customer bugs [1]. The passage does not name the specific label values or say which label covers urgency and which covers impact.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-028",
+    "kind": "lookup",
+    "rewritten": "Which role leads the enterprise market leadership initiative, and which role approves its investment business cases?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Jackie Porter is the DRI for the enterprise market leadership effort, and investment cases are approved via the VP of Product Management [1]. The passage does not name the VP.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-029",
+    "kind": "lookup",
+    "rewritten": "A first meeting with an executive sponsor usually runs **30 to 60 minutes**. Aim for 45 minutes if you can get it, since that leaves room for discussion without wasting their time. Keep it short enough that a busy executive will agree to a recurring slot afterward.",
+    "rank_original": 3,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "The first meeting with a newly assigned Executive Sponsor should be a **60-minute initial engagement session**, ideally facilitated by DIB [2]. It should cover the TMxG's mission, current state, and goals, plus how the sponsor prefers to engage and what concrete commitments they'll make, using the Executive Sponsor Meeting Agenda template [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-030",
+    "kind": "lookup",
+    "rewritten": "Which benefits or Employee Assistance Program contact handles requests for an in-network mental health provider who specializes in neurodivergent clients?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You can email help@joinmodernhealth.com and ask for a provider who specializes in neurodiversity. The more specific your request, the better, and any GitLab team member can do this [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-031",
+    "kind": "lookup",
+    "rewritten": "What is the required lead time for distributing pre-read or pre-work materials to meeting attendees before a meeting?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Pre-reading or pre-work materials should be emailed to attendees at least 24 hours before the meeting [1]. This is the minimum for live doc meetings, so sending them earlier is fine.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-032",
+    "kind": "lookup",
+    "rewritten": "Should a team that met its delivery goals protect that result or escalate to have a broken existing workflow, which is blocking customers from using the product, fixed under the incident escalation and performance review policies?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Push to get the failure fixed. Protecting the target while ignoring a failure that blocks customers serves your team's scorecard at the company's expense, so an owner makes the impact visible, works with the people involved to change priorities where needed, and helps get the problem fixed [1]. Missing a local target can be acceptable when the tradeoff produces a better result for GitLab [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-033",
+    "kind": "lookup",
+    "rewritten": "What are the exit criteria for the automotive software requirements working group, specifically the minimum number of customers that must have solution blueprints deployed?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The exit criteria call for solution blueprints to be successfully deployed in 5 major automotive customers [1]. The group is the Automotive Development Working Group, which focuses on gathering requirements and product support for automotive development use cases [10].",
+     "citations": [
+      1,
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     10
+    ]
+   },
+   {
+    "id": "d3-034",
+    "kind": "lookup",
+    "rewritten": "Where are the biweekly status reports for the long-term frontend direction working group published?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-035",
+    "kind": "lookup",
+    "rewritten": "Are meetings of the project team that developed real-time (live-updating) features recorded, and where can employees access those meeting recordings?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-036",
+    "kind": "lookup",
+    "rewritten": "What is the company's policy on reimbursement for local transportation expenses incurred when attending a leadership networking event in my city?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-037",
+    "kind": "lookup",
+    "rewritten": "What is the expected duration of remote employee onboarding before team-specific training begins?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Expect remote onboarding to take at least two full weeks, with team-specific onboarding and training starting in the third week [1]. You're encouraged to take part in your team's work during the first two weeks, but without pressure to contribute heavily [1][2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-038",
+    "kind": "lookup",
+    "rewritten": "Who is the executive sponsor for the international expansion initiative covering revenue growth in new countries and market entry?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Michael McBride, CRO, is the Executive Sponsor of the Revenue Globalization Working Group [1]. The passage doesn't say the group's purpose in those words, so I'm matching it to your question by its name.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-039",
+    "kind": "lookup",
+    "rewritten": "Can an employee who cannot attend live training sessions due to scheduled working hours still enroll in the career development program, and what alternative options exist for following the training content?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Yes, you can still join. All three live sessions are recorded, and cohorts are organized across timezones so the accountability and book discussions happen in your working hours [1][2]. Applications for this pilot are closed, so the program is no longer open to new participants [5].",
+     "citations": [
+      1,
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "d3-040",
+    "kind": "lookup",
+    "rewritten": "What is the passing score for the inclusion training quiz, and is there a certificate of completion that employees may share on LinkedIn?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You need at least 80% on the Inclusion Knowledge Assessment Quiz [1]. Once you pass, you'll receive an email with your certification, which you can share on your personal LinkedIn [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-041",
+    "kind": "lookup",
+    "rewritten": "Where is the handbook's list of owners for each GitLab Admin Area section, and what is the procedure for Admin Area sections that have no assigned owner?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The owner list for the GitLab Admin Area is in the description of [issue 396707](https://gitlab.com/gitlab-org/gitlab/-/issues/396707) [1]. For areas that still have no owner, keep following the [Shared responsibility functionality](/handbook/product/categories/#shared-responsibility-functionality) section of the product categories page [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-042",
+    "kind": "lookup",
+    "rewritten": "Who is the executive sponsor of the working group chartered to grow external community contributor participation, and what is that sponsor's job title?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The executive sponsor for the Contributor Growth Working Group is Mek Stittri, whose title is VP of Quality [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-043",
+    "kind": "lookup",
+    "rewritten": "Why did the database sharding working group discontinue partitioning as the long-term scaling strategy, and what was the rationale for that decision?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The group decided sharding was not the right long-term approach, based on investigation, proofs of concept, research, interviews, and implementation proposals [1]. They also found the database had more scaling headroom than first theorized, with high confidence the current architecture can handle needs for the next 12 months, which greatly reduced the urgency of the problem [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-044",
+    "kind": "lookup",
+    "rewritten": "When did the company first report a non-GAAP operating profit (non-GAAP operating income)?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "GitLab first achieved non-GAAP operating profit in the third quarter of fiscal year 2024 [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-045",
+    "kind": "lookup",
+    "rewritten": "What do the company's people policies or handbook say about the Aon Hewitt research on team member engagement and next-year revenue growth, specifically the revenue increase tied to a 5% rise in engagement?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "According to Aon Hewitt research, a 5% increase in team member engagement led to a 3% increase in revenue the following year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-046",
+    "kind": "lookup",
+    "rewritten": "It depends on the platform, but in Azure (where \"resource group\" is the term) the short answer is: **pods don't have their own budget or bill, and resource groups don't pay for anything.** The subscription pays.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Pods do not get a separate budget line. They work with the parent TMxG leads on budget requests, using the parent group's existing allocation [1]. TMxG funding is mainly allocated through the DIB TMxG budget, with some initiatives also supported by Executive Sponsors or divisional budgets, and your DIB partner can advise which route fits [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "d3-047",
+    "kind": "lookup",
+    "rewritten": "Past remote experience is a weak signal, since many good remote workers have never had it. Look instead for evidence that they've managed their own time without external structure.",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Ask for examples of their mindset and performance while working from home, at an event, or while traveling, since these reveal how they manage time without an office [5]. Useful prompts include a time they moved a group project forward while apart from teammates, or how they managed their time, deadlines, and problem-solving in an online course [3]. You can probe for self-learning, documentation habits, and asynchronous work in the same way [3].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "d3-048",
+    "kind": "lookup",
+    "rewritten": "What issue status labels does company policy specify for marking a task as blocked on a cross-team metrics project?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Apply the `wg-status::Blocked` label to the issue or epic, which is one of the Working Group status labels for tracking where work stands [1]. For a Lighthouse Metric effort, also apply the `WorkingGroup::LighthouseMetric` label so the work is visible across the team [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-049",
+    "kind": "lookup",
+    "rewritten": "Which executive sponsor oversees the migration of our key customer account from its legacy source code hosting service to GitLab.com?",
+    "rank_original": 6,
+    "rank_rewritten": 8,
+    "answer": {
+     "text": "The Executive Stakeholder for the GitHost Migration Working Group is Christopher Lefelhocz, Senior Director of Development [8]. That working group's business goal was to migrate a key customer from GitHost.io to GitLab.com [2].",
+     "citations": [
+      8,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     8
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-050",
+    "kind": "lookup",
+    "rewritten": "What must the team confirm Rails does with the surplus Git references it creates once no dependency relies on them anymore?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Rails should remove keep-around references once no entity needs them anymore [1]. The working group's exit criteria also require Rails to track the references it creates and the entities that depend on them [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-051",
+    "kind": "lookup",
+    "rewritten": "Is the GitLab UI component library expected to move its components toward full Vue 3 compatibility mode as part of the Vue compatibility migration?",
+    "rank_original": 4,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "No. The GitLab UI @vue/compat task group explicitly lists as a non-goal that it will not bring any components or directives closer to `MODE: 3` compatibility, because that does not block adoption of @vue/compat [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-052",
+    "kind": "lookup",
+    "rewritten": "What is the expected monthly time commitment and the required term of service for membership on the Diversity and Inclusion Leadership Council?",
+    "rank_original": 4,
+    "rank_rewritten": 6,
+    "answer": {
+     "text": "The handbook says council members should dedicate 2-3 hours monthly, including the monthly meeting [6]. The passages don't say how long a member must stay on the council, so I can't answer that part.",
+     "citations": [
+      6
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     6
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-053",
+    "kind": "lookup",
+    "rewritten": "I can't see the repo from here, so I don't know where the principles live or whether the emoji is already there. I'd be guessing at file paths.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Use the principle's emoji when recognizing or referencing a principle, for example in `#thanks` posts and discretionary bonus nominations [1]. Culture of Excellence does not get one: it is the baseline every team member is expected to uphold, not something that gets tagged [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-054",
+    "kind": "lookup",
+    "rewritten": "Replicas copy changes from the primary asynchronously, so a replica can be a few milliseconds or several seconds behind. A read that goes to a replica can return data that was just changed on the primary. That's why some queries stay on the primary:",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Those reads can end up on the primary because GitLab's load balancing sticks to the primary after a first write or when opening an explicit transaction [1]. To send them to a replica, read the data outside a transaction and before any writes, and check the wider context for an earlier write or transaction that would pin the query to the primary [1]. Because this data is seldom updated, reading slightly stale data is usually acceptable [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-055",
+    "kind": "lookup",
+    "rewritten": "What is the required frequency and duration of mentee-mentor meetings under the women's mentorship program policy?",
+    "rank_original": 9,
+    "rank_rewritten": 7,
+    "answer": {
+     "text": "Mentors and mentees meet every other week for 30 minutes, for a total of 5 months with the option to extend [7]. Sessions are led by the mentee and should focus on specific goals, and attendance is required [7].",
+     "citations": [
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     7
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-056",
+    "kind": "lookup",
+    "rewritten": "Why did the engineering team decide not to migrate the current browser-based feature testing setup to a JavaScript-based testing framework?",
+    "rank_original": 3,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "The working group recommended discontinuing the Playwright experiment after its proof of concept hit significant challenges: authentication integration was complex and hard to troubleshoot later, the new framework added maintenance and debugging complexity, and the required time and resources diverted focus from other testing improvements [3]. With the experiment concluded, the group closed and proposed improving coverage and reducing flakiness within the existing Capybara/RSpec framework [4].",
+     "citations": [
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     4
+    ]
+   },
+   {
+    "id": "d3-057",
+    "kind": "lookup",
+    "rewritten": "What does the company policy say about recommended weekly time for informal social engagement and relationship-building activities with colleagues during working hours?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Employees are encouraged to spend **a few hours a week** on social calls or coffee chats with anyone in the company [4]. The guidance is about building relationships with the people you work with, so you can start with coworkers on your team [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     4
+    ]
+   },
+   {
+    "id": "d3-058",
+    "kind": "lookup",
+    "rewritten": "supplier portal invitation registration onboarding timeline for vendor contacts",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "Registration takes less than 5 minutes once you receive the emailed invitation [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-059",
+    "kind": "lookup",
+    "rewritten": "Is a customer permitted to deduct foreign withholding tax from invoice payments made to the company?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No, the customer may not reduce the payment. The agreement states that fees are paid without any withholding or deduction, and that the customer will pay any required withholding itself and will not reduce the amount owed to GitLab [1][2]. Partner reseller terms follow the same principle, with the partner grossing up the payment so GitLab receives the full invoiced amount [10].",
+     "citations": [
+      1,
+      2,
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     10
+    ]
+   },
+   {
+    "id": "d3-060",
+    "kind": "lookup",
+    "rewritten": "When does the disclosure committee convene to review draft quarterly reports, and how many days before the filing date is that review scheduled?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The Disclosure Committee meeting is scheduled 8 days before the filing date, per the timetable for the 8-K and 10-Q reports [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-061",
+    "kind": "lookup",
+    "rewritten": "What naming convention should apply to Slack usernames for temporary external contractor accounts, so that they are identifiable as non-employees?",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "Add the prefix `-CTR` to the temporary username and/or handle for an External Consultant, so team members can quickly tell they aren't staff [3]. The passage covers External Consultants, so confirm that your contractor fits that definition.",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-062",
+    "kind": "lookup",
+    "rewritten": "What is the expected response time for messages to the VP of Accounting Operations, and what is the escalation or coverage procedure for urgent requests when she is on time off?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-063",
+    "kind": "lookup",
+    "rewritten": "What is the minimum number of days before quarter end that the approval request for quarterly bad debt write-off of an uncollectible invoice must be opened, per the accounts receivable policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The approval issue must be created ten (10) days before the end of the quarter, so that approval can be sought before write-offs are processed [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-064",
+    "kind": "lookup",
+    "rewritten": "What is the recommended frequency and duration of mentoring sessions between an employee and their assigned mentor?",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "The handbook suggests meeting every other week for 30 to 45 minutes, or spending the same amount of time communicating asynchronously [1]. In the Finance Mentorship Program, sessions run every other week for 30 minutes [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "d3-065",
+    "kind": "lookup",
+    "rewritten": "What are the default accounts payable payment terms for supplier invoices under the legacy standard net terms when no other terms were negotiated in the vendor contract?",
+    "rank_original": 4,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "Under the Legacy Standard Vendor Terms and Conditions v1, payment is due net sixty (60) days from the date of the invoice, unless a Transaction Document says otherwise [4]. Those legacy terms cover relationships from January 2019 to February 23, 2023 [8].",
+     "citations": [
+      4,
+      8
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     8
+    ]
+   },
+   {
+    "id": "d3-066",
+    "kind": "lookup",
+    "rewritten": "Don't agree to cover it as a plain favor. Withholding is usually the payer's legal obligation, and if we absorb it, we may be taking on tax liability, reporting problems, or revenue-recognition questions. Before replying, check three things with your finance or tax advisor:",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The handbook says GitLab's pricing assumes the customer absorbs withholding taxes, so if GitLab is asked to absorb them, a reasonable response is to raise the subscription price [1]. The standard terms say that any required withholding is the customer's to pay and must not reduce the amount paid to GitLab [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "d3-067",
+    "kind": "lookup",
+    "rewritten": "What nullability and default value constraints does GitLab's database migration guidance permit when adding a new column to an existing table for a JiHu-exclusive feature?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You can add the column as nullable (`NULL`) or as `NOT NULL DEFAULT x`, and no other options are allowed [1]. The column should also carry a PostgreSQL comment marking it as JiHu-specific [1][10].\n\n[1] finance/jihu-support/jihu-database-change-process.md, Column additions\n[10] finance/jihu-support/jihu-database-change-process.md, Schema changes",
+     "citations": [
+      1,
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     10
+    ]
+   },
+   {
+    "id": "d3-068",
+    "kind": "lookup",
+    "rewritten": "What is the meeting frequency and session duration for finance team mentoring pairings?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "On the finance team's mentorship program, pairs meet every other week for 30 minutes per session [1]. The program lasts up to 3 months, with the possibility of an extension, as long as both mentor and mentee remain engaged [1][5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "d3-069",
+    "kind": "lookup",
+    "rewritten": "Can a candidate be scheduled for a coding interview before they have submitted their GitLab username?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No. The handbook says candidates must submit a GitLab username before CES can schedule a technical interview [1]. CES must also confirm that the username is valid and in URL format, and can only proceed with scheduling after that check [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-070",
+    "kind": "lookup",
+    "rewritten": "What does the hiring interview policy say about technical knowledge-assessment questions asked by a panel of interviewers during a candidate interview?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No. Panel interviews are conversations, not tests, so you should avoid difficult or \"trick\" questions and focus on the candidate's experience, history, and opinions [1]. Knowledge-testing questions belong in a smaller setting, where the candidate can prepare for them [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-071",
+    "kind": "lookup",
+    "rewritten": "What is the required deadline, in hours before a scheduled interview call, for a job candidate to complete review of a take-home coding assessment sent by the employer?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You should finish your review at least 24 hours before the scheduled interview time. The handbook says you'll receive the merge request link at least 72 hours before the call and can spend up to an hour reviewing it [1]. Also leave a note on the platform when your asynchronous review is complete [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-072",
+    "kind": "lookup",
+    "rewritten": "Which HR business partner, employee relations, or people leader resources support a newly appointed people manager in guiding a team through organizational change and reorganization, and who should be consulted to develop a team plan?",
+    "rank_original": 8,
+    "rank_rewritten": 15,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-073",
+    "kind": "lookup",
+    "rewritten": "Who has access to the results of the employee engagement survey on psychological safety and speaking up, and what is the procedure for communicating the aggregated findings to the team under the people policies?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The manager reviews the survey results first, since the handbook says the results are shared \"once survey results have been collected and reviewed by each manager\" [1]. The anonymous results are then suggested to be shared with the team in a sync meeting, in a tracking issue, or both, to discuss trends and identify action items for each question [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-074",
+    "kind": "lookup",
+    "rewritten": "If an employee is in an interpersonal dispute with a coworker that the two parties have been unable to resolve informally, which function should the employee's manager refer the matter to for resolution under company people policies, such as Human Resources, employee relations, or an ombudsperson?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The manager should work with the team members and their assigned People Business Partner to help foster a resolution [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-075",
+    "kind": "lookup",
+    "rewritten": "What is the minimum required number of live, synchronous one-on-one meetings between an employee and their manager per month, per company policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "At minimum, you should have two regularly scheduled synchronous 1-1s every month, unless PTO or leave gets in the way [1]. Your manager and you can choose between synchronous and asynchronous formats beyond that minimum [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-076",
+    "kind": "lookup",
+    "rewritten": "How much time should employees set aside to complete the team's online strengths assessment?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Plan for 30-45 minutes. Team members complete the online assessment, which has a 30-45 min time commitment [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-077",
+    "kind": "lookup",
+    "rewritten": "How do I submit an invention disclosure to the company for a potentially patentable idea I conceived during my employment, and is an employee required to report it when patentability or novelty is uncertain?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "To report it, complete the [Invention Disclosure Form](https://docs.google.com/document/d/1BndxggJyA3aMdYav-ghNwpTdNcfgJcrHFRlT6u8KFD8/copy) and email it to intellectualproperty@gitlab.com [1]. You should submit it even if you aren't sure the work is novel, because the handbook says to err on the side of disclosing and leave the decision to the Legal and Corporate Affairs Team [1]. Submit it as soon as you can, and don't share the form outside GitLab, even with former team members [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-078",
+    "kind": "lookup",
+    "rewritten": "What percentage of people managers is the company targeting to complete the leadership development program by the end of next fiscal year?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-079",
+    "kind": "lookup",
+    "rewritten": "What is the deadline to return the signed eligibility certification and release agreement for a conference giveaway prize award?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You have 10 days from the date the notice was sent to sign and return the required Declaration of Eligibility and Release [2]. If you don't respond in that window, you forfeit the prize, and the sponsor may award it to an alternate winner [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-080",
+    "kind": "lookup",
+    "rewritten": "What is the required notice period for cancelling an auto-renewing software subscription before its end date?",
+    "rank_original": 3,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "You must give notice at least 30 days before the current Subscription Term expires. The current agreement says either party may give \"thirty (30) days prior written notice\" of an intention not to renew [5]. You can also opt out through the Software interface or by written notice to GitLab at any time until 30 days before the term ends [5].",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "d3-081",
+    "kind": "lookup",
+    "rewritten": "Rewritten for the handbook: \"What steps does the confidential information and social media policy require after an employee publishes possibly confidential company information on a personal account?\"",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "First, immediately message the VP of Legal, Corporate in the [#safe](https://gitlab.slack.com/archives/C01UZQ63WFQ) Slack channel and include a screenshot of the post [1]. After taking the screenshot, remove the post right away if you shared the information, and the VP of Legal, Corporate and the Vice President, Investor Relations will review it and advise on any further action [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-082",
+    "kind": "lookup",
+    "rewritten": "I can't give you that number reliably. I don't have GitLab's testing agreement or the terms your customer signed, and I don't know the exact cap from memory. Making up a dollar figure for a liability question would be worse than no figure.",
+    "rank_original": 15,
+    "rank_rewritten": 22,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-083",
+    "kind": "lookup",
+    "rewritten": "How many days' notice must be given to decline renewal of a software subscription before its expiration date?",
+    "rank_original": 4,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "You need to give notice at least thirty (30) days before the current Subscription Term expires. You can opt out of the renewal through the Software interface or by written notice to GitLab, and that right runs until thirty days before expiration [6]. The older agreement versions also use thirty days [1][2][3][4][5].",
+     "citations": [
+      6,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": [
+     6,
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   {
+    "id": "d3-084",
+    "kind": "lookup",
+    "rewritten": "Would an employee holding a planning-only license who uses premium features incur additional billing charges, even without executing an order form or other agreement?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Yes, under the Agile Planning Terms GitLab can invoice you. If verification shows Plan Users are using Ultimate features beyond Agile Planning, GitLab may bill the Upgrade Price for each such user, prorated through the subscription term, and you must pay it \"regardless of whether an Order Form has been signed\" [5]. Plan Users may use only Agile Planning features unless the parties sign an Order Form for full Ultimate licenses at List Price [5].",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-085",
+    "kind": "lookup",
+    "rewritten": "What are the conditions and procedure for reinstating an employee's account after it has been suspended or terminated for a policy violation?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "An account may be reinstated when the content in question has been removed, the user gives a substantial reason they are not violating GitLab's Terms of Use, the user agrees to remove or export the content away from GitLab.com within 24 hours, or an intellectual property complaint has been resolved [1]. Appeals go to GitLab's Support team and/or abuse@gitlab.com, and requests are evaluated case by case, with a possible permanent ban if a reinstated account violates the Terms again within 12 months [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-086",
+    "kind": "lookup",
+    "rewritten": "Is there an annual limit on the number of complimentary software licenses the company may donate to nonprofit organizations under its charitable or in-kind product donation policy?",
+    "rank_original": 4,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Yes. GitLab anticipates donating up to 5,000 seats annually to Registered Nonprofit Organizations [5], and the GitLab for Nonprofits program closes for the year once that annual donation is met [2]. For calendar year 2026, the in-kind program is limited to 5,000 seats, with each organization eligible for up to 20 seats [3].",
+     "citations": [
+      5,
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "d3-087",
+    "kind": "lookup",
+    "rewritten": "Employment policy on minimum age requirements: procedures and consequences if an employee account holder is found to be below the minimum working age.",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "GitLab will close the account if it learns, or has reason to suspect, that a user is under 13 [1]. Under 13 you may not have an account, and GitLab does not knowingly collect information from children under 13, except under Educational Licenses [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "d3-088",
+    "kind": "lookup",
+    "rewritten": "Not necessarily. Being air-gapped doesn't turn off collection on its own, so check the setting directly.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No. Event data is not collected by default from air-gapped instances [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-089",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice period for cancelling a subscription before its automatic renewal takes effect at the end of the term?",
+    "rank_original": 5,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Under the current GitLab Subscription Agreement, you need to give written notice at least thirty (30) days before the current Subscription Term expires [3]. You can also opt out of renewal in the Software interface or by written notice to GitLab, starting from the Subscription Start Date until thirty (30) days before expiration [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "d3-090",
+    "kind": "lookup",
+    "rewritten": "What is the response deadline for accepting a prize won in a trade show booth drawing, measured from receipt of the award notification email?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You have 10 days from the notification to accept the prize by email, as the Sponsor directs [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-091",
+    "kind": "lookup",
+    "rewritten": "For WCAG 2.1 and 2.2 Level AA, which most organizations use as the baseline:",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The minimum contrast ratio for text is 4.5:1, per the WCAG 2.2 criterion 1.4.3 Contrast (Minimum) at Level AA [1]. That criterion has exceptions that the passage does not describe, so check the full WCAG text for those.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-092",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice period to cancel or opt out of automatic renewal for a subscription before its end date?",
+    "rank_original": 5,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "You need to give notice at least 30 days before the current Subscription Term expires [5]. Under the legacy V6 agreement, the same 30-day notice applies [1].",
+     "citations": [
+      5,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "d3-093",
+    "kind": "lookup",
+    "rewritten": "What are the reporting channels for a retaliation complaint when my manager is the person I believe retaliated against me, and who handles it besides my manager?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "If your immediate manager is involved, you can report the retaliation to GitLab's Chief Legal Officer [1]. You can also go to the next level of management, a People Business Partner, or Team Member Relations, or report anonymously through Lighthouse Services [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-094",
+    "kind": "lookup",
+    "rewritten": "Under the company's acceptable use and intellectual property policies, may an employee use output from company-provided AI tools to build a competing large language model, and how does the outside business activities and conflict of interest policy apply?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "The terms prohibit using AI Functionality to create, train, or improve a similar or competing foundational or large language model that competes with the applicable AI service provider [3]. Output is defined as code and other data generated by AI Functionality [7], so this restriction likely covers using that output to build such a model, though the terms don't address that case directly.",
+     "citations": [
+      3,
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     7
+    ]
+   },
+   {
+    "id": "d3-095",
+    "kind": "lookup",
+    "rewritten": "What steps should an employee take to prepare before contacting the Employment Legal team for assistance with a workplace matter?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Before contacting the Legal Employment team, have a clear end goal: the problem you're trying to solve and how they can help you solve it [1]. Reach out early, and be specific about what you're requesting, what information you're providing, and any deadlines you face [3]. Give them more context than you think they need so they can understand the full issue [1].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "d3-096",
+    "kind": "lookup",
+    "rewritten": "I don't have GitLab's agreement in this session, so I can't tell you the exact cap. Beta and early-access terms often differ from the main terms, so the answer depends on the specific document.",
+    "rank_original": 6,
+    "rank_rewritten": 11,
+    "answer": {
+     "text": "The maximum GitLab could owe in total under the Testing Agreement is USD $1,000.00 in the aggregate, for all liability arising out of or related to the agreement [1][5][7]. Beta features are governed by the Testing Agreement, not the Subscription Agreement [2]. The same cap also excludes indirect, consequential, and lost-data damages, even if GitLab was advised of the possibility of those damages [1][5][7].",
+     "citations": [
+      1,
+      5,
+      7,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     5,
+     7,
+     2
+    ]
+   },
+   {
+    "id": "d3-097",
+    "kind": "lookup",
+    "rewritten": "What is the maximum allowable value of gifts and meals offered to a U.S. federal government employee at a single event under the gift acceptance and entertainment policy?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "The limit is $20 USD (or the local-currency equivalent) per person per event for a U.S. government official, covering gifts and entertainment [2]. The combined total for that official cannot exceed $50 USD per calendar year [2]. The expense policy also prohibits providing anything of value, including meals, to government officials, so a meal is not a permitted workaround [7].",
+     "citations": [
+      2,
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     7
+    ]
+   },
+   {
+    "id": "d3-098",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice for submitting a legal department funding request to cover conference attendance expenses, and what is the limit on how frequently an employee may submit such requests?",
+    "rank_original": 3,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "Requests for LACA funds must be submitted no less than ninety (90) days before the event or purchase request date [4]. You can submit a request no more than once per year [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-099",
+    "kind": "lookup",
+    "rewritten": "There's no single safe number. The threshold depends on the states where your entrants live, and it's usually based on the **total retail value of all prizes combined**, not each prize separately. Two common examples:",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The total value of all prizes in a promotion should not exceed US$4,999.00, to avoid registration and bonding requirements in certain U.S. states [1]. Individual prize values should also stay at or below US$1,999.00 [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-100",
+    "kind": "lookup",
+    "rewritten": "Ask questions that make them state the problem and their options, rather than handing them your starting point. If you show your approach, they'll likely copy it, and they won't learn how to find their own.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Ask them to take a small step on their own, such as commenting on an issue with five ideas by a set time, and commit to responding with your suggestions by a later set time [1]. Over time this helps the team learn to prioritize and plan their work, and it frees you to focus on guidance and course correction [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-101",
+    "kind": "lookup",
+    "rewritten": "There's no fixed number, but a common pattern is one short check-in per day for the first week, plus one longer sit-down near the end.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You should schedule at least two follow-up calls in the week after their start date, plus at least one follow-up call for the rest of the first month [1]. You can also ask them whether they prefer more or fewer calls per week [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-102",
+    "kind": "lookup",
+    "rewritten": "Will declining a promotion and focusing on skill development and learning opportunities affect my career development, performance evaluation, or advancement opportunities under company policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The handbook says you won't be thought less of or penalized if you don't treat promotion as a measure of success, and you're encouraged to build skills without feeling pressure to seek promotion [1]. It also notes that skill development and promotion are not mutually exclusive [1]. If you feel you aren't being supported in this way, the handbook suggests reaching out to People Operations or your People Business Partner [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-103",
+    "kind": "lookup",
+    "rewritten": "What approvals are required for an employee to receive access to employee personnel records in the data warehouse, and who must sign off on a data access request before it is granted?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The access request must be approved by the VP, People Operations and Technology before access is provisioned [1]. Non-Data Platform users also need a business reason and approval from the People Team, as the data owners, and the request must be made through the access request process [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-104",
+    "kind": "lookup",
+    "rewritten": "Does company policy reimburse rideshare or taxi expenses for employees who must evacuate during a natural disaster such as a flood, and what receipt and expense reimbursement procedures apply?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Yes. GitLab reimburses ground transport to get team members out of their current location to a safe location, using a vendor of your choice such as Uber, Lyft, or Via [1]. Submit the expense through Navan Expense [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-105",
+    "kind": "lookup",
+    "rewritten": "How is the paid time off (PTO) usage figure prorated for an employee who did not work the full reporting period when calculating average time off days?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The PTO usage number is normalized by multiplying the ratio of PTO days used to days worked by the total days in the period: (# PTO Days Used / # Days Worked) * # Days in Period [1]. This normalization applies to everyone, so team members who did not work every day in the period are scaled to the full period [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-106",
+    "kind": "lookup",
+    "rewritten": "How do employees submit a request to the analytics team for a new dashboard or report that uses human resources data?",
+    "rank_original": null,
+    "rank_rewritten": 8,
+    "answer": {
+     "text": "For a People Analytics request, submit it using an issue template in the [People Analytics project](https://gitlab.com/gitlab-com/people-group/people-analytics/general/) [8]. For data, dashboard, or reporting requests in general, the handbook points to the [Analytics Issue Tracker](https://gitlab.com/gitlab-data/analytics) [1].",
+     "citations": [
+      8,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     8
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "d3-107",
+    "kind": "lookup",
+    "rewritten": "How often should mentorship program sessions be held, and what is the standard length of each session?",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "Meet every other week for 30-45 minutes, or agree to spend that long every other week communicating asynchronously [3]. A 3-6 month timeframe is suggested for the mentorship [3]. If you're in the Finance Mentorship Program, its sessions are 30 minutes every other week [2].",
+     "citations": [
+      3,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-108",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice, in business days, for four consecutive days of time off, and who must be notified or approve it?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You need to give at least 8 business days' notice for a 4-day absence, since notice must be at least twice the length of the planned time off [1]. This applies to paid time off, and the same rule is repeated for paid time off in Workday [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-109",
+    "kind": "lookup",
+    "rewritten": "Can a home-office equipment purchase made before my start date (such as an ergonomic desk chair) affect my equipment reimbursement or stipend eligibility?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Not if you notify the Expense Team: the handbook says purchases made before your start date count against your onboarding funds, so email expenses@gitlab.com immediately [1]. An ergonomic office chair is an approved item under the $1,500 new hire stipend [9], which you claim in Navan after purchase [2].",
+     "citations": [
+      1,
+      9,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     9,
+     2
+    ]
+   },
+   {
+    "id": "d3-110",
+    "kind": "lookup",
+    "rewritten": "\"Significantly improved\" is vague, and reviewers tend to skim past it. Replace it with a number, a baseline, and your part in the result.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Avoid \"significantly improved,\" since adjectives and adverbs make the impact hard to judge. Instead, state the measured change, such as \"reduced Time to First Byte by an average of 180ms for the 5 most visited Plan endpoints,\" and make sure the number passes the \"so what\" test [1]. Where a number is available, give the baseline and the result, for example \"increased monthly page views by 25%, from 8 million to 10 million\" [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-111",
+    "kind": "lookup",
+    "rewritten": "Who has end-to-end accountability for a cross-team project when two program managers from different departments are jointly assigned to it?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The Program Manager from the DRI team leads end-to-end management of the project, and the other Program Managers partner from their own team's perspective [1]. Close collaboration between them keeps execution unified [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-112",
+    "kind": "lookup",
+    "rewritten": "What is the expected response time for an employee's email to Human Resources about a confidential workplace concern, under the people policies?",
+    "rank_original": 7,
+    "rank_rewritten": 6,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-113",
+    "kind": "lookup",
+    "rewritten": "What are the procedures for setting up out-of-office notifications and muting Slack and Gmail alerts on a mobile device during approved time off?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "On your phone, you can log out of Slack and Gmail, remove the apps, pause the apps, or manually configure them to send no notifications [1][2][3]. Time Off by Deel should turn off Slack notifications on your phone and set Do Not Disturb, but these steps are a backup in case it doesn't [1]. These tips appear in the Ireland, France, and Australia right-to-disconnect documents, so check your own entity's page for any additional guidance.",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "d3-114",
+    "kind": "lookup",
+    "rewritten": "What is the monthly remote work stipend or utilities reimbursement for home internet, heating, and electricity for employees based in France, and what is the minimum amount?",
+    "rank_original": null,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "The handbook doesn't set a fixed monthly amount. It says the Company covers these home costs under local regulations, with a minimum payment of €57.20 per month, up to the limits in the expenses policy, provided your actual monthly remote work expenses reach at least that amount [1]. Remote work expenses need receipts and justification and are processed through Navan [1]. Separately, you receive a €50 gross monthly occupational allowance for using part of your home for work, which is part of your fixed pay [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "d3-115",
+    "kind": "lookup",
+    "rewritten": "What is the time limit for filing a sexual harassment complaint under the company's harassment policy, and can that filing deadline be extended?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Under the GitLab India Private Limited policy, a complaint should be made within 3 months of the incident, or within 3 months of the last incident if there was a series [1]. The Internal Committee may, at its sole discretion, extend that by up to 3 more months if it is satisfied that circumstances prevented you from filing within the first 3 months [1]. This rule covers the India entity only, so I can't confirm the deadline for your location from the handbook.",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-116",
+    "kind": "lookup",
+    "rewritten": "What is the recommended memory allocation for JetBrains IDE software on company-issued laptop equipment when working with a large GitLab project repository?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Set the maximum heap size to 12000 MiB (about 12 GB) via `Help menu -> Change Memory Settings`, since RubyMine can peak at 10 GB or more while indexing the GitLab project and allocating more helps performance [1]. You can go higher if your machine can spare it without hurting overall system performance [1]. This guidance is written for RubyMine, so it applies directly if you use that IDE for GitLab [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-117",
+    "kind": "lookup",
+    "rewritten": "Is a software access request required before an employee installs and uses PyCharm on company equipment, or may they begin using it without one?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No, you don't need to file an Access Request for PyCharm. It is one of the commonly used JetBrains products that don't require one [1]. You can activate a license for yourself through the GitLab license server, even while a request is pending for other products [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-118",
+    "kind": "lookup",
+    "rewritten": "What account settings or prompting practices reduce reaching usage limits during long Claude conversations?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Set the thinking mode to Extended, which supports more uploaded context and generated content, and set the response mode to Concise to shorten Claude's replies [1]. Before re-prompting, edit your previous prompt to include the new ask, and make requests specific so Claude changes only what you asked for, working iteratively [1]. The handbook also notes that Claude 3.5 Sonnet had higher rate limits than 3.7 Sonnet when it was written, so it may suit long conversations, though you would miss the 3.7 improvements [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-119",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice for submitting a vacation time off request for employees based in Brazil?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You need to submit your time off request at least 30 days in advance, though GitLab recommends 45 days to ensure accuracy and statutory compliance [1]. Brazil's leave rules also prohibit starting a vacation two days before a holiday or weekend, so a vacation can't begin on a Thursday or Friday under the statutory allowance [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-120",
+    "kind": "lookup",
+    "rewritten": "What monthly contribution or premium amount applies by default to an employee who did not elect a medical benefits plan during new-hire enrollment after their start date?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "If you don't choose a plan within your 30-day sign-up window, you are automatically enrolled in the Medical Waiver Allowance, which pays **$150 per month** [1][2]. This applies to GitLab Inc (US) benefits, and you won't have other optional coverage in that case [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "d3-121",
+    "kind": "lookup",
+    "rewritten": "Workday doesn't always show a direct report's total rewards statement, and equity is often missing from it. Access depends on how your company configured Workday, so I can't give you an exact path for your tenant. Here's where to look:",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "In Workday (accessed through the Okta dashboard), open your direct report's profile, go to the Documents tab, and expand the \"Annual Compensation Review Total Rewards Statements\" folder [1]. This applies only to managers of team members with equity grants on or before September 3, 2021, and RSU grants are not included [1]. If the Documents tab isn't available, contact total-rewards@gitlab.com [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-122",
+    "kind": "lookup",
+    "rewritten": "What are the notice deadlines for terminating an individual Dutch health insurance policy (zorgverzekering) and enrolling in the company's group health insurance plan through benefits enrollment?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Cancel your old insurance before January 1 and enroll in the new plan before February 1 [1]. The new coverage is retroactive to January 1 [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "d3-123",
+    "kind": "lookup",
+    "rewritten": "Whom should employees contact with questions about compensation, benefits, or equity (stock option) grants?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "For questions about compensation, benefits, and equity, contact People Operations through Compass, which can answer your question or direct it to the right person or team [1]. For questions about your stock plan or retail account, such as activation, navigating the Stock Plan section, or finding tax information, E-TRADE Customer Service can help [4]. For tax decisions on stock options, consult a tax advisor, since tax law is complex [3].",
+     "citations": [
+      1,
+      4,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4,
+     3
+    ]
+   }
+  ]
+ }
+}

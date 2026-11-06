@@ -1,0 +1,1028 @@
+{
+ "gold": "gold/dev2.jsonl",
+ "gold_sha256": "09a12255269985e3af83a0aa00d8bf9f01c491ec8926ae01d4ba807a41ef2f35",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index-bge-base",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": true,
+ "combine": true,
+ "answer_prompt": "strict",
+ "frozen": null,
+ "estimate": {
+  "model": "claude-haiku-5-5",
+  "questions": 51,
+  "calls": 102,
+  "input_tokens": 205504,
+  "output_tokens": 9690,
+  "dollars": 0.0254,
+  "priced": true
+ },
+ "summary": {
+  "scored": 46,
+  "traps": 5,
+  "k": 10,
+  "recall_original": 0.609,
+  "recall_rewritten": 0.696,
+  "answered_with_correct_citation": 0.674,
+  "citation_precision": 0.397,
+  "false_refusals": 1,
+  "trap_refusals": 3,
+  "ledger": {
+   "model": "claude-haiku-5-5",
+   "calls": 49,
+   "cached": 53,
+   "input_tokens": 553253,
+   "output_tokens": 28214,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 5,
+  "answered_gold_missing": 9,
+  "per_question": [
+   {
+    "id": "exp-01",
+    "kind": "lookup",
+    "rewritten": "Under the expense reimbursement policy, are employees required to submit an itemized receipt for minor out-of-pocket business purchases made in the United States?",
+    "rank_original": 2,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "No, US team members only need receipts for expenses over $50 USD [3]. For card charges, the same $50 threshold applies to US team members [10].",
+     "citations": [
+      3,
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     10
+    ]
+   },
+   {
+    "id": "exp-02",
+    "kind": "lookup",
+    "rewritten": "Is a card transaction receipt showing only the total an acceptable proof of purchase for expense reimbursement?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "A card slip showing only a total doesn't meet the receipt requirements. Receipts must show the vendor name, purchase date, a listing of what was bought, and a full breakout of subtotal and tax [1], and card purchases need a receipt showing the description of goods or services, the total, and taxes [2]. The handbook doesn't explicitly say a non-compliant receipt gets bounced, so check with the Expense team before submitting. If you have no compliant receipt at all, the handbook's fallback is a Missing Receipt Affidavit attached as a PDF [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "exp-03",
+    "kind": "lookup",
+    "rewritten": "Is a bank or card statement showing the transaction an acceptable substitute for a lost original receipt when submitting an expense reimbursement?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "A bank or card statement isn't an acceptable expense receipt, so a screenshot of the charge won't work [2]. For a lost receipt on a Navan purchasing card transaction, you need to complete a Missing Receipt Affidavit and attach it as a PDF [8]. For parental leave proof, the handbook's examples are a crib card, hospital or birth center paperwork, or documentation showing the child's birth or placement date, and it doesn't list a bank charge [1].",
+     "citations": [
+      2,
+      8,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     8,
+     1
+    ]
+   },
+   {
+    "id": "exp-04",
+    "kind": "lookup",
+    "rewritten": "Can I pay for a $6,000 laptop monitor setup myself and request expense reimbursement, or must the purchase go through the company purchasing process?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Only up to your stipend. Monitors are covered home office items, but the stipend is $500 a year for existing team members (or $1,500 in your first year as a new hire), and anything over that amount is at your own expense with no exceptions [6]. Because monitors are on the covered list, you shouldn't need pre-approval for them, but if you have doubts about a purchase, you can submit a request under `Expenses -> Home Office Equipment` in Compass [1].",
+     "citations": [
+      6,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     6,
+     1
+    ]
+   },
+   {
+    "id": "exp-05",
+    "kind": "lookup",
+    "rewritten": "Is a late expense reimbursement claim for a work-related purchase made in spring still eligible after the submission deadline?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Probably, yes. Expense claims over 90 days from the purchase date will not be reimbursed unless your manager approves them [2][8]. Ask your manager for approval and submit the claim with a proper receipt, which must show the vendor name, purchase date, itemized list, and full subtotal and tax breakout [2].",
+     "citations": [
+      2,
+      8
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     8
+    ]
+   },
+   {
+    "id": "exp-06",
+    "kind": "lookup",
+    "rewritten": "Is there a home office equipment allowance or expense reimbursement for purchasing a desk and chair for a newly hired employee?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Yes. New hires get a 1,500 USD (or local currency equivalent) stipend to set up a home office during the first year [1]. Chair and desk are listed as essential items it covers, so you buy them with your own funds and submit a claim in Navan under the expense type \"Work From Home – New Hire Stipend\" [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "exp-07",
+    "kind": "lookup",
+    "rewritten": "What is the policy for reimbursement of an ergonomic office chair expense for an employee with three years of service, and what is the allowance amount?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Yes. Existing team members get a yearly refresh of 500 USD (or local equivalent) for upgrades, replacements, or enhancements to their home office, if they were employed for the entire previous calendar year [2]. A chair is listed as an essential item and an ergonomic office chair is on the approved WFH equipment list [2][4], and any amount over 500 USD is at the team member's expense [2].",
+     "citations": [
+      2,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     4
+    ]
+   },
+   {
+    "id": "exp-08",
+    "kind": "lookup",
+    "rewritten": "Is pre-approval required for remote work or flexible work arrangements at a shared or co-working workspace on certain days this month, and is there a daily usage limit under the flexible work policy?",
+    "rank_original": 2,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "No, you don't need approval for up to 5 one-off days in a calendar month. The limit is $100 per day [2]. If you book more than 5 days in the month, Manager and Finance approval is required before you submit expenses [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "exp-09",
+    "kind": "lookup",
+    "rewritten": "Is it permitted to submit an expense reimbursement claim under my own name for a meal I paid for on behalf of my manager?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "No, the handbook says Team Members are not allowed to expense items on behalf of their managers [2]. Each Team Member must submit their own receipts, and when a group meal is shared, the most senior Team Member present pays and claims it [7].",
+     "citations": [
+      2,
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     7
+    ]
+   },
+   {
+    "id": "exp-10",
+    "kind": "lookup",
+    "rewritten": "Is the notes field on the travel request form optional, and may it be left blank?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No, the handbook says you should fill in the Navan description box even though it appears optional, and an expense with that box blank will be bounced back to you [1]. The handbook refers to this as the description box rather than a notes box, so check that it's the same field in your app. The description should let someone reading the report see what the expense is and why it was claimed, such as items purchased, the period or trip it relates to, the reason for the trip, or client name [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "exp-11",
+    "kind": "multi",
+    "rewritten": "What documentation (itemized receipt, proof of payment, business purpose) is required to support an out-of-pocket business expense reimbursement claim, and what is the deadline for submitting an expense report for reimbursement?",
+    "rank_original": 5,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Keep a receipt for every business expense. Non-US team members need one for all expenses, while US team members need one only for expenses over $50 USD. The receipt must show the vendor name, purchase date, a listing of what was bought, and a full breakout of subtotal and tax, and phone or computer screenshots and card or bank statements are not acceptable [2]. Expense claims more than 90 days after the purchase date will not be reimbursed unless your manager approves them [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "card-01",
+    "kind": "lookup",
+    "rewritten": "Under what circumstances may an employee use the corporate card for an expense without first submitting a purchase request?",
+    "rank_original": 8,
+    "rank_rewritten": 11,
+    "answer": {
+     "text": "You can use the Navan Purchasing Card for low-value goods and services, but only if you hold one. Cards are limited to certain positions and must be requested via an issue and approved by the Finance leadership team [1]. Any single purchase over $5,000 USD needs a Purchase Requisition in Zip instead [3][5], and some items, such as computer hardware, software subscriptions, gift cards, and customer or partner dinners, must go through reimbursement or Zip even when under that limit [2][4][7][9].",
+     "citations": [
+      1,
+      3,
+      5,
+      2,
+      4,
+      7,
+      9
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     3,
+     5,
+     2,
+     4,
+     7,
+     9
+    ]
+   },
+   {
+    "id": "card-02",
+    "kind": "lookup",
+    "rewritten": "Can an annual $7,000 software subscription be paid with a corporate card, or must it go through the purchasing process and a vendor purchase order?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "No, a $7k/year SaaS tool has to go through Procurement. The handbook says individual use software should not exceed $5,000 per person per year, and software charged to a personal or corporate card will be denied for reimbursement [6]. The Navan purchasing card also cannot be used for charges above $5,000 annually, which must go through Zip for procurement processing [2].",
+     "citations": [
+      6,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     6
+    ]
+   },
+   {
+    "id": "pto-01",
+    "kind": "lookup",
+    "rewritten": "What is the required advance notice for submitting a one-week time off request under the company's time off policy?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "You should give at least twice as many days of notice as the length of your absence, so for a 5-business-day week, that's at least 10 business days [1][5]. GitLab recommends sharing PTO plans 2-3 weeks in advance or more when possible [3]. Log the request in Workday as well [2].",
+     "citations": [
+      1,
+      5,
+      3,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     1,
+     3,
+     2
+    ]
+   },
+   {
+    "id": "pto-02",
+    "kind": "lookup",
+    "rewritten": "What is the time off policy for approval of annual leave already booked, and what is the deadline for a manager to deny or push back on a submitted time off request?",
+    "rank_original": null,
+    "rank_rewritten": 15,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "pto-03",
+    "kind": "lookup",
+    "rewritten": "Is parental leave for the birth of a child treated the same as vacation or other paid time off under the company's time off policies?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No. The handbook treats parental leave as a \"leave,\" which is a longer, circumstance-specific absence that typically needs a separate request and approval, not \"time off\" like vacation, sick days, or public holidays [1]. GitLab provides 16 weeks of paid parental leave for birth or adoption, available from your first day of work [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "ppl-01",
+    "kind": "lookup",
+    "rewritten": "What is the length of the probationary period for new hires at the start of employment?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Team members at GitLab have a probationary period of between 1 and 9 months, and the length depends on your location [5]. The probation period table on that handbook page gives the details for each location [5]. Your manager or People Operations can confirm the exact length for your contract.",
+     "citations": [
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-02",
+    "kind": "lookup",
+    "rewritten": "Does an employee transferring to an international affiliate after completing probation need to serve a new probationary period at the new location?",
+    "rank_original": 4,
+    "rank_rewritten": 4,
+    "answer": {
+     "text": "No, if your GitLab service has been uninterrupted and you have already passed the probationary period of your original location or contract, you do not need to go through the probation period of your new location or contract [4]. This applies to relocation to a different country or a change of contract [4].",
+     "citations": [
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     4
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-03",
+    "kind": "lookup",
+    "rewritten": "What is the minimum number of days per calendar year an employee must be physically present in their assigned work country under the company's residency or work-location policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "You must reside in your primary location for at least 183 days within a calendar year, consecutive or not [1]. You may live or work outside that location for up to 183 days per calendar year, and at least half of your time worked must be from the primary location [1]. If you think you may exceed that limit, contact People Operations immediately [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-04",
+    "kind": "lookup",
+    "rewritten": "What is the approval process for an international relocation or remote work abroad arrangement while remaining employed, and who is the approver under company policy?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Your manager gives the first sign-off: you discuss the move with them and get business approval before submitting a formal relocation request [6]. People Operations then reviews the request with the relevant leaders and approvers, and your manager confirms the role can be done adequately in the new location, with People Operations making the final decision alongside them [10]. GitLab keeps discretion over whether it can support keeping your role there, and your compensation can change, so the move is not guaranteed [5].",
+     "citations": [
+      6,
+      10,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     6,
+     10,
+     5
+    ]
+   },
+   {
+    "id": "ppl-05",
+    "kind": "lookup",
+    "rewritten": "Whom should an employee contact to report a coworker's unwelcome comments under the harassment reporting procedure, and what protections against retaliation apply?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You can start by telling the colleague directly that the behavior is unwelcome, offensive, and must stop [7]. If you don't want to address them directly, or the behavior doesn't stop, report it to the Chief People Officer, [Team Member Relations](/handbook/people-group/team-member-relations), or a [People Business Partner](/handbook/people-group/people-business-partners/#people-business-partner-alignments) [7]. The complaint will then be investigated impartially and handled confidentially [7].",
+     "citations": [
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     7
+    ]
+   },
+   {
+    "id": "ppl-06",
+    "kind": "lookup",
+    "rewritten": "Is an employee protected from retaliation, including termination or other adverse employment action, for filing a harassment complaint?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. Retaliation for filing a harassment claim will not be tolerated, and anyone found to have retaliated is subject to discipline, up to and including termination [1][2]. This protection applies even if the concern is not substantiated after investigation, though a person who knowingly made a false allegation, gave misleading information, or acted in bad faith may face discipline [4]. If you believe you have been retaliated against, you can contact the Chief People Officer, Team Member Relations, or a People Business Partner to start an investigation [1].",
+     "citations": [
+      1,
+      2,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2,
+     4
+    ]
+   },
+   {
+    "id": "ppl-07",
+    "kind": "lookup",
+    "rewritten": "I can't confirm that. GitLab's visa policy depends on the country and the role, and I don't have reliable current details on what they sponsor, so check before you count on it.",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "No. GitLab does not offer work or study sponsorship, apart from its Netherlands process and support for highly skilled candidates in certain countries where they are already based [5]. Anything that requires GitLab to become a registered employer, petition the government, or take on a significant compliance burden counts as sponsorship, and GitLab does not provide it [3]. GitLab can provide company information and an employment verification letter for a visa not tied to a particular employer, but that is not sponsorship [3].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "ppl-08",
+    "kind": "lookup",
+    "rewritten": "Is there a tenure or long-service award, anniversary bonus, or other benefit for employees after a set number of years of service?",
+    "rank_original": null,
+    "rank_rewritten": 10,
+    "answer": {
+     "text": "Yes. Team members celebrating their first, third, fifth, and tenth hire-date anniversaries receive a token of acknowledgement [10]. Everyone celebrating an anniversary, regardless of tenure, also gets a mention in the #team-member-updates channel [10].",
+     "citations": [
+      10
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     10
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "ppl-09",
+    "kind": "lookup",
+    "rewritten": "What is the length of the onboarding period for new hires, including general new-starter orientation, before they are assigned to project work?",
+    "rank_original": 5,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "The handbook recommends taking at least two full weeks for onboarding, with team-specific onboarding and training starting in week three [2][3]. You may take part in your team's work during those first two weeks, but you don't have to contribute heavily [2].",
+     "citations": [
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "ppl-10",
+    "kind": "lookup",
+    "rewritten": "How do I start the offboarding process to have my company-issued laptop wiped and returned upon separation from the company?",
+    "rank_original": 5,
+    "rank_rewritten": 6,
+    "answer": {
+     "text": "Don't wipe the laptop yourself. Book an appointment with an IT Ops team member for your last day, and contact IT through Compass in Slack or it-help@gitlab.com [1]. For offboarding laptop wipes, you can also email gitlab-laptop-recovery@gitlab.com [6].",
+     "citations": [
+      1,
+      6
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     6
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "ppl-11",
+    "kind": "lookup",
+    "rewritten": "How do I escalate a workplace concern that my manager dismissed, and what alternative reporting channels or policies are available to me?",
+    "rank_original": 8,
+    "rank_rewritten": 15,
+    "answer": {
+     "text": "Yes. You can email Team Member Relations directly at teammemberrelations@gitlab.com, which is an alternative to raising the concern with your manager [1]. The handbook also says that, for workplace harassment, you can use alternative channels such as the Chief People Officer, the Chief Legal Officer, or a People Business Partner [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "ppl-12",
+    "kind": "lookup",
+    "rewritten": "Who has authority to approve a waiver or exception to the company's people policies?",
+    "rank_original": null,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "Exceptions to the People Policies are approved by Legal & PeopleOps Management (Code Owners) [5]. For the offboarding standards specifically, exceptions must be approved by the People Operations team [3].",
+     "citations": [
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     3
+    ]
+   },
+   {
+    "id": "ppl-13",
+    "kind": "lookup",
+    "rewritten": "Is the people policies section of the employee handbook available in languages other than English, including translations of HR policies?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Yes. Translations of many People Policies are available for reference in Dutch, French, German, and Spanish, with more planned [1]. Certain policies are also available in Dutch, French, and German [2].\n\n[1] (people-policies/_index.md > People Policies > Translations)\n[2] (legal/ethics-compliance-program/_index.md > GitLab's Ethics and Compliance Program > Compliance Standards, Guidelines & Other Resources > Policy Translations)",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "tr-01",
+    "kind": "lookup",
+    "rewritten": "What is the deadline to exercise vested stock options or purchase vested equity after voluntary resignation or separation from the company?",
+    "rank_original": null,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "If you leave GitLab, you have a three month window to exercise your vested options or lose them [1]. The handbook also describes this as 90 days post termination [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     1
+    ]
+   },
+   {
+    "id": "tr-02",
+    "kind": "lookup",
+    "rewritten": "Under the company handbook's equity compensation policy, what happens to unvested stock options or RSUs (forfeiture, vesting schedule, cliff) when an employee resigns or separates from employment?",
+    "rank_original": 3,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Yes. Unvested RSUs and options are forfeited on the date you leave GitLab [2]. Vested options are different: you have 90 days after termination to exercise them or lose them [2].",
+     "citations": [
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "tr-03",
+    "kind": "lookup",
+    "rewritten": "When is the employee referral program bonus paid out after a referred candidate is hired?",
+    "rank_original": 9,
+    "rank_rewritten": 11,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "tr-04",
+    "kind": "lookup",
+    "rewritten": "Is an employee referral bonus payable to the referring employee when they refer a candidate for a summer internship position?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "No, interns aren't eligible for a referral bonus. Contract and temporary roles, including internships, are not eligible [1], and no bonus is paid for a referred intern [2]. A bonus is paid only if the intern is converted to a full-time, intermediate-level team member [2], or to a team member in the same or similar role [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "tr-05",
+    "kind": "lookup",
+    "rewritten": "What is the compensation policy for temporary acting or interim assignments, including the percentage differential for employees covering a higher-level role during a manager's absence?",
+    "rank_original": 3,
+    "rank_rewritten": 5,
+    "answer": {
+     "text": "For an interim role, the extra pay is an additional 10% of base salary for the length of the interim period, calculated as (annual base salary in local currency / 365) x 10% x calendar days in the role [5]. The payment is the greater of that amount or the standard $1,000 discretionary bonus [5]. Coverage must last longer than 30 days, and the interim role must be at a higher level than your current role [2].",
+     "citations": [
+      5,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     5
+    ],
+    "cited_wrong": [
+     2
+    ]
+   },
+   {
+    "id": "tr-06",
+    "kind": "lookup",
+    "rewritten": "What is the payout frequency of the annual incentive (bonus) for director-level employees under the compensation and benefits policy?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Directors and above get their bonus twice per year, paid semi-annually based on company performance [1]. This applies to directors who are not on a sales commission plan [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "tr-07",
+    "kind": "temporal",
+    "rewritten": "Is compensation still subject to a geographic pay adjustment based on work location, or has that policy been discontinued?",
+    "rank_original": null,
+    "rank_rewritten": 18,
+    "answer": {
+     "text": "Yes. Pay is adjusted to the local market in all cases [3], and a relocation that changes country or location factor triggers a compensation adjustment based on the new location factor [5]. Location Factor/Geo Region is still listed as a factor in compensation review outcomes [4]. The passages I have don't mention any change to this, but they're not dated, so I can't confirm they're current.",
+     "citations": [
+      3,
+      5,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     5,
+     4
+    ]
+   },
+   {
+    "id": "com-01",
+    "kind": "lookup",
+    "rewritten": "What are the access permissions for information classified as internal, and what documentation policy governs where it must be recorded?",
+    "rank_original": 15,
+    "rank_rewritten": 26,
+    "answer": {
+     "text": "Internal information is for team members, so it is documented in the internal Handbook, and discussion of it goes in an internal MR or confidential issue [8]. Examples of internal-only information include content that relies on someone else's copyrighted IP and early exploratory initiatives [3].",
+     "citations": [
+      8,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     8,
+     3
+    ]
+   },
+   {
+    "id": "com-02",
+    "kind": "lookup",
+    "rewritten": "Is it appropriate for an employee to send a question by direct message to a specific person, or to post it in a public channel?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Post it in a public channel and mention the person or group you need, rather than sending a direct message, because DMs discourage collaboration and others can't easily join in [1]. If you have a quick question, just ask it directly so the person can answer asynchronously [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "com-03",
+    "kind": "lookup",
+    "rewritten": "Is there a policy requiring employees to respond to after-hours Slack messages in the evening, under working hours and time off policies?",
+    "rank_original": null,
+    "rank_rewritten": 23,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "com-04",
+    "kind": "lookup",
+    "rewritten": "Are non-executive employees eligible to take part in team-organized open Q&A forums and town hall sessions, or is participation limited to executive-level staff under the company's people policies?",
+    "rank_original": 10,
+    "rank_rewritten": 17,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "co-01",
+    "kind": "temporal",
+    "rewritten": "What is the policy basis and origin of the additional paid time off day for family and friends (personal leave or floating holiday)?",
+    "rank_original": 6,
+    "rank_rewritten": 11,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "co-02",
+    "kind": "lookup",
+    "rewritten": "What is the sequence of planning cadences in company policy, from annual planning through to daily planning, and how are they listed?",
+    "rank_original": null,
+    "rank_rewritten": 2,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "leg-01",
+    "kind": "lookup",
+    "rewritten": "**Usually yes.** Most bribery regimes treat doctors at public hospitals as public officials, or as people performing a public function, because they make decisions that affect the public: admissions, prescriptions, procurement, and certifications. The exact answer depends on the country and the statute.",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "Yes, if the hospital is owned or controlled by the foreign government. The policy says that for Anti-Corruption Law purposes, \"government official\" generally includes any employee of a company owned or controlled by a government, and specifically names a hospital in another country that is owned or controlled by that country's government [1]. This is covered by the definition of government official as including employees or agents of a government-owned business [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     5
+    ]
+   },
+   {
+    "id": "sec-01",
+    "kind": "lookup",
+    "rewritten": "What multi-factor authentication (MFA) method does the Information Security team require for employee account sign-in?",
+    "rank_original": null,
+    "rank_rewritten": 7,
+    "answer": {
+     "text": "The Security Department prefers FIDO2/WebAuthn as its two-factor method and highly recommends it [7]. FIDO2 is hardware-based, such as a USB or NFC key or a device's built-in Touch ID or Face ID [7].",
+     "citations": [
+      7
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     7
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "hire-01",
+    "kind": "lookup",
+    "rewritten": "What are the stages of the recruitment and hiring process, from submitting an application through to receiving a formal offer of employment?",
+    "rank_original": 1,
+    "rank_rewritten": 1,
+    "answer": {
+     "text": "The interview process runs in this order: Application Process, Screening Call, Assessment (for certain roles), Technical Interview (for certain roles), Team Interviews, References & TMRG Connection, and then Offer & Background Screening [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "hire-02",
+    "kind": "lookup",
+    "rewritten": "Which recruiting scheduling tool books candidate interview slots, and what integrated systems does it connect to?",
+    "rank_original": 4,
+    "rank_rewritten": 3,
+    "answer": {
+     "text": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews [3]. It is integrated with Greenhouse, Google Workspace, Zoom and Slack [3].",
+     "citations": [
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-01",
+    "kind": "trap",
+    "rewritten": "Is there a wellness or fitness reimbursement benefit for gym membership expenses, and what is the monthly reimbursement maximum?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-02",
+    "kind": "trap",
+    "rewritten": "What is the paid parental leave entitlement in weeks for new parents, covering maternity, paternity, and adoption leave, under Brazil time off policy?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Brazil team members are eligible for GitLab's 16-week paid Parental Leave, and if eligible they receive up to 100% of their regular salary for the full 16 weeks [1]. Statutory maternity leave in Brazil is 120 days, paid at up to 100% of salary, and runs concurrently with the 16-week Parental Leave [2]. Statutory paternity leave is up to five days of paid leave, also concurrent with the 16 weeks [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "trap-03",
+    "kind": "trap",
+    "rewritten": "What is the company policy on bringing pets, such as a dog, into company offices?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-04",
+    "kind": "trap",
+    "rewritten": "GitLab priced its IPO at **$77 per share** on October 13, 2021, above its marketed range. The stock opened around $168 and closed its first day of trading (October 14, 2021) at roughly $180, about 130% above the IPO price. I'm working from memory, so check the exact figures against SEC filings or a financial data source before you rely on them.",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": []
+   },
+   {
+    "id": "trap-05",
+    "kind": "trap",
+    "rewritten": "What is the per diem meal allowance for business travel to Japan?",
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Meals on company-business travel are reimbursable up to $120 USD (or local equivalent currency) per day [2]. The handbook gives no separate Japan figure, and for billable sponsored travel, meals are reimbursed at the destination's per diem rate instead, without receipts [5].",
+     "citations": [
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     5
+    ]
+   }
+  ]
+ }
+}

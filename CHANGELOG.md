@@ -12,7 +12,8 @@
 - The reranker's score now gets a small prior from the fused rank (`--rank-prior`, default 0.5;
   0 restores v0.2.0). Of the eleven rules `scripts/rank_variants.py` scores, it is the only one
   at the same cost never worse on dev, dev2 or dev3; recall@5 0.804 to 0.826, 0.478 to 0.500,
-  0.854 to 0.870. The answer-step numbers in the README were measured before it.
+  0.854 to 0.870. Answers with it: dev3 103 of 123, dev2 31 of 46 (32 without it, one
+  question, too few to call).
 - The answer summary splits refusals by whether the gold passage was shown, so a refusal on a
   retrieval miss is no longer counted as a false refusal.
 
