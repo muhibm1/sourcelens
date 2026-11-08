@@ -1,15 +1,15 @@
 """The command line: fetch the corpus, index it, search it, evaluate it.
 
-    marginalia fetch  --commit <sha>                 # pinned handbook sections into corpus/handbook
-    marginalia index  --strategy heading+            # chunk, store in Postgres, embed into index/
-    marginalia search --strategy heading+ "question" # ranked hits with every stage's rank
-    marginalia eval   --gold gold/dev.jsonl          # per-stage recall, coverage, MRR; JSON report
-    marginalia check-gold --gold gold/dev.jsonl      # every anchor still quotes its file
-    marginalia eval-access --gold gold/dev.jsonl     # a denied asker never sees a forbidden passage
-    marginalia search "..." --as finance            # ask as a member of some groups
-    marginalia freshness --commit <newer sha>        # what a newer handbook does to pages, chunks and gold
-    marginalia answer "question"                     # rewrite, retrieve, answer with citations
-    marginalia eval-answers --gold gold/dev2.jsonl   # prints the estimated cost and stops unless --yes
+    sourcelens fetch  --commit <sha>                 # pinned handbook sections into corpus/handbook
+    sourcelens index  --strategy heading+            # chunk, store in Postgres, embed into index/
+    sourcelens search --strategy heading+ "question" # ranked hits with every stage's rank
+    sourcelens eval   --gold gold/dev.jsonl          # per-stage recall, coverage, MRR; JSON report
+    sourcelens check-gold --gold gold/dev.jsonl      # every anchor still quotes its file
+    sourcelens eval-access --gold gold/dev.jsonl     # a denied asker never sees a forbidden passage
+    sourcelens search "..." --as finance            # ask as a member of some groups
+    sourcelens freshness --commit <newer sha>        # what a newer handbook does to pages, chunks and gold
+    sourcelens answer "question"                     # rewrite, retrieve, answer with citations
+    sourcelens eval-answers --gold gold/dev2.jsonl   # prints the estimated cost and stops unless --yes
 
 The two model commands are the only ones that can spend money. Both print the estimate first; a run
 needs `--yes`; every reply is recorded in `replay/<model>.jsonl` and a rerun replays it for free.
@@ -61,7 +61,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     """Chunk every page with one strategy, store the chunks, embed them."""
     manifest_path = args.corpus / "manifest.json"
     if not manifest_path.exists():
-        return _fail(f"no corpus at {args.corpus}; run `marginalia fetch` first")
+        return _fail(f"no corpus at {args.corpus}; run `sourcelens fetch` first")
     manifest = corpus.Manifest.read(manifest_path)
     t0 = time.perf_counter()
     chunks = []
@@ -481,11 +481,11 @@ def _model_args(p: argparse.ArgumentParser) -> None:
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments and dispatch."""
     p = argparse.ArgumentParser(
-        prog="marginalia", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        prog="sourcelens", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     p.add_argument("--corpus", type=Path, default=CORPUS)
     p.add_argument("--index", type=Path, default=INDEX)
-    p.add_argument("--database-url", default=None, help="defaults to MARGINALIA_DATABASE_URL")
+    p.add_argument("--database-url", default=None, help="defaults to SOURCELENS_DATABASE_URL")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch", help="fetch the pinned corpus")

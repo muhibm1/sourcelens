@@ -1,6 +1,6 @@
 """Chunking: structure, provenance and stability."""
 
-from marginalia.chunking import STRATEGIES, chunk, chunk_fixed, chunk_heading, clean
+from sourcelens.chunking import STRATEGIES, chunk, chunk_fixed, chunk_heading, clean
 
 PAGE = """---
 title: Expense Policy

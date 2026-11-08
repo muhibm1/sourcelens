@@ -2,7 +2,7 @@
 
 Date: 2026-11-05. Corpus: GitLab Handbook at commit `74bb2fbd` (2026-11-04), eleven people, finance
 and company sections, 624 pages. Gold set: `gold/dev.jsonl`, 51 questions (46 scored, 5 traps),
-sha256 `921dabb4…`. Every run here reproduces with `marginalia eval --gold gold/dev.jsonl` on a clean
+sha256 `921dabb4…`. Every run here reproduces with `sourcelens eval --gold gold/dev.jsonl` on a clean
 checkout; the raw JSON of each run is beside this file.
 
 ## The plain version
@@ -431,7 +431,7 @@ passages or answers each part separately, which is the model-side half of the mu
 
 ## Freshness: what three months of edits do to the index and the questions
 
-`marginalia freshness --commit <sha>` fetches another commit of the same sections and compares
+`sourcelens freshness --commit <sha>` fetches another commit of the same sections and compares
 pages, chunk texts and gold answers. Against the pinned commit of 2026-11-04:
 
 | compared with | pages edited | pages added / removed | chunk texts that differ (`fixed`) | gold answers that do not exist at the other commit |

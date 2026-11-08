@@ -1,6 +1,6 @@
 """The model step: rewrite a question into the handbook's register, then answer from passages or refuse.
 
-Everything else in Marginalia is code. This module holds the only calls to a language model, behind
+Everything else in SourceLens is code. This module holds the only calls to a language model, behind
 one small `Provider` interface, so that:
 
 - the cost of a run can be estimated before the first call (`estimate`),

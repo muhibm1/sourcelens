@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from marginalia import access
-from marginalia.bm25 import BM25
-from marginalia.eval import access as access_eval
-from marginalia.eval.gold import GoldAnswer, GoldItem
-from marginalia.vectors import VectorIndex
+from sourcelens import access
+from sourcelens.bm25 import BM25
+from sourcelens.eval import access as access_eval
+from sourcelens.eval.gold import GoldAnswer, GoldItem
+from sourcelens.vectors import VectorIndex
 
 POLICY = access.Policy({"finance": ("finance", "managers"), "legal": ("legal",)})
 FIN = "content/handbook/finance/expenses.md"

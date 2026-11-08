@@ -11,7 +11,7 @@ system finds the passages that answer a question, then a language model writes a
 those passages and cites them. The hard part is the finding. If the right passage never reaches
 the model, no amount of prompting fixes it, and most RAG demos never measure whether it does.
 
-Marginalia is a RAG system whose first deliverable is that measurement. The corpus is the GitLab
+SourceLens is a RAG system whose first deliverable is that measurement. The corpus is the GitLab
 Handbook, the public internal handbook of a real company: thousands of pages of policy and
 process that change every week, published under CC BY-SA 4.0. The question set is written by hand
 against the corpus. Every number in the README can be reproduced from a clean checkout.
@@ -136,7 +136,7 @@ is a broken property, not a number.
 2. Latency: the reranker is 99 percent of the 4.8 s per question on a CPU. Shorter passages for
    the reranker, a smaller reranker gated by a confidence threshold, or a GPU are the routes.
 3. Answering with time: every chunk carries its commit date, and two gold answers did not exist
-   three months ago (`marginalia freshness`); surfacing "since when" in an answer is not built.
+   three months ago (`sourcelens freshness`); surfacing "since when" in an answer is not built.
 4. Multi-hop questions, as a later milestone on this harness; permission-aware retrieval is
    built and measured (above).
 5. A second corpus, to show the harness is not tied to one dataset.

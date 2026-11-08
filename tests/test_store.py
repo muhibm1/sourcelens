@@ -1,14 +1,14 @@
-"""Postgres store, run only when MARGINALIA_TEST_DATABASE_URL is set."""
+"""Postgres store, run only when SOURCELENS_TEST_DATABASE_URL is set."""
 
 import os
 
 import pytest
 
-from marginalia import store
-from marginalia.chunking import Chunk
+from sourcelens import store
+from sourcelens.chunking import Chunk
 
-URL = os.environ.get("MARGINALIA_TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not URL, reason="MARGINALIA_TEST_DATABASE_URL not set")
+URL = os.environ.get("SOURCELENS_TEST_DATABASE_URL")
+pytestmark = pytest.mark.skipif(not URL, reason="SOURCELENS_TEST_DATABASE_URL not set")
 
 
 class _Manifest:
@@ -49,7 +49,7 @@ def test_fulltext_ranks_the_matching_chunk_first():
 
 def test_bm25_from_store_uses_postgres_lexemes():
     """Chunk lexemes and query lexemes share Postgres's stemmer, so 'flights' finds 'flight'."""
-    from marginalia.bm25 import BM25, lexemes
+    from sourcelens.bm25 import BM25, lexemes
 
     with store.connect(URL) as con:
         idx = BM25.from_store(con, "heading")

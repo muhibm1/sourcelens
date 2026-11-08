@@ -13,7 +13,7 @@ def _run(*args: str) -> subprocess.CompletedProcess[str]:
     """Run the CLI as a subprocess from the repo root, with no API key in the environment."""
     env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(ROOT), "HOME": "/tmp"}
     return subprocess.run(
-        [sys.executable, "-m", "marginalia.cli", *args],
+        [sys.executable, "-m", "sourcelens.cli", *args],
         capture_output=True,
         text=True,
         cwd=ROOT,

@@ -21,9 +21,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from marginalia.answer import CliProvider
-from marginalia.chunking import clean
-from marginalia.eval.gold import _norm
+from sourcelens.answer import CliProvider
+from sourcelens.chunking import clean
+from sourcelens.eval.gold import _norm
 
 CORPUS = Path("corpus/handbook")
 SPLITS = ("dev", "dev2", "multi", "heldout")

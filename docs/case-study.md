@@ -1,4 +1,4 @@
-# Case study draft: SourceLens, retrieval evaluation over a document set (currently Marginalia)
+# Case study draft: SourceLens, retrieval evaluation over a document set
 
 A draft for the portfolio site, in the shape of the existing case studies (problem, decision,
 result; card; at a glance; stats; sections). Numbers are from `docs/retrieval-report.md` at

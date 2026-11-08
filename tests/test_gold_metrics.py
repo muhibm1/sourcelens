@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from marginalia.eval import gold, metrics
+from sourcelens.eval import gold, metrics
 
 
 def _write(tmp_path, rows):

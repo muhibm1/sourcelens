@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from marginalia.retrieve import rerank_order, rrf
-from marginalia.vectors import VectorIndex
+from sourcelens.retrieve import rerank_order, rrf
+from sourcelens.vectors import VectorIndex
 
 
 def test_rrf_rewards_agreement_and_keeps_singletons():
@@ -39,7 +39,7 @@ def test_vector_index_exact_search_and_roundtrip(tmp_path):
 
 def test_bm25_discounts_common_words_and_long_chunks():
     """A rare query word outranks a common one, and a shorter chunk with the same counts ranks first."""
-    from marginalia.bm25 import BM25
+    from sourcelens.bm25 import BM25
 
     docs = [
         ("short", ["flight", "book", "travel"]),
@@ -54,7 +54,7 @@ def test_bm25_discounts_common_words_and_long_chunks():
 
 def test_vector_cache_embeds_each_text_once(tmp_path):
     """Only unseen texts are reported missing, and rows come back in request order."""
-    from marginalia.vectors import VectorCache
+    from sourcelens.vectors import VectorCache
 
     c = VectorCache.load(tmp_path, "m")
     assert c.missing(["a", "b", "a"]) == ["a", "b"]
@@ -70,7 +70,7 @@ def test_embedder_adds_the_prefixes_a_model_was_trained_with(monkeypatch):
     """nomic texts get search_document / search_query in front; bge texts are passed through untouched."""
     import numpy as np
 
-    from marginalia import embed
+    from sourcelens import embed
 
     seen: list[list[str]] = []
 
@@ -100,7 +100,7 @@ def test_embedder_adds_the_prefixes_a_model_was_trained_with(monkeypatch):
 
 def test_clauses_split_only_at_a_second_question():
     """'and' between two questions splits; 'and' inside a noun phrase does not; short parts are kept whole."""
-    from marginalia.retrieve import clauses, interleave
+    from sourcelens.retrieve import clauses, interleave
 
     assert clauses("How long is parental leave, and can I ease back in part time afterwards?") == [
         "How long is parental leave",

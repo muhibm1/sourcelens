@@ -3,7 +3,7 @@
 One table per strategy would hide the comparison, so every chunk row carries its `strategy`
 and every query filters on it. The `tsv` column is generated from title, heading path and text,
 indexed with GIN. Ranking is Postgres's `ts_rank_cd`, which is not BM25 and is named as such in
-every report. Connection string: `MARGINALIA_DATABASE_URL` (default a local trust-auth server).
+every report. Connection string: `SOURCELENS_DATABASE_URL` (default a local trust-auth server).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import psycopg
 
 from .chunking import Chunk
 
-DEFAULT_URL = "postgresql://postgres@127.0.0.1:5432/marginalia"
+DEFAULT_URL = "postgresql://postgres@127.0.0.1:5432/sourcelens"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS corpus_runs (
@@ -55,7 +55,7 @@ _WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]*")
 
 def database_url() -> str:
     """The connection string in use."""
-    return os.environ.get("MARGINALIA_DATABASE_URL", DEFAULT_URL)
+    return os.environ.get("SOURCELENS_DATABASE_URL", DEFAULT_URL)
 
 
 @contextmanager

@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from marginalia import answer as ans
-from marginalia.eval import answers as answers_mod
-from marginalia.eval.gold import GoldAnswer, GoldItem
+from sourcelens import answer as ans
+from sourcelens.eval import answers as answers_mod
+from sourcelens.eval.gold import GoldAnswer, GoldItem
 
 
 class FakeProvider:

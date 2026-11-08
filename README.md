@@ -1,4 +1,4 @@
-# SourceLens, retrieval evaluation over a document set (currently Marginalia)
+# SourceLens, retrieval evaluation over a document set
 
 Retrieval-augmented question answering over a real company's public handbook, with the
 retrieval measured before anything is trusted.
@@ -29,7 +29,7 @@ passage holding the answer is among the top five returned for 45 (recall@5 0.978
 The system is strong when a question uses the page's vocabulary and weak when it does not, which
 is the case that matters. A larger embedding model moves the asker-language number to 0.543 and
 costs 0.17 on the easy set. Measured 2026-11-05, GitLab Handbook at commit `74bb2fbd`; every
-number reproduces with `marginalia eval`; raw runs in [`docs/`](docs/), the reasoning in
+number reproduces with `sourcelens eval`; raw runs in [`docs/`](docs/), the reasoning in
 [docs/retrieval-report.md](docs/retrieval-report.md).
 
 | configuration (`bge-reranker-base` over the top 20) | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
@@ -83,7 +83,7 @@ What the measurement decided, each written up in the report:
 - Nine reranker configurations: nothing under a second beats fusion alone, truncating passages
   to save time is a trap (recall@5 fell to 0.609), and `ms-marco-MiniLM-L-12-v2` is the one
   middle point (0.913 dev in 2.3 s). Latency on a CPU stays open.
-- A third of these pages were edited in three months (`marginalia freshness`), and two gold
+- A third of these pages were edited in three months (`sourcelens freshness`), and two gold
   answers did not exist three months ago. Every chunk carries its commit date; answering with
   it is not built.
 
@@ -91,7 +91,7 @@ Latency figures are from a four-core CPU container with no GPU.
 
 ## How it works
 
-1. **Fetch.** `marginalia fetch --commit <sha>` checks out the named handbook sections at one
+1. **Fetch.** `sourcelens fetch --commit <sha>` checks out the named handbook sections at one
    commit and writes `corpus/manifest.json` (commit, date, sections, file count, licence).
 2. **Chunk.** Every page is cut three ways, so the choice can be measured: `fixed` (250-word
    windows, 50 overlap), `heading` (one chunk per heading section, long ones split at
@@ -111,12 +111,12 @@ Latency figures are from a four-core CPU container with no GPU.
    missed. Two lexical arms are computed, Postgres `ts_rank_cd` and BM25 over the same lexemes;
    only BM25 is fused, and `ts_rank_cd` stays in the report as the comparison.
 
-6. **Filter by who is asking.** A policy in `marginalia/access.py` maps each handbook section to
+6. **Filter by who is asking.** A policy in `sourcelens/access.py` maps each handbook section to
    the groups that may read it (simulated: the handbook is public, so the policy is a plausible
    company, not GitLab's). `search --as finance,managers` and the answer step take the asker's
    groups, and every arm ranks only the chunks those groups may read, before any ranking
    happens, so a forbidden passage never takes a rank and an empty result never says the answer
-   exists. `marginalia eval-access` proves it on the gold set: for every question it asks as the
+   exists. `sourcelens eval-access` proves it on the gold set: for every question it asks as the
    groups that may read the answer and as the groups that may not, and counts any chunk a denied
    asker saw at any stage.
 
@@ -136,16 +136,16 @@ Full reasoning in [docs/design.md](docs/design.md).
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-createdb marginalia                              # any Postgres 14+; MARGINALIA_DATABASE_URL overrides
-marginalia fetch --commit 74bb2fbdef354f57211295638ac65cfae7c767f8
-marginalia index --strategy heading+             # also: heading, fixed; --embed-model picks another fastembed model
-marginalia eval --gold gold/dev2.jsonl --arms dense   # asker-language set; arms: bm25, dense[:weight], headings
-marginalia check-gold --gold gold/dev.jsonl      # every quote still present at this commit
-marginalia eval --gold gold/dev.jsonl            # per-stage table and reports/<gold>-<time>.json
-marginalia search "how much notice do I give before taking time off?"
+createdb sourcelens                              # any Postgres 14+; SOURCELENS_DATABASE_URL overrides
+sourcelens fetch --commit 74bb2fbdef354f57211295638ac65cfae7c767f8
+sourcelens index --strategy heading+             # also: heading, fixed; --embed-model picks another fastembed model
+sourcelens eval --gold gold/dev2.jsonl --arms dense   # asker-language set; arms: bm25, dense[:weight], headings
+sourcelens check-gold --gold gold/dev.jsonl      # every quote still present at this commit
+sourcelens eval --gold gold/dev.jsonl            # per-stage table and reports/<gold>-<time>.json
+sourcelens search "how much notice do I give before taking time off?"
 ```
 
-Tests: `pytest -q` (the Postgres test runs only when `MARGINALIA_TEST_DATABASE_URL` is set).
+Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_URL` is set).
 Lint: `ruff check . && ruff format --check .`.
 
 Indexing embeds every chunk once (about 7 chunks a second with `bge-small` on four CPU cores,

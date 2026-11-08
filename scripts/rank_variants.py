@@ -14,11 +14,11 @@ import pickle
 import sys
 from pathlib import Path
 
-from marginalia import store
-from marginalia.embed import Reranker
-from marginalia.eval import gold as gold_mod
-from marginalia.eval import metrics
-from marginalia.retrieve import Retriever, rrf
+from sourcelens import store
+from sourcelens.embed import Reranker
+from sourcelens.eval import gold as gold_mod
+from sourcelens.eval import metrics
+from sourcelens.retrieve import Retriever, rrf
 
 
 def dump(path: str, splits: list[str]) -> None:

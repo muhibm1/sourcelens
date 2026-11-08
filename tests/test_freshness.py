@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-from marginalia import freshness
-from marginalia.corpus import Manifest
+from sourcelens import freshness
+from sourcelens.corpus import Manifest
 
 PAGE = (
     "---\ntitle: Expenses\n---\n\n## Receipts\n\n"
