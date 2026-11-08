@@ -148,8 +148,12 @@ sourcelens search "how much notice do I give before taking time off?"
 Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_URL` is set).
 Lint: `ruff check . && ruff format --check .`.
 
-Indexing embeds every chunk once (about 7 chunks a second with `bge-small` on four CPU cores,
-about a third of that with `bge-base`). Vectors are cached by text, so re-chunking re-embeds only what changed.
+Indexing embeds every chunk once. Measured on a clean four-core machine (2026-11-08), `bge-small`
+embedded about 3 chunks a second: 8,154 chunks from 624 files took 45 min 43 s. `bge-base` is slower
+still. Vectors are cached by text, so re-chunking re-embeds only what changed.
+
+`eval`, `eval-answers` and the other evaluation commands write `reports/*.json` into the
+checkout. Delete the new files (or `git clean -n reports` to preview) when you are done.
 
 Exit codes: `eval` exits 0 when it ran, whatever the numbers; 1 when it could not run (no
 corpus, unsound gold set, unreachable database); 2 for a usage error.
@@ -158,8 +162,23 @@ corpus, unsound gold set, unreachable database); 2 for a usage error.
 
 The model step has run once per set on `claude-haiku-5-5`, through the `claude` command line
 (`--via cli`), over the current default retrieval with the top five passages shown. Every reply
-is recorded in `replay/`, so `eval-answers --via cli --replay-only` reproduces these numbers
-without calling a model. Scoring is code against the gold anchors, not another model.
+is recorded in `replay/claude-haiku-5-5-cli.jsonl`. Scoring is code against the gold anchors, not another model.
+
+`eval-answers --replay-only` re-scores from those recorded replies without calling a model, but it
+reproduces only the configurations whose exact prompts were recorded. On a clean run
+(2026-11-08) that was `--gold gold/dev2.jsonl --combine`, with the default prompt and with
+`--answer-prompt strict`, at the default `--k 10`. Every other configuration tried (dev2 without
+`--combine`, dev, multi, and dev2 at `--k 5`) stopped at once with
+`no recorded reply for this prompt`. Pass the file explicitly:
+
+```bash
+sourcelens eval-answers --gold gold/dev2.jsonl --combine --via cli \
+  --replay replay/claude-haiku-5-5-cli.jsonl --replay-only
+```
+
+That run prints the top ten passages, so it reports recall@10 (0.696 combined, 31 of 46 answered
+citing the gold passage). The first table below quotes recall@5 and was produced with five
+passages shown, so its rows are not what the replay prints. Its match is the "dev2, with the fused-rank prior (current default)" row of the second table (ten passages). It takes about 9 minutes.
 
 | gold set | rewrite first | recall@5 as asked | recall@5 rewritten | answered citing the gold passage | refused, gold not shown | answered from other passages, gold not shown |
 | --- | --- | --- | --- | --- | --- | --- |
