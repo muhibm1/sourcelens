@@ -22,14 +22,17 @@ sent to any service, and the whole evaluation reruns from a clean checkout in mi
 
 ## Results
 
-Three numbers, and the gaps between them are the finding. On 46 development questions, the
+Three numbers, and the gaps between them are the finding. These are the v0.1.0 settings (fixed
+250-word windows, `bge-small`, fused and reranked); the current default (`heading+`, `bge-base`)
+scores 0.826 on the same development questions and 0.500 in a new hire's words, and a clean-box
+run on 2026-11-08 reproduced 0.826 (38 of 46). On 46 development questions, the
 passage holding the answer is among the top five returned for 45 (recall@5 0.978). On the same
 46 questions rewritten in a new hire's own words, with the same answers, it is there for 14
 (0.304). On 24 held-out questions written afterwards and scored once, it is there for 13 (0.542).
 The system is strong when a question uses the page's vocabulary and weak when it does not, which
 is the case that matters. A larger embedding model moves the asker-language number to 0.543 and
 costs 0.17 on the easy set. Measured 2026-11-05, GitLab Handbook at commit `74bb2fbd`; every
-number reproduces with `sourcelens eval`; raw runs in [`docs/`](docs/), the reasoning in
+number reproduces with `sourcelens eval` under the settings named in the table below (the default gives the 0.826 row); raw runs in [`docs/`](docs/), the reasoning in
 [docs/retrieval-report.md](docs/retrieval-report.md).
 
 | configuration (`bge-reranker-base` over the top 20) | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
