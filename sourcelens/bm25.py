@@ -4,7 +4,7 @@ the ranking function of Okapi BM25.
 Postgres's `ts_rank_cd` rewards how densely and how often query words appear and does not
 discount words that appear in most chunks or chunks that are simply long. BM25 does both: a
 word's weight falls with the share of chunks that contain it (inverse document frequency), and
-a chunk's term counts are normalised by its length. Reusing Postgres's lexemes keeps the two
+a chunk's term counts are normalized by its length. Reusing Postgres's lexemes keeps the two
 lexical arms comparable: same tokens, different ranking.
 """
 

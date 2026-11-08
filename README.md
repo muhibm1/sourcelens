@@ -75,7 +75,7 @@ What the measurement decided, each written up in the report:
   every multi-passage answer within the top 20 and those two to ranks 2 and 9, but does not lift
   coverage@5, because two parts share five slots. That is the baseline for the multi-hop step.
 - Fixed 250-word windows beat heading-based chunks on dev after reranking (0.978 against 0.848),
-  part real, part an artefact of overlap; on held-out the heading chunkers fuse better (0.583,
+  part real, part an artifact of overlap; on held-out the heading chunkers fuse better (0.583,
   0.792 at 20) and the reranker hurts them.
 - Postgres's own `ts_rank_cd` found the right passage within twenty for only half the dev
   questions; BM25 over the same stemmed words found it for 94 percent. Fusing a weak arm with a
@@ -92,7 +92,7 @@ Latency figures are from a four-core CPU container with no GPU.
 ## How it works
 
 1. **Fetch.** `sourcelens fetch --commit <sha>` checks out the named handbook sections at one
-   commit and writes `corpus/manifest.json` (commit, date, sections, file count, licence).
+   commit and writes `corpus/manifest.json` (commit, date, sections, file count, license).
 2. **Chunk.** Every page is cut three ways, so the choice can be measured: `fixed` (250-word
    windows, 50 overlap), `heading` (one chunk per heading section, long ones split at
    paragraphs) and `heading+` (same cuts, but the heading path is embedded with the body).
@@ -120,12 +120,12 @@ Latency figures are from a four-core CPU container with no GPU.
    groups that may read the answer and as the groups that may not, and counts any chunk a denied
    asker saw at any stage.
 
-   | gold set | recall@5, no filter | recall@5, authorised asker | chunks leaked to denied askers | gold passages surfaced when denied |
+   | gold set | recall@5, no filter | recall@5, authorized asker | chunks leaked to denied askers | gold passages surfaced when denied |
    | --- | --- | --- | --- | --- |
    | dev | 0.804 | 0.826 | 0 | 0 of 36 |
    | dev2 (asker's words) | 0.478 | 0.543 | 0 | 0 of 36 |
 
-   Authorised recall is a little higher than unfiltered because the filter removes competing
+   Authorized recall is a little higher than unfiltered because the filter removes competing
    passages from sections the asker cannot read. The policy is a table, so a real deployment
    swaps in its own (`--policy policy.json`).
 

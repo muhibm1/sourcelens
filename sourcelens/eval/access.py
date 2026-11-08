@@ -1,6 +1,6 @@
 """Scoring the permission filter: does an asker who may not read a page ever see it, at any stage.
 
-Two runs per gold question. The authorised run asks as a member of every group that may read
+Two runs per gold question. The authorized run asks as a member of every group that may read
 the answer's page and measures recall@k, so the filter's cost to a legitimate asker is a number.
 The denied run asks as a member of every group that may not read it and counts leaks: any chunk,
 at any stage, from a section those groups cannot read, and separately whether the gold passage
@@ -20,7 +20,7 @@ from .gold import GoldItem
 
 @dataclass
 class AccessResult:
-    """One question through the authorised and the denied run."""
+    """One question through the authorized and the denied run."""
 
     id: str
     authorised_groups: tuple[str, ...]
@@ -62,7 +62,7 @@ class Summary:
 
 
 def groups_for(policy: Policy, item: GoldItem) -> tuple[frozenset[str], frozenset[str]]:
-    """(authorised, denied) group sets for a question: who may read every answer page, who may read none."""
+    """(authorized, denied) group sets for a question: who may read every answer page, who may read none."""
     sections = {section_of(a.path) for a in item.answers}
     readers: set[str] = set()
     for s in sections:
@@ -94,7 +94,7 @@ def run(
     *,
     k: int = 5,
 ) -> Summary:
-    """Run every scored question open, authorised and (when someone is denied) denied."""
+    """Run every scored question open, authorized and (when someone is denied) denied."""
     results: list[AccessResult] = []
     for item in items:
         if not item.answers:

@@ -88,7 +88,7 @@ attribution every fix is a guess.
   groups go into every search arm before anything is ranked, so a forbidden passage never takes
   a rank and an empty result never confirms a page exists. An evaluation asks every question as
   someone who may read the answer and as someone who may not: zero passages leaked across all
-  stages on both question sets, and authorised recall is slightly higher than unfiltered.
+  stages on both question sets, and authorized recall is slightly higher than unfiltered.
 - **A cited-answer step behind one interface.** The question is rewritten into the handbook's
   register, the top passages are shown numbered, and the answer cites them or says exactly "Not
   in the handbook." Every reply is recorded so a rerun replays it; a run prints what it will cost

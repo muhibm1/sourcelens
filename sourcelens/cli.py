@@ -401,7 +401,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
 
 
 def cmd_eval_access(args: argparse.Namespace) -> int:
-    """Score the permission filter: recall for authorised askers, leaks for denied ones."""
+    """Score the permission filter: recall for authorized askers, leaks for denied ones."""
     try:
         items = gold_mod.load(args.gold)
     except (ValueError, KeyError, json.JSONDecodeError) as e:

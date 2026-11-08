@@ -7,7 +7,7 @@ from sourcelens.vectors import VectorIndex
 
 
 def test_rrf_rewards_agreement_and_keeps_singletons():
-    """A chunk both arms rank rises above one arm's favourite; a singleton survives."""
+    """A chunk both arms rank rises above one arm's favorite; a singleton survives."""
     fused = rrf([["a", "b", "c"], ["b", "d"]])
     ids = [cid for cid, _ in fused]
     assert ids[0] == "b"

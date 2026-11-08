@@ -1,8 +1,8 @@
 """Local embeddings and reranking through fastembed (ONNX, CPU, nothing leaves the machine).
 
-The embedding model is BAAI/bge-small-en-v1.5 (384 dimensions, MIT licence); the reranker is
+The embedding model is BAAI/bge-small-en-v1.5 (384 dimensions, MIT license); the reranker is
 BAAI/bge-reranker-base (MIT). Both are downloaded once from Hugging Face into fastembed's cache
-and run offline after that. Vectors are L2-normalised so cosine similarity is a dot product.
+and run offline after that. Vectors are L2-normalized so cosine similarity is a dot product.
 """
 
 from __future__ import annotations

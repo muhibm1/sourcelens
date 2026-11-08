@@ -100,7 +100,7 @@ def rerank_order(head: list[str], scores: list[float], prior: float = RANK_PRIOR
     """Order the fused head by reranker score less `prior * log(1 + fused position)`.
 
     With `prior` 0 this is the reranker alone. A small prior breaks the reranker's near-ties in
-    favour of what fusion already ranked high; round four in the report measured it.
+    favor of what fusion already ranked high; round four in the report measured it.
     """
     adj = [s - prior * math.log(1 + i) for i, s in enumerate(scores)]
     return [c for c, _ in sorted(zip(head, adj, strict=True), key=lambda p: (-p[1], p[0]))]

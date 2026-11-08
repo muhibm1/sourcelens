@@ -111,7 +111,7 @@ the fused or reranked list, leaks in two ways: a forbidden passage that took ran
 allowed one down, and a page of results that comes back empty tells the asker the answer exists.
 The handbook is public, so the policy is simulated and says so; what is measured is the
 property, not the company. `eval-access` runs every gold question as the groups that may read
-its answer and as the groups that may not, and reports authorised recall beside the number of
+its answer and as the groups that may not, and reports authorized recall beside the number of
 chunks a denied asker saw at any stage, which must be zero. Both dev sets are clean.
 
 **Exit codes.** Running the evaluation exits 0 whatever the numbers are; exit 1 means the

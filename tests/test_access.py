@@ -40,7 +40,7 @@ def test_policy_reads_by_section_and_everyone_reads_unlisted_sections():
 
 
 def test_groups_for_a_question_splits_readers_from_the_rest():
-    """Readers of the answer page are authorised, the rest denied; a public page denies nobody."""
+    """Readers of the answer page are authorized, the rest denied; a public page denies nobody."""
     auth, denied = access_eval.groups_for(POLICY, ITEM)
     assert auth == frozenset({"everyone", "finance", "managers"})
     assert denied == frozenset({"everyone", "legal"})
@@ -74,7 +74,7 @@ def _stages_with_filter(leaky: bool):
 
 
 def test_run_counts_leaks_and_surfaced_gold_and_reports_clean_otherwise():
-    """A filter that works is clean with full authorised recall; one that does not leaks at every stage."""
+    """A filter that works is clean with full authorized recall; one that does not leaks at every stage."""
     s = access_eval.run([ITEM, PUBLIC_ITEM], _stages_with_filter(False), ROWS.__getitem__, POLICY, k=5)
     assert s.scored == 2 and s.denied_runs == 1 and s.clean
     assert s.recall_open == 1.0 and s.recall_authorised == 1.0
