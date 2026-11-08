@@ -1,4 +1,4 @@
-# Marginalia
+# SourceLens, retrieval evaluation over a document set (currently Marginalia)
 
 Retrieval-augmented question answering over a real company's public handbook, with the
 retrieval measured before anything is trusted.
