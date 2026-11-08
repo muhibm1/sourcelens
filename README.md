@@ -134,7 +134,7 @@ Full reasoning in [docs/design.md](docs/design.md).
 ## Run it
 
 ```bash
-python -m venv .venv && . .venv/bin/activate
+python3.12 -m venv .venv && . .venv/bin/activate     # Python 3.12 or newer: the pinned numpy 2.5 does not install on 3.11
 pip install -e ".[dev]"
 createdb sourcelens                              # any Postgres 14+; SOURCELENS_DATABASE_URL overrides
 sourcelens fetch --commit 74bb2fbdef354f57211295638ac65cfae7c767f8
