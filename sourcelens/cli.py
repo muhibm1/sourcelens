@@ -27,7 +27,7 @@ import time
 from pathlib import Path
 
 from . import answer as ans
-from . import corpus, freshness, store
+from . import corpus, deep, freshness, store
 from .access import Policy, parse_groups
 from .chunking import STRATEGIES, chunk
 from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
@@ -219,6 +219,107 @@ def cmd_eval(args: argparse.Namespace) -> int:
     REPORTS.mkdir(exist_ok=True)
     out = REPORTS / f"{args.gold.stem}-{time.strftime('%Y%m%d-%H%M%S')}.json"
     out.write_text(json.dumps(report, indent=2))
+    print(f"\nreport: {out}")
+    return 0
+
+
+def cmd_eval_deep(args: argparse.Namespace) -> int:
+    """Score deep retrieval (model expand, local pool, model judge) per stage; model calls."""
+    if "heldout" in args.gold.name:
+        pin = args.gold.with_suffix(".sha256")
+        if not args.frozen:
+            return _fail("the held-out split is scored only for a frozen version; pass --frozen <version>")
+        if not pin.exists() or pin.read_text().split()[0] != gold_mod.sha256(args.gold):
+            return _fail(f"{args.gold} does not match its pin {pin}")
+    try:
+        items = gold_mod.load(args.gold)
+    except (ValueError, KeyError, json.JSONDecodeError) as e:
+        return _fail(f"{args.gold}: {e}")
+    calls = len(items) * ((not args.no_expand) + (not args.no_judge))
+    if args.via == "cli":
+        print(
+            f"plan: {len(items)} questions, up to {calls} model calls on {args.model} through the "
+            "claude command line (subscription, no API credit)"
+        )
+    elif not args.yes:
+        est = ans.estimate(len(items), args.pool_k * args.judge_chars, model=args.model, rewrite_step=True)
+        _print_estimate(est, False)
+        return 1
+    if problems := gold_mod.check_anchors(items, args.corpus):
+        return _fail(f"gold set unsound ({len(problems)} anchors); run check-gold")
+    try:
+        with store.connect(args.database_url) as con:
+            if store.count(con, args.strategy) == 0:
+                return _fail(f"{args.strategy} is not indexed")
+            reranker = Reranker(args.rerank_model) if args.cross_encode else None
+            base = Retriever(con, args.strategy, args.index, reranker=reranker)
+            d = deep.DeepRetriever(
+                base,
+                _provider(args),
+                arm_k=args.arm_k,
+                pool_k=args.pool_k,
+                judge_chars=args.judge_chars,
+                expand_on=not args.no_expand,
+                judge_on=not args.no_judge,
+                cross_encode=args.cross_encode,
+                judge_provider=_provider(argparse.Namespace(**{**vars(args), "model": args.judge_model}))
+                if args.judge_model
+                else None,
+            )
+            t0 = time.perf_counter()
+            runs = d.run_many([it.question for it in items], workers=args.workers)
+            wall = time.perf_counter() - t0
+            results = []
+            for item, r in zip(items, runs, strict=True):
+                ids = {cid for ids in r.stages.values() for cid in ids}
+                rows = store.fetch_chunks(con, list(ids))
+                results.append(metrics.score_question(item, r.stages, rows.__getitem__))
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    except (LookupError, RuntimeError) as e:
+        return _fail(str(e))
+    stages = tuple(results[0].gold_ranks) if results else ()
+    summary = metrics.summarise(results, stages)
+    summary["by_kind@5"] = {s: metrics.by_kind(results, s) for s in stages}
+    summary["latency_ms"] = {
+        "p50": round(wall * 1000 / max(len(items), 1), 1),
+        "p95": round(wall * 1000 / max(len(items), 1), 1),
+        "by_stage_p50": {
+            n: round(sorted(r.timings.get(n, 0.0) for r in runs)[len(runs) // 2], 1)
+            for n in ("expand", "local", "judge")
+        },
+    }
+    summary["per_question"] = {
+        res.item.id: {s: res.first(s) for s in stages}
+        | {
+            "queries": list(run.expansion.queries) if run.expansion else [],
+            "passage": run.expansion.passage if run.expansion else "",
+            "picks": run.picks,
+        }
+        for res, run in zip(results, runs, strict=True)
+        if res.item.kind != "trap"
+    }
+    _print_summary(args.strategy, summary, stages)
+    report = {
+        "gold": str(args.gold),
+        "gold_sha256": gold_mod.sha256(args.gold),
+        "frozen": args.frozen,
+        "model": args.model,
+        "via": args.via,
+        "arm_k": args.arm_k,
+        "pool_k": args.pool_k,
+        "judge_chars": args.judge_chars,
+        "expand": not args.no_expand,
+        "judge": not args.no_judge,
+        "judge_model": args.judge_model or args.model,
+        "cross_encode": args.cross_encode,
+        "index": str(args.index),
+        "strategy": args.strategy,
+        "summary": summary,
+    }
+    REPORTS.mkdir(exist_ok=True)
+    out = REPORTS / f"deep-{args.gold.stem}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(f"\nreport: {out}")
     return 0
 
@@ -576,6 +677,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     _model_args(ea)
     ea.set_defaults(fn=cmd_eval_answers)
+
+    dp = sub.add_parser("eval-deep", help="score deep retrieval: model expand, local pool, model judge")
+    dp.add_argument("--gold", type=Path, default=Path("gold/dev2.jsonl"))
+    dp.add_argument("--frozen", default=None, help="version label; required to score the held-out split")
+    dp.add_argument("--arm-k", type=int, default=20, help="candidates per arm per search")
+    dp.add_argument("--pool-k", type=int, default=30, help="pooled passages cross-encoded and judged")
+    dp.add_argument("--judge-chars", type=int, default=1500, help="characters of each passage the judge sees")
+    dp.add_argument("--no-expand", action="store_true", help="search with the question as asked only")
+    dp.add_argument(
+        "--cross-encode",
+        action="store_true",
+        help="order the pool with the cross-encoder before the judge (off: measured no better, 5 s slower)",
+    )
+    dp.add_argument(
+        "--judge-model",
+        default=deep.JUDGE_MODEL,
+        help=f"model for the judge step; default {deep.JUDGE_MODEL}",
+    )
+    dp.add_argument("--no-judge", action="store_true", help="stop at the cross-encoded pool")
+    dp.add_argument("--workers", type=int, default=4, help="model calls in flight at once")
+    _model_args(dp)
+    dp.set_defaults(fn=cmd_eval_deep)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")
     fr.add_argument("--commit", required=True)

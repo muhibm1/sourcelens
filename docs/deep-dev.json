@@ -1,0 +1,1157 @@
+{
+ "gold": "gold/dev.jsonl",
+ "gold_sha256": "921dabb4048c7e30df20add1e39169f717c621d95c8c6b9513ecf6808fffde93",
+ "frozen": null,
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "arm_k": 20,
+ "pool_k": 30,
+ "judge_chars": 1500,
+ "expand": true,
+ "judge": true,
+ "judge_model": "claude-sonnet-5-5",
+ "cross_encode": false,
+ "index": "index",
+ "strategy": "heading+",
+ "summary": {
+  "questions": 46,
+  "traps": 5,
+  "stages": {
+   "asked": {
+    "recall@1": 0.3696,
+    "coverage@1": 0.3696,
+    "recall@3": 0.6304,
+    "coverage@3": 0.6304,
+    "recall@5": 0.8043,
+    "coverage@5": 0.8043,
+    "recall@10": 0.8696,
+    "coverage@10": 0.8696,
+    "recall@20": 0.913,
+    "coverage@20": 0.913,
+    "mrr@10": 0.5435,
+    "missed": [
+     "co-02",
+     "ppl-05"
+    ]
+   },
+   "expanded": {
+    "recall@1": 0.3696,
+    "coverage@1": 0.3696,
+    "recall@3": 0.587,
+    "coverage@3": 0.587,
+    "recall@5": 0.7174,
+    "coverage@5": 0.7174,
+    "recall@10": 0.913,
+    "coverage@10": 0.913,
+    "recall@20": 0.9565,
+    "coverage@20": 0.9565,
+    "mrr@10": 0.5247,
+    "missed": [
+     "ppl-05"
+    ]
+   },
+   "pool": {
+    "recall@1": 0.3696,
+    "coverage@1": 0.3696,
+    "recall@3": 0.587,
+    "coverage@3": 0.587,
+    "recall@5": 0.7174,
+    "coverage@5": 0.7174,
+    "recall@10": 0.913,
+    "coverage@10": 0.913,
+    "recall@20": 0.9565,
+    "coverage@20": 0.9565,
+    "mrr@10": 0.5247,
+    "missed": [
+     "ppl-05"
+    ]
+   },
+   "judged": {
+    "recall@1": 0.7609,
+    "coverage@1": 0.7609,
+    "recall@3": 0.9565,
+    "coverage@3": 0.9565,
+    "recall@5": 0.9565,
+    "coverage@5": 0.9565,
+    "recall@10": 0.9565,
+    "coverage@10": 0.9565,
+    "recall@20": 0.9783,
+    "coverage@20": 0.9783,
+    "mrr@10": 0.8551,
+    "missed": [
+     "ppl-05"
+    ]
+   }
+  },
+  "by_kind@5": {
+   "asked": {
+    "lookup": {
+     "n": 43,
+     "hit": 34,
+     "recall@5": 0.7907
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    },
+    "temporal": {
+     "n": 2,
+     "hit": 2,
+     "recall@5": 1.0
+    }
+   },
+   "expanded": {
+    "lookup": {
+     "n": 43,
+     "hit": 31,
+     "recall@5": 0.7209
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    },
+    "temporal": {
+     "n": 2,
+     "hit": 1,
+     "recall@5": 0.5
+    }
+   },
+   "pool": {
+    "lookup": {
+     "n": 43,
+     "hit": 31,
+     "recall@5": 0.7209
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    },
+    "temporal": {
+     "n": 2,
+     "hit": 1,
+     "recall@5": 0.5
+    }
+   },
+   "judged": {
+    "lookup": {
+     "n": 43,
+     "hit": 41,
+     "recall@5": 0.9535
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    },
+    "temporal": {
+     "n": 2,
+     "hit": 2,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "latency_ms": {
+   "p50": 3027.3,
+   "p95": 3027.3,
+   "by_stage_p50": {
+    "expand": 1484.0,
+    "local": 352.0,
+    "judge": 1174.2
+   }
+  },
+  "per_question": {
+   "exp-01": {
+    "asked": 2,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 1,
+    "queries": [
+     "expense receipt requirements US team",
+     "when receipts are required for expense reimbursement",
+     "expense policy receipt threshold and documentation"
+    ],
+    "passage": "Team members must submit itemized receipts for expenses in order to be reimbursed. Receipts are required for all reimbursable expenses, and a missing receipt may require a written explanation before the expense is approved. Specific receipt thresholds and any exceptions for US team members are described in the expenses section of the handbook.",
+    "picks": [
+     5,
+     6,
+     2,
+     1,
+     4,
+     0
+    ]
+   },
+   "exp-02": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "receipt requirements for expense reimbursement",
+     "what information must an expense receipt include",
+     "acceptable receipts documentation and itemization policy"
+    ],
+    "passage": "An expense receipt must be an original itemized receipt from the vendor showing the date, the vendor name, the amount paid, and the payment method. Credit card statements, bank statements, or order confirmations alone are not accepted in place of a receipt. Photos or scans are accepted as long as every required detail is legible.",
+    "picks": [
+     0,
+     2,
+     4,
+     1,
+     15,
+     8,
+     9,
+     7,
+     16,
+     21
+    ]
+   },
+   "exp-03": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "acceptable receipts for expense reimbursement",
+     "bank statement as proof of purchase for expenses",
+     "expense receipt requirements screenshots and documentation"
+    ],
+    "passage": "Receipts must show the vendor, date, amount paid, and a description of the purchase. A bank or credit card statement can be submitted in place of an itemized receipt only if it clearly shows the transaction line for the expense, but it does not replace the original itemized receipt when one is required. Screenshots are acceptable when they are complete, legible, and unedited, and they show the full transaction details.",
+    "picks": [
+     0,
+     8,
+     3,
+     4
+    ]
+   },
+   "exp-04": {
+    "asked": 6,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "procurement threshold purchase expense approval amount",
+     "when purchases require procurement vs expense reimbursement",
+     "purchasing policy spending limit single purchase procurement process"
+    ],
+    "passage": "Purchases above the procurement threshold must go through the procurement process rather than being expensed. A single purchase at or above that dollar amount requires a purchase request and approval before the order is placed. Purchases below the threshold may be expensed by the employee and reimbursed under the expense policy.",
+    "picks": [
+     7,
+     2,
+     15,
+     14,
+     23,
+     17,
+     27,
+     0,
+     3,
+     18
+    ]
+   },
+   "exp-05": {
+    "asked": 20,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "expense reimbursement claim deadline late submission",
+     "submitting expenses after the claim window closes",
+     "unclaimed expense reimbursement past months policy"
+    ],
+    "passage": "Expense reimbursement claims must be submitted within a set window after the expense is incurred, and claims submitted after that window may not be reimbursed. Employees who discover an unclaimed expense should contact their manager and the finance team to ask whether a late claim can be accepted, since exceptions are reviewed case by case. Include receipts and a description of the business purpose when submitting.",
+    "picks": [
+     4,
+     9,
+     14
+    ]
+   },
+   "exp-06": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "home office stipend new hire equipment allowance",
+     "remote work home office setup reimbursement policy",
+     "new team member workspace equipment budget benefits"
+    ],
+    "passage": "New team members may receive a one-time home office stipend to set up a workspace for remote work. The stipend covers eligible equipment and furniture as described in the benefits section, and the amount and claim process are defined there.",
+    "picks": [
+     0,
+     8,
+     14,
+     1,
+     9,
+     2,
+     3
+    ]
+   },
+   "exp-07": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "home office equipment stipend annual spend limit",
+     "existing team member home office setup budget reimbursement",
+     "home office upgrade allowance handbook expenses"
+    ],
+    "passage": "Existing team members can spend up to a set annual amount on home office upgrades, such as ergonomic furniture, monitors, and other equipment used for work. The yearly budget applies per team member and resets each calendar year, and purchases must be submitted through the standard expense reimbursement process with receipts.",
+    "picks": [
+     0,
+     9,
+     4,
+     6,
+     3,
+     19,
+     21,
+     11,
+     10,
+     15
+    ]
+   },
+   "exp-08": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "co-working day pass daily limit and approval",
+     "coworking space reimbursement policy for employees",
+     "co-working spaces expense approval and daily cap"
+    ],
+    "passage": "Team members may use a co-working day pass when a co-working space is a better place to work than home or a company office. Each day pass has a daily limit set in the expenses policy, and the team member must get manager approval before buying one unless it falls under a pre-approved category.",
+    "picks": [
+     0,
+     1,
+     3,
+     2
+    ]
+   },
+   "exp-09": {
+    "asked": 2,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 2,
+    "queries": [
+     "expense claims submitted on behalf of another employee",
+     "filing expenses for manager proxy submission policy",
+     "who can submit expense reports for others delegate"
+    ],
+    "passage": "Employees may submit an expense claim on behalf of another team member, such as their manager, only when they are authorized to do so and the expense was incurred for company business. The person who incurred the expense must be identified on the claim, and the claim must include the receipt and a business purpose. Approval follows the standard expense approval workflow, and the approver may not be the person submitting the claim.",
+    "picks": [
+     2,
+     3,
+     13,
+     20
+    ]
+   },
+   "exp-10": {
+    "asked": 28,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "Navan expense report description field requirements",
+     "Navan travel and expense tool line item business purpose",
+     "Expensing travel and purchases in Navan policy"
+    ],
+    "passage": "Navan is used to book travel and submit expenses. When an expense is entered in Navan, the description or business purpose field may be left blank for routine items, but it must be completed for any expense that needs a business justification under the expense policy. Employees should check the expense policy for which categories require a written description before submitting.",
+    "picks": [
+     7,
+     4,
+     15,
+     28,
+     10
+    ]
+   },
+   "exp-11": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "expense receipt requirements policy",
+     "receipts required for expense reimbursement",
+     "expense claims older than 90 days submission deadline"
+    ],
+    "passage": "Receipts are required for every expense claim, and each receipt must show the vendor, date, amount paid, and payment method. Claims must be submitted within 90 days of the date the expense was incurred. A claim older than 90 days is not eligible for reimbursement and will be rejected unless an exception is approved by the finance team before submission.",
+    "picks": [
+     0,
+     11,
+     2,
+     3,
+     6,
+     16,
+     17,
+     15,
+     20,
+     13
+    ]
+   },
+   "card-01": {
+    "asked": 4,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 1,
+    "queries": [
+     "Navan purchasing card use versus procurement process",
+     "when to use company credit card instead of purchase requests",
+     "corporate card spend limits and exceptions to procurement",
+     "procurement process required vendor purchases handbook"
+    ],
+    "passage": "Team members may use a Navan purchasing card for eligible spend only when the purchase is under the card limit and falls within an approved category, such as travel or low-value recurring tools. Purchases that involve new vendors, contracts, security review, or amounts above the card threshold must go through the procurement process instead. If it is unclear whether a purchase qualifies, ask the finance or procurement team before buying.",
+    "picks": [
+     6,
+     16,
+     0,
+     1,
+     20,
+     4,
+     11,
+     5,
+     12,
+     8
+    ]
+   },
+   "card-02": {
+    "asked": 6,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 2,
+    "queries": [
+     "company card spending limits software subscriptions approval",
+     "annual software purchase approval threshold corporate card policy",
+     "corporate card policy prohibited purchases and approval requirements"
+    ],
+    "passage": "Company cards may be used for software subscriptions, but purchases above a set dollar threshold need prior approval from the budget owner and finance before they are placed. Annual contracts of this size are typically handled through the procurement or purchase request process rather than a single card transaction. Check the corporate card and expense policy for the exact threshold and approval steps before you buy.",
+    "picks": [
+     1,
+     2,
+     6,
+     20,
+     5,
+     8,
+     3,
+     0,
+     15,
+     11
+    ]
+   },
+   "pto-01": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 3,
+    "queries": [
+     "time off notice period request vacation",
+     "how far in advance to request paid time off",
+     "PTO request approval lead time handbook"
+    ],
+    "passage": "Team members should request time off as early as possible and give their manager advance notice before taking it. Requests for planned time off should be submitted in advance so the manager can review coverage and approve them. The handbook sets out the minimum notice expected for each type of leave, and time off should be logged in the company's time off tracking system once approved.",
+    "picks": [
+     3,
+     2,
+     1,
+     10,
+     5,
+     0,
+     9,
+     29,
+     23,
+     24,
+     25
+    ]
+   },
+   "pto-02": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab PTO change manager request notice period",
+     "time off schedule changes manager approval timing",
+     "modifying approved time off notice requirements handbook"
+    ],
+    "passage": "If a manager needs an employee to change approved time off, the manager should raise the request as early as possible and give the employee reasonable notice. The handbook's time off guidance covers how to adjust or reschedule planned PTO, and employees should not be expected to change dates without that notice. Confirm the exact timeframe on the handbook's time off page before making plans.",
+    "picks": [
+     0
+    ]
+   },
+   "pto-03": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "time off vs leave of absence handbook definition",
+     "GitLab paid time off and leave policy differences",
+     "types of leave versus time off GitLab team members"
+    ],
+    "passage": "Time off refers to paid or unpaid days away from work that a team member requests and takes under the time off policy, such as vacation, sick days, or company holidays. Leave refers to longer, formal absences, such as parental leave or a leave of absence, that are approved under a separate leave policy and may have their own eligibility rules and pay terms. Team members should check the time off and leave pages to see which applies to their situation.",
+    "picks": [
+     0,
+     1,
+     12,
+     4,
+     22
+    ]
+   },
+   "ppl-01": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "GitLab probation period length new hires",
+     "GitLab team member probation period policy",
+     "GitLab onboarding probation duration months"
+    ],
+    "passage": "New team members at GitLab are placed on a probation period that begins on their start date. The handbook sets out how long this probation period lasts and what it means for the team member's employment status. Check the probation period section of the people policies for the current duration and any conditions that apply.",
+    "picks": [
+     1,
+     16,
+     18,
+     22,
+     0,
+     4,
+     2
+    ]
+   },
+   "ppl-02": {
+    "asked": 2,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "probation period transfer between GitLab entities",
+     "internal transfer to another employing entity probation",
+     "country transfer employment probation requirement handbook"
+    ],
+    "passage": "An employee who transfers to a different GitLab legal entity or country generally does not restart a probation period if they have already completed probation with GitLab. Probation applies to new hires, and an internal transfer is not a new hire. Confirm the specific details with People Ops, since local entity rules can vary.",
+    "picks": [
+     1,
+     7,
+     11,
+     15,
+     0,
+     4
+    ]
+   },
+   "ppl-03": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "primary work location days per year requirement",
+     "minimum days in primary location employees handbook",
+     "location requirements time spent in home country or region",
+     "remote work primary location residence days annual policy"
+    ],
+    "passage": "Team members who are assigned a primary work location must spend a minimum number of days per year in that location to keep their assignment. The required number of days and how they are counted, such as whether travel or time off counts toward them, are set out in the location and residency policy. Team members who expect to fall short should speak with their manager and People Operations before making travel or relocation plans.",
+    "picks": [
+     0,
+     1,
+     3,
+     4
+    ]
+   },
+   "ppl-04": {
+    "asked": 3,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 2,
+    "queries": [
+     "relocation request approval process",
+     "who approves relocation requests and approvers",
+     "relocation policy approval manager finance"
+    ],
+    "passage": "Relocation requests are approved by the team member's manager and then reviewed by the People Group and Finance before any relocation support is committed. Approval is required before the team member moves or incurs relocation expenses, and the approvers confirm the request meets the relocation policy criteria. Requests that fall outside the policy are escalated to the CEO for a final decision.",
+    "picks": [
+     9,
+     1,
+     11,
+     2,
+     4,
+     7,
+     6,
+     13,
+     0,
+     3
+    ]
+   },
+   "ppl-05": {
+    "asked": null,
+    "expanded": null,
+    "pool": null,
+    "judged": null,
+    "queries": [
+     "reporting harassment and discrimination complaints process",
+     "code of conduct violations how to report concerns",
+     "speaking up ethics reporting channel for team members"
+    ],
+    "passage": "Team members who experience or witness harassment should report it promptly through the reporting channels described in the handbook, such as their manager, the People team, or the ethics and compliance reporting process. Reports can be raised confidentially, and the company does not tolerate retaliation against anyone who reports in good faith.",
+    "picks": [
+     0,
+     11,
+     1,
+     27,
+     7,
+     4,
+     8,
+     12,
+     15,
+     2
+    ]
+   },
+   "ppl-06": {
+    "asked": 5,
+    "expanded": 14,
+    "pool": 14,
+    "judged": 17,
+    "queries": [
+     "retaliation for reporting harassment policy",
+     "non-retaliation speaking up about harassment or discrimination",
+     "reporting sexual harassment concerns protected from retaliation"
+    ],
+    "passage": "GitLab does not tolerate retaliation against anyone who raises a concern in good faith about harassment, discrimination, or other misconduct, including sexual harassment. Retaliation against a team member for reporting or participating in an investigation is itself a violation of company policy and may result in disciplinary action up to and including termination. Team members who believe they have experienced retaliation should report it through the same channels used to raise the original concern.",
+    "picks": [
+     9,
+     3,
+     1,
+     0,
+     11,
+     2,
+     26,
+     28,
+     25,
+     6
+    ]
+   },
+   "ppl-07": {
+    "asked": 13,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 1,
+    "queries": [
+     "visa sponsorship immigration work authorization policy",
+     "work permit sponsorship for team members relocation",
+     "employment visa sponsorship H-1B eligibility handbook"
+    ],
+    "passage": "GitLab sponsors work visas for team members in some countries and roles when the business needs it, and the handbook describes the criteria and process for requesting sponsorship. Sponsorship decisions depend on the country, the role, and local immigration requirements, so candidates and team members should check the current handbook section on visas and work authorization or ask their People Business Partner before assuming it is available.",
+    "picks": [
+     6,
+     0,
+     3,
+     1,
+     9,
+     7,
+     5,
+     29,
+     22,
+     20
+    ]
+   },
+   "ppl-08": {
+    "asked": 4,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 2,
+    "queries": [
+     "work anniversary gift milestone years eligibility",
+     "team member anniversary recognition gifts benefits",
+     "years of service milestones rewards total rewards",
+     "anniversary gift schedule which years qualify"
+    ],
+    "passage": "Team members receive a work anniversary gift at defined service milestones, counted from their start date. The milestone years that qualify for a gift are listed in the anniversary or total rewards section of the handbook, and the schedule may change over time.",
+    "picks": [
+     0,
+     1,
+     2,
+     4,
+     7
+    ]
+   },
+   "ppl-09": {
+    "asked": 2,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 2,
+    "queries": [
+     "onboarding timeline before team-specific work",
+     "new hire onboarding period length and milestones",
+     "onboarding expectations first weeks and ramp-up"
+    ],
+    "passage": "New team members are expected to complete onboarding before starting team-specific work, and the onboarding period is typically the first few weeks of employment. During onboarding you complete required training, meet your manager and team, and work through the onboarding issue checklist. Your manager confirms when you are ready to begin team-specific work.",
+    "picks": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     13
+    ]
+   },
+   "ppl-10": {
+    "asked": 2,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "offboarding laptop wipe device return process",
+     "employee termination IT equipment return and data deletion",
+     "leaving the company device reset and access revocation"
+    ],
+    "passage": "When you leave the company, your manager and the IT team handle the device return. Before your last day, return your laptop to IT, and ask IT to wipe it, so company and personal data are removed from the machine. Your access is removed as part of offboarding, so you should back up any personal files before your last working day.",
+    "picks": [
+     2,
+     6,
+     0,
+     11,
+     15,
+     5
+    ]
+   },
+   "ppl-11": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "open door policy escalation when manager unavailable",
+     "raising concerns skip-level manager HR people group",
+     "who to contact if concern not resolved by manager"
+    ],
+    "passage": "If your manager cannot resolve a concern, you can take it to the next level of management, your manager's manager, under the open door policy. You can also contact the People Group (HR) or the relevant people business partner, who can help you work through the issue. Concerns can be raised without fear of retaliation.",
+    "picks": [
+     0,
+     20,
+     6,
+     7,
+     15
+    ]
+   },
+   "ppl-12": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "people policy exceptions approval authority",
+     "who approves exceptions to people policies",
+     "people policies exception process approver handbook"
+    ],
+    "passage": "Exceptions to the people policies must be approved by the appropriate approver named in the policy, typically the people group leader or the relevant executive. Requests should be made in writing and recorded so the decision and its rationale are documented. The People Group reviews exceptions for consistency across the company.",
+    "picks": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     7,
+     9,
+     0,
+     2
+    ]
+   },
+   "ppl-13": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "people policies translated languages",
+     "handbook translations available languages list",
+     "translated versions of people policy pages"
+    ],
+    "passage": "The people policies are available in several languages. Translations are maintained by the People Group and linked from the page, and the English version is the source of truth if there is any difference in meaning.",
+    "picks": [
+     0,
+     1
+    ]
+   },
+   "tr-01": {
+    "asked": 4,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 2,
+    "queries": [
+     "stock options after termination exercise period",
+     "post-termination exercise window vested options",
+     "equity when leaving the company options expire"
+    ],
+    "passage": "When a team member's employment ends, vested stock options remain exercisable for a limited post-termination exercise period, after which unexercised options expire. The handbook's equity section describes how this period is calculated, including any difference for voluntary versus involuntary departures. Team members should check their option grant agreement and the equity administration details for the exact deadline.",
+    "picks": [
+     1,
+     2,
+     0,
+     3,
+     7,
+     8,
+     10
+    ]
+   },
+   "tr-02": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "unvested RSUs when employee leaves company termination",
+     "equity forfeiture on departure restricted stock units",
+     "vesting schedule termination of employment equity handling"
+    ],
+    "passage": "When a team member's employment ends, any restricted stock units (RSUs) that have not yet vested are forfeited and cancelled on the separation date. Only RSUs that vested before the last day of employment are kept, and those are settled according to the equity plan. Questions about specific grants, vesting dates, or any post-termination exercise windows should be directed to the People Group.",
+    "picks": [
+     1,
+     11,
+     27,
+     6,
+     2,
+     19,
+     8
+    ]
+   },
+   "tr-03": {
+    "asked": 5,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "referral bonus payment timing handbook",
+     "when are referral bonuses paid out employees",
+     "referral program bonus payout after new hire start date"
+    ],
+    "passage": "Referral bonuses are paid after the referred candidate is hired and completes their probation or initial employment period, as set out in the referral program policy. Payment is made through payroll on the next regular pay cycle after the eligibility conditions are met. Employees should confirm the payout milestone with the People Operations team if the timing is unclear.",
+    "picks": [
+     7,
+     2,
+     1,
+     8,
+     0,
+     3,
+     4,
+     11,
+     10,
+     6
+    ]
+   },
+   "tr-04": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "internship referral bonus eligibility",
+     "referral bonus policy for interns and early career hires",
+     "employee referral program rules and exclusions"
+    ],
+    "passage": "The referral bonus program covers referrals for open roles at the company. Referrals for internships are handled under the referral policy's terms, and whether an intern referral earns a bonus depends on the eligibility rules listed in the referral bonus section. Check that section for any exclusions or conditions that apply to internship positions.",
+    "picks": [
+     0,
+     3,
+     1,
+     9,
+     11,
+     8,
+     6,
+     2
+    ]
+   },
+   "tr-05": {
+    "asked": 2,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "interim role bonus calculation base salary",
+     "acting or interim assignment pay differential",
+     "covering a vacant role compensation bonus policy"
+    ],
+    "passage": "When an employee covers an interim role, the interim coverage bonus is calculated as a percentage of the employee's base salary for the period they cover the role. The bonus is paid for the duration of the interim assignment, and the amount is set according to the level of the role being covered. Interim bonuses are approved by the employee's manager and People Group before payment.",
+    "picks": [
+     3,
+     4,
+     0,
+     7,
+     1,
+     2,
+     6,
+     9
+    ]
+   },
+   "tr-06": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "director bonus payment frequency",
+     "executive variable pay bonus payout schedule",
+     "annual bonus cycle director compensation paid"
+    ],
+    "passage": "Director bonuses are paid on a set schedule defined in the compensation section of the handbook. Bonus payouts for directors follow the company's variable pay cycle, and the handbook states how often that cycle runs and when payment is made. Questions about exact timing for a specific role should go to People Operations.",
+    "picks": [
+     0
+    ]
+   },
+   "tr-07": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab location factor compensation calculator",
+     "GitLab pay location factor salary adjustment",
+     "GitLab compensation philosophy geographic pay differentials"
+    ],
+    "passage": "GitLab sets pay for team members using a location factor, which adjusts the base salary benchmark for the country or region where the team member lives. The location factor is applied to the compensation benchmark for the role, so pay varies by location while the role's level and compensation range stay the same. Team members can check the current location factors and how their pay is calculated in the compensation calculator in the handbook.",
+    "picks": [
+     0,
+     5,
+     11,
+     25,
+     7,
+     4,
+     16,
+     1,
+     10,
+     6
+    ]
+   },
+   "com-01": {
+    "asked": 4,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "internal confidentiality level definition handbook",
+     "data classification internal information where to store",
+     "internal-only content sharing and storage guidelines"
+    ],
+    "passage": "Internal means information that is shared across the company but is not public. Internal content may be shared with any team member, but it must not be published externally or shared outside GitLab. Internal content is stored in company-approved internal tools such as the company's internal drives, wiki, and issue trackers, and not in public repositories or public documents.",
+    "picks": [
+     4,
+     6,
+     21,
+     1,
+     9,
+     3,
+     0,
+     12,
+     2,
+     10
+    ]
+   },
+   "com-02": {
+    "asked": 22,
+    "expanded": 30,
+    "pool": 30,
+    "judged": 1,
+    "queries": [
+     "where to ask questions community channel contributing",
+     "contributing guide support discussions forum issues",
+     "getting help asking questions public channel project"
+    ],
+    "passage": "Ask questions in the project's public discussion forum or community channel rather than in direct messages, so the answer is searchable and visible to others. Use the issue tracker only for confirmed bugs or concrete feature requests, and check existing threads first to avoid duplicates. When you post, include enough context for others to reply, and share the solution once you find it so future readers benefit.",
+    "picks": [
+     29,
+     0,
+     28,
+     11,
+     3,
+     2,
+     25,
+     12,
+     13,
+     22
+    ]
+   },
+   "com-03": {
+    "asked": 4,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "after-hours messages expectations response time",
+     "working hours on-call communication policy",
+     "responding to messages outside working hours time off"
+    ],
+    "passage": "Team members are not expected to respond to messages outside their working hours. Asynchronous communication means there is no expectation of an immediate reply, and people should set their own working hours and use status or notification settings to signal availability. Urgent matters that need an out-of-hours response should go through the defined on-call or escalation process.",
+    "picks": [
+     7,
+     12,
+     6,
+     15,
+     4,
+     27,
+     3,
+     0,
+     20,
+     1
+    ]
+   },
+   "com-04": {
+    "asked": 4,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 2,
+    "queries": [
+     "Ask Me Anything session who can host",
+     "AMA hosting eligibility handbook",
+     "host an AMA with leadership guidelines"
+    ],
+    "passage": "Any team member can host an Ask Me Anything (AMA) session. Hosts should coordinate the date, the topic, and the audience with their manager and the people team before scheduling it. AMAs are open to anyone in the company, and recordings and questions are shared in the handbook's communication channels.",
+    "picks": [
+     1,
+     3,
+     15,
+     6,
+     14,
+     5,
+     9,
+     12,
+     29,
+     8
+    ]
+   },
+   "co-01": {
+    "asked": 2,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 1,
+    "queries": [
+     "GitLab Family and Friends Day company-wide day off",
+     "Family and Friends Day purpose and origin handbook",
+     "company holiday time off to spend with family"
+    ],
+    "passage": "Family and Friends Day is a company-wide day off for all team members. GitLab introduced it so that everyone has dedicated time to spend with family and friends and to rest, without using personal time off. The day is observed on a set date each year, and the handbook's time off and holidays section explains how it fits with other company holidays.",
+    "picks": [
+     5,
+     6,
+     1,
+     0
+    ]
+   },
+   "co-02": {
+    "asked": null,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "GitLab planning cadence yearly quarterly monthly weekly",
+     "company planning cycles and review cadence handbook",
+     "OKR planning cadence annual quarterly sprint schedule"
+    ],
+    "passage": "GitLab runs its planning on several cadences, from longest to shortest: annual planning, quarterly objectives and key results (OKRs), monthly review and business updates, and weekly or per-milestone sprint planning and team check-ins. Each level sets the goals for the one below it, and teams review progress at the cadence that matches the work. The exact timing and owners of each cycle are set out in the planning and OKR sections of the handbook.",
+    "picks": [
+     4,
+     1,
+     0,
+     3,
+     6,
+     12,
+     7,
+     15,
+     26,
+     19
+    ]
+   },
+   "leg-01": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 2,
+    "queries": [
+     "anti-corruption policy definition of government official",
+     "state-owned enterprise employees public official status",
+     "government official definition hospital public sector employee bribery"
+    ],
+    "passage": "For the purposes of this anti-corruption policy, a government official includes any person employed by or acting on behalf of a government, government agency, or state-owned or state-controlled entity, including public hospitals and other state-owned healthcare institutions. Employees of such organizations are treated as government officials regardless of their job title or rank. Any gift, hospitality, or payment to such an individual must be reviewed under this policy before it is offered.",
+    "picks": [
+     4,
+     0,
+     1,
+     21,
+     8,
+     17,
+     10,
+     13,
+     27,
+     19
+    ]
+   },
+   "sec-01": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab security two-factor authentication recommended method",
+     "multi-factor authentication WebAuthn security key recommendation handbook",
+     "2FA options hardware security key authenticator app policy"
+    ],
+    "passage": "Security recommends using a hardware security key (WebAuthn or FIDO2) as the second factor for two-factor authentication, since it is the most phishing-resistant option. A time-based one-time password (TOTP) authenticator app is an acceptable alternative when a hardware key is not available. SMS codes are the least preferred method and should be used only as a last resort.",
+    "picks": [
+     0,
+     6,
+     9,
+     13,
+     7,
+     4,
+     1,
+     2,
+     10,
+     12
+    ]
+   },
+   "hire-01": {
+    "asked": 10,
+    "expanded": 15,
+    "pool": 15,
+    "judged": 1,
+    "queries": [
+     "GitLab interview process stages order",
+     "GitLab hiring process interview steps candidate",
+     "GitLab recruiting interview stages screening technical team"
+    ],
+    "passage": "The GitLab hiring process moves a candidate through a recruiter screen, then a hiring manager interview, followed by one or more technical or role-specific interviews, and finally a team or cross-functional interview. Each stage is listed in order on the hiring page and the candidate is informed of the next step after each one. The exact number of stages can vary by role and team.",
+    "picks": [
+     14,
+     19,
+     4,
+     21,
+     10,
+     23,
+     0,
+     15,
+     26,
+     12
+    ]
+   },
+   "hire-02": {
+    "asked": 3,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 1,
+    "queries": [
+     "interview scheduling tool handbook",
+     "recruiting scheduling software integration calendar",
+     "hiring interview scheduling tools applicant tracking system"
+    ],
+    "passage": "Interviews are scheduled with our recruiting scheduling tool, which is integrated with our applicant tracking system and with candidates' and interviewers' calendars so that invitations and availability are synced automatically. Recruiters and hiring managers should use the tool for all candidate interview bookings rather than scheduling by hand or by ad hoc email.",
+    "picks": [
+     5,
+     25,
+     9,
+     8,
+     11,
+     3,
+     2
+    ]
+   }
+  }
+ }
+}

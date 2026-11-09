@@ -1,0 +1,2528 @@
+{
+ "gold": "gold/dev3.jsonl",
+ "gold_sha256": "431aba0289ca539a8cfa229b22839a158644fc369a1e8ac8e80a0df31a75d7f9",
+ "frozen": null,
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "arm_k": 20,
+ "pool_k": 30,
+ "judge_chars": 1500,
+ "expand": true,
+ "judge": true,
+ "judge_model": "claude-sonnet-5-5",
+ "cross_encode": false,
+ "index": "index",
+ "strategy": "heading+",
+ "summary": {
+  "questions": 123,
+  "traps": 0,
+  "stages": {
+   "asked": {
+    "recall@1": 0.5366,
+    "coverage@1": 0.5366,
+    "recall@3": 0.7236,
+    "coverage@3": 0.7236,
+    "recall@5": 0.7886,
+    "coverage@5": 0.7886,
+    "recall@10": 0.9024,
+    "coverage@10": 0.9024,
+    "recall@20": 0.935,
+    "coverage@20": 0.935,
+    "mrr@10": 0.6491,
+    "missed": [
+     "d3-017",
+     "d3-019",
+     "d3-079"
+    ]
+   },
+   "expanded": {
+    "recall@1": 0.5203,
+    "coverage@1": 0.5203,
+    "recall@3": 0.748,
+    "coverage@3": 0.748,
+    "recall@5": 0.8374,
+    "coverage@5": 0.8374,
+    "recall@10": 0.9106,
+    "coverage@10": 0.9106,
+    "recall@20": 0.9431,
+    "coverage@20": 0.9431,
+    "mrr@10": 0.6507,
+    "missed": [
+     "d3-079"
+    ]
+   },
+   "pool": {
+    "recall@1": 0.5203,
+    "coverage@1": 0.5203,
+    "recall@3": 0.748,
+    "coverage@3": 0.748,
+    "recall@5": 0.8374,
+    "coverage@5": 0.8374,
+    "recall@10": 0.9106,
+    "coverage@10": 0.9106,
+    "recall@20": 0.9431,
+    "coverage@20": 0.9431,
+    "mrr@10": 0.6507,
+    "missed": [
+     "d3-079"
+    ]
+   },
+   "judged": {
+    "recall@1": 0.8374,
+    "coverage@1": 0.8374,
+    "recall@3": 0.9187,
+    "coverage@3": 0.9187,
+    "recall@5": 0.9593,
+    "coverage@5": 0.9593,
+    "recall@10": 0.9675,
+    "coverage@10": 0.9675,
+    "recall@20": 0.9675,
+    "coverage@20": 0.9675,
+    "mrr@10": 0.8843,
+    "missed": [
+     "d3-079"
+    ]
+   }
+  },
+  "by_kind@5": {
+   "asked": {
+    "lookup": {
+     "n": 123,
+     "hit": 97,
+     "recall@5": 0.7886
+    }
+   },
+   "expanded": {
+    "lookup": {
+     "n": 123,
+     "hit": 103,
+     "recall@5": 0.8374
+    }
+   },
+   "pool": {
+    "lookup": {
+     "n": 123,
+     "hit": 103,
+     "recall@5": 0.8374
+    }
+   },
+   "judged": {
+    "lookup": {
+     "n": 123,
+     "hit": 118,
+     "recall@5": 0.9593
+    }
+   }
+  },
+  "latency_ms": {
+   "p50": 1560.3,
+   "p95": 1560.3,
+   "by_stage_p50": {
+    "expand": 0.0,
+    "local": 351.8,
+    "judge": 1197.9
+   }
+  },
+  "per_question": {
+   "d3-001": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "how to propose a process change at GitLab",
+     "process change proposal merge request handbook",
+     "suggest changes to company process issue tracker"
+    ],
+    "passage": "Anyone at the company can propose a change to how a process works. Start by opening an issue in the relevant project describing the current process, the problem, and the change you propose, then gather feedback from the people it affects. If the change is accepted, document it by opening a merge request that updates the matching handbook page.",
+    "picks": [
+     1,
+     7,
+     3,
+     0,
+     4,
+     2,
+     6,
+     10,
+     19,
+     13
+    ]
+   },
+   "d3-002": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "handbook hosting platform migration plans",
+     "company handbook publishing tool or CMS change",
+     "handbook source repository and website build process"
+    ],
+    "passage": "The handbook is maintained as Markdown in a public Git repository and published from that source to the handbook website. Any change to the publishing platform or hosting setup would be proposed through a merge request and announced to the company before it takes effect. Questions about future tooling changes should be directed to the handbook maintainers or the people operations team.",
+    "picks": [
+     0,
+     1,
+     4,
+     18,
+     13
+    ]
+   },
+   "d3-003": {
+    "asked": 4,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "Slack Connect shared channels external partners inactive archive policy",
+     "Slack channel retention and deletion for vendor collaboration channels",
+     "Who archives or deletes inactive shared Slack channels with external organizations"
+    ],
+    "passage": "Shared Slack channels with external vendors or partners that have had no activity for a set period are archived, and the channel owner or the team that created the channel is responsible for requesting archival or deletion. The handbook's guidance on inactivity thresholds and deletion approvals for external collaboration channels should be checked against the current Slack and communication policy.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-004": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "Zoom license for hosting recorded meetings",
+     "Zoom Pro account 40-minute meeting time limit",
+     "Requesting a Zoom licence for external or long calls"
+    ],
+    "passage": "Team members who host meetings that run longer than 40 minutes, or that need to be recorded, should use a Zoom account with a Pro or higher license. Licenses are assigned through the IT or Tools access request process, and the team member's manager approves the request. Recording settings are controlled by the license holder's account, so hosts should confirm recording is enabled before the meeting starts.",
+    "picks": [
+     1,
+     4,
+     6,
+     19,
+     7
+    ]
+   },
+   "d3-005": {
+    "asked": 9,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "employee resource group event expense logging deadline",
+     "ERG event spreadsheet log after event timing",
+     "employee resource groups event reporting shared spreadsheet"
+    ],
+    "passage": "Employee resource group (ERG) organizers must log each ERG event in the shared ERG events spreadsheet. The entry should be added within a set number of business days after the event ends, and any event expenses should be recorded at the same time so they can be reimbursed. Check the ERG page of the handbook for the exact deadline and the spreadsheet link.",
+    "picks": [
+     4,
+     0,
+     6,
+     7,
+     1
+    ]
+   },
+   "d3-006": {
+    "asked": 6,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab IPO date stock exchange listing",
+     "public company stock listing NYSE history",
+     "when GitLab began trading shares publicly"
+    ],
+    "passage": "The company's shares began trading publicly after its initial public offering. The stock is listed on the New York Stock Exchange under the ticker GTLB. The IPO date and listing details are recorded in the company's public filings and investor relations materials.",
+    "picks": [
+     0,
+     24,
+     12,
+     21,
+     20
+    ]
+   },
+   "d3-007": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "logging lifecycle log retention policy requirements",
+     "how long logs are retained and deleted",
+     "log retention period for security and audit logs",
+     "logging lifecycle stages collection storage retention deletion"
+    ],
+    "passage": "The logging lifecycle sets how log data is collected, stored, retained, and deleted. Log retention covers how long each type of log is kept before it is archived or removed, and the required retention periods are defined by log type and purpose. Teams must follow these retention periods and the deletion steps that go with them.",
+    "picks": [
+     1,
+     3,
+     0,
+     16,
+     5,
+     20
+    ]
+   },
+   "d3-008": {
+    "asked": 1,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "sandbox environment data retention and teardown policy",
+     "ephemeral test environment provisioning and shutdown rules",
+     "non-production environment security and data handling requirements"
+    ],
+    "passage": "Use a sandbox or ephemeral environment for personal tests where data loss and shutdown are acceptable. Do not use production or shared staging environments for these tests, because those are subject to security monitoring, retention, and change controls. Sandbox environments may be deleted or powered off at any time without notice, so store nothing you need to keep.",
+    "picks": [
+     4,
+     2,
+     12,
+     19
+    ]
+   },
+   "d3-009": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "team member resource group Google Group meeting invite",
+     "joining a team member resource group calendar invitations",
+     "women in tech group meetings not on calendar"
+    ],
+    "passage": "Team member resource groups are open to all team members and are run by volunteer leads. Joining a group's Google Group adds you to its email list, and the group's leads send calendar invitations for its meetings. If you joined but do not see a meeting on your calendar, contact the group's leads or post in the group's Slack channel so they can send you the invite.",
+    "picks": [
+     0,
+     16,
+     6,
+     29
+    ]
+   },
+   "d3-010": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "automated accessibility testing coverage of WCAG success criteria",
+     "percentage of accessibility issues detectable by automated tools",
+     "manual accessibility testing requirements beyond automated checks"
+    ],
+    "passage": "Automated accessibility testing can detect only a portion of accessibility issues, so it does not cover every WCAG success criterion. The handbook's accessibility guidance states the share of issues that automated tools can catch and notes that the remainder requires manual testing with assistive technology. Teams should not treat a passing automated scan as proof of WCAG conformance.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-011": {
+    "asked": 6,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "Gitaly Kubernetes migration scope and status",
+     "Cloud Native GitLab migration Gitaly decision",
+     "Gitaly deferred from Kubernetes migration revisit timeline"
+    ],
+    "passage": "The Kubernetes migration covers the stateless GitLab services, and Gitaly is handled as a separate workstream because its storage requirements differ from the other components. If Gitaly was not included in the migration, the decision and its rationale are recorded in the migration issue or epic, along with the criteria for revisiting it. Questions about when it will be reviewed again should go to the infrastructure team that owns the Gitaly roadmap.",
+    "picks": [
+     2,
+     0,
+     14,
+     1,
+     3
+    ]
+   },
+   "d3-012": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "design pair session frequency and duration",
+     "pairing sessions cadence design team handbook",
+     "design pairing how often and how long"
+    ],
+    "passage": "Design pairs usually meet several times a week, with each session lasting about one to two hours. The pair sets the cadence and session length together, based on the work and the time zones involved. Pairs can adjust the schedule as the work changes.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-013": {
+    "asked": 7,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 3,
+    "queries": [
+     "reasonable accommodation request process for team members",
+     "requesting workplace accommodations for a disability",
+     "People Group contact for accommodations and medical needs",
+     "neurodivergent team member adjustments and support"
+    ],
+    "passage": "Team members who need a reasonable accommodation because of a disability, including conditions such as ADHD, can request one at any time. To start the process, contact the People Group, which handles accommodation requests confidentially and works with the team member and their manager to agree on adjustments. Team members do not need to share a diagnosis with their manager to make a request.",
+    "picks": [
+     1,
+     8,
+     2,
+     26,
+     0,
+     7,
+     4,
+     12,
+     6,
+     16
+    ]
+   },
+   "d3-014": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "LGBTQ+ and allies employee resource group meeting invitations",
+     "how to join an employee resource group ERG",
+     "team member groups participation and meeting invites handbook"
+    ],
+    "passage": "Employee resource groups (ERGs) are open to all team members, including allies. To join the LGBTQ+ and allies group, add yourself to its communication channel and mailing list, and the group's organizers will send meeting invitations to members. Anyone can request to be added at any time without manager approval.",
+    "picks": [
+     0,
+     26,
+     6,
+     5,
+     12,
+     4,
+     13,
+     8,
+     10,
+     2
+    ]
+   },
+   "d3-015": {
+    "asked": 21,
+    "expanded": 31,
+    "pool": 31,
+    "judged": 31,
+    "queries": [
+     "remote hybrid team equipment and workspace setup decision",
+     "home office equipment stipend and ergonomic setup approval",
+     "who decides employee workstation and remote work setup"
+    ],
+    "passage": "Team members who work remotely or in a hybrid arrangement choose the equipment and workspace setup that works best for their own situation, within the company's equipment and home office budget. Managers and team members should discuss needs together, and the company's guidance on equipment reimbursement and home office expenses explains what can be purchased and how to request it. Requests that fall outside the standard policy are approved by the team member's manager.",
+    "picks": [
+     1,
+     10,
+     2,
+     8,
+     27,
+     18,
+     11,
+     25,
+     14,
+     9
+    ]
+   },
+   "d3-016": {
+    "asked": 4,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "peer group supporting underrepresented coworkers time commitment",
+     "allyship peer group meeting frequency and duration",
+     "inclusion ally community of practice weekly time expectation"
+    ],
+    "passage": "Peer groups that help team members become better allies to underrepresented coworkers meet on a regular schedule, with participants expected to attend the sessions as set out in the program description. Time commitment is stated in the sign-up or program page, including how often the group meets and how long each meeting lasts. Questions about the expected weekly time should be directed to the program owner listed on that page.",
+    "picks": [
+     1,
+     8
+    ]
+   },
+   "d3-017": {
+    "asked": null,
+    "expanded": 26,
+    "pool": 26,
+    "judged": 1,
+    "queries": [
+     "security review of community contributions before merge",
+     "external contributor merge request security checks handbook",
+     "wild code security focus areas for outside contributions"
+    ],
+    "passage": "Merge requests from people outside the company go through a security review before they are accepted. Reviewers give extra attention to code that touches authentication, authorization, secrets and credentials, new or updated dependencies, CI/CD pipeline configuration, and code that handles user input or data from external sources.",
+    "picks": [
+     25,
+     2,
+     9,
+     6,
+     1
+    ]
+   },
+   "d3-018": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "executive sponsor working group test coverage Ops",
+     "working groups handbook executive sponsor responsibilities",
+     "Ops product test coverage working group charter"
+    ],
+    "passage": "Each working group has a named executive sponsor who is accountable for the group's goals and resources. The sponsor approves the group's charter, removes blockers, and receives regular updates from the group's leads. The working group focused on improving test coverage for Ops products lists its executive sponsor on its handbook page.",
+    "picks": [
+     0,
+     3,
+     17,
+     10,
+     21
+    ]
+   },
+   "d3-019": {
+    "asked": null,
+    "expanded": 89,
+    "pool": 89,
+    "judged": 89,
+    "queries": [
+     "remote work transition existing recurring meetings policy",
+     "moving in-person meetings to video calls handbook guidance",
+     "meeting norms asynchronous communication remote team when going remote"
+    ],
+    "passage": "When a team moves to remote work, existing meetings should not simply be converted to video calls one for one. Each recurring meeting should be reviewed for whether it is still needed, whether its purpose can be met asynchronously in a document or issue, and whether its time zone and schedule still work for everyone. Meetings that remain should have a clear agenda and a written summary shared afterward so that people who cannot attend stay informed.",
+    "picks": [
+     1,
+     14,
+     0,
+     19,
+     16,
+     2,
+     5,
+     21,
+     20,
+     29,
+     11
+    ]
+   },
+   "d3-020": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "sandbox resources shutdown deletion retention period",
+     "inactive environment automatic deletion timeline handbook",
+     "powered off workspace permanent removal policy"
+    ],
+    "passage": "Sandbox environments that are shut down or left inactive are retained for a limited period so they can be restarted. If nobody powers them back on before that period ends, the resources are permanently deleted, and the deletion cannot be undone.",
+    "picks": [
+     0,
+     10,
+     6,
+     2,
+     3
+    ]
+   },
+   "d3-021": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "product career development framework individual contributors approval",
+     "IC career framework changes final decision owner",
+     "career development framework ICs approver DRI handbook"
+    ],
+    "passage": "The product career development framework for individual contributors is approved by the VP of Product, who has the final say on changes to it. Proposed changes are drafted by the product team and reviewed with the people group before the VP of Product gives final approval.",
+    "picks": [
+     0,
+     5,
+     24,
+     1,
+     12,
+     2
+    ]
+   },
+   "d3-022": {
+    "asked": 8,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 1,
+    "queries": [
+     "AMA agenda Google Doc view-only sharing link",
+     "Google Docs sharing permissions for meeting agendas and invites",
+     "live session AMA event invite agenda document editing access"
+    ],
+    "passage": "For AMAs and other live sessions, share the agenda as a view-only link rather than the editable document, so attendees cannot change it. Use the document's view link (the URL ending in /view or /preview) in calendar invites. Attendees should submit questions through the session's designated question channel, not by editing the agenda.",
+    "picks": [
+     6,
+     4,
+     2,
+     9,
+     3,
+     0,
+     1
+    ]
+   },
+   "d3-023": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "unassigned budget at forecast deadline carryforward",
+     "budget forecast deadline unrequested funds lapse policy",
+     "end of year unspent budget reallocation finance handbook"
+    ],
+    "passage": "If a group does not submit its budget forecast by the deadline, any funds it has not yet assigned or requested are not held for the group. The unassigned amount is returned to the central finance budget and may be reallocated by the finance team. Teams that need those funds should submit an updated forecast or a budget request as soon as possible.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-024": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "runtime upgrade working group board closing issues label",
+     "working group issue board workflow labels closed status",
+     "closing issues on working group boards label handbook"
+    ],
+    "passage": "When work on an issue is complete and it should be closed, add the closing label that the working group uses on its board, then close the issue. The board moves issues with that label into the done column, so the label signals that the issue is ready to close.",
+    "picks": [
+     1,
+     12,
+     10,
+     0
+    ]
+   },
+   "d3-025": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "frontend Vue migration working group ownership handoff",
+     "transferring working group responsibilities to a new directly responsible individual",
+     "Vue 3 upgrade project owner and DRI handover"
+    ],
+    "passage": "A working group is a time-bound group that drives a cross-functional effort, such as a frontend framework migration, and it lists a directly responsible individual (DRI) who owns the outcome. When ownership of a working group or project changes, the outgoing owner hands off the work and the handbook page, issues, and open decisions are updated to name the new DRI. If the group is dissolved or the effort is handed off, the working group page records the change and the date it took effect.",
+    "picks": [
+     1,
+     5,
+     3,
+     15,
+     2,
+     4,
+     10,
+     16,
+     8,
+     9
+    ]
+   },
+   "d3-026": {
+    "asked": 3,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "self-service purchasing migration customer login prerequisites",
+     "customers.gitlab.com SSO account linking before self-service purchase",
+     "why self-service purchasing cutover is delayed billing portal",
+     "customer authentication requirements for subscription purchasing platform"
+    ],
+    "passage": "The switch to the new self-service purchasing system cannot happen until customer accounts are ready on the new login flow. Existing customers must be able to sign in and have their accounts linked to their subscriptions, and this login and account-linking work has to be finished and tested before any purchasing traffic moves over. Until those fixes are complete, the cutover stays on hold so that customers do not lose access to their subscriptions or get duplicate accounts.",
+    "picks": [
+     1,
+     7,
+     2,
+     22,
+     0
+    ]
+   },
+   "d3-027": {
+    "asked": 7,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 3,
+    "queries": [
+     "customer bug severity priority labels triage",
+     "issue label definitions severity and priority levels",
+     "bug triage urgency impact labels for customer-reported issues"
+    ],
+    "passage": "Bugs are triaged with two labels: a severity label that describes how bad the problem is for the customer (impact on functionality, data, and workarounds) and a priority label that describes how urgently it needs to be fixed. Engineering managers and product managers should apply one severity label and one priority label to every customer-reported bug when they flag it. If the customer is blocked or the issue affects many users or data, use the highest applicable severity and priority, and check the label definitions before filing.",
+    "picks": [
+     1,
+     0,
+     2,
+     15
+    ]
+   },
+   "d3-028": {
+    "asked": 3,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "enterprise market leadership DRI and investment case approval",
+     "who owns enterprise market leadership strategy and sign-off",
+     "investment case approvals responsible individual directly responsible individual"
+    ],
+    "passage": "The enterprise market leadership effort is led by a directly responsible individual (DRI) who sets its priorities and drives execution across teams. Investment cases for this effort are reviewed and approved by the executive sponsor named for the initiative, with final sign-off recorded in the decision log.",
+    "picks": [
+     0,
+     1
+    ]
+   },
+   "d3-029": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "employee resource group executive sponsor first meeting length",
+     "ERG executive sponsor onboarding meeting agenda",
+     "employee resource groups leaders sponsor relationship guidance"
+    ],
+    "passage": "Employee resource group leads should plan an initial meeting with their newly assigned executive sponsor that is long enough to set goals, agree on how often they will meet, and clarify what support the sponsor will give. A first meeting of about 60 minutes is typical, with time left for questions about expectations, budget, and communication. Leads should follow up in writing with the agreed next steps.",
+    "picks": [
+     1,
+     3,
+     2,
+     0,
+     5,
+     10,
+     12
+    ]
+   },
+   "d3-030": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "neurodivergent affirming therapist referral request",
+     "find therapist specializing in autism ADHD neurodivergence",
+     "employee assistance program mental health provider search"
+    ],
+    "passage": "Employees can ask for a therapist or mental health provider with a specific specialization, such as neurodivergence, by emailing the People Group or their People Business Partner. Include the type of support you need and any preferences for location, time zone, or telehealth, and the People Group will help identify providers who fit those needs. Requests are handled confidentially and at no cost to the team member.",
+    "picks": [
+     0,
+     26,
+     5,
+     7,
+     18
+    ]
+   },
+   "d3-031": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "pre-read materials distribution before meetings",
+     "meeting preparation pre-work send to attendees timing",
+     "agenda and pre-reading guidelines for meeting attendees"
+    ],
+    "passage": "Pre-reading and pre-work for a meeting should be shared with attendees ahead of time so everyone can prepare. Send the materials in advance of the meeting, giving attendees enough time to read them before the discussion. Check the handbook's meeting guidelines for the specific lead time expected.",
+    "picks": [
+     0,
+     14,
+     12,
+     2,
+     10,
+     1,
+     5,
+     11,
+     16,
+     3
+    ]
+   },
+   "d3-032": {
+    "asked": 2,
+    "expanded": 16,
+    "pool": 16,
+    "judged": 1,
+    "queries": [
+     "incident management severity customer-impacting production outage",
+     "prioritizing bug fixes against delivery milestones",
+     "escalation process when production breaks for customers"
+    ],
+    "passage": "Customer-impacting production failures take priority over feature delivery targets. Teams should classify the incident by severity, escalate it to the on-call or incident response process, and keep the fix in scope until customers can use the product again. Milestone and delivery goals are adjusted to account for the incident rather than being protected at the expense of a broken workflow.",
+    "picks": [
+     15,
+     12,
+     25,
+     7
+    ]
+   },
+   "d3-033": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "automotive software requirements working group exit criteria",
+     "car software requirements group graduation criteria customer deployments",
+     "solution blueprints deployed at customers working group exit"
+    ],
+    "passage": "The automotive software requirements working group is complete when its solution blueprints are deployed at the customer count set in the group's exit criteria. The exit criteria state the minimum number of customers that must be running the blueprints in production. Progress against this target is tracked by the group and reviewed before the group is closed.",
+    "picks": [
+     0,
+     6,
+     17
+    ]
+   },
+   "d3-034": {
+    "asked": 23,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "frontend long-term direction working group updates",
+     "biweekly progress updates working group handbook page",
+     "frontend strategy working group meeting notes and async updates"
+    ],
+    "passage": "The frontend long-term direction working group shares a progress update every two weeks. Updates are posted asynchronously on the group's project page and linked from its handbook page, along with the agenda, meeting notes, and issue board. Anyone can follow the updates and comment on the linked issues.",
+    "picks": [
+     7,
+     6,
+     4,
+     12,
+     10
+    ]
+   },
+   "d3-035": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "live-updating features working group meeting recordings",
+     "group meeting recordings handbook where to watch",
+     "live updates feature team sync recorded videos"
+    ],
+    "passage": "Recordings of working group and team meetings are published in the handbook for those who could not attend. Recordings for the group working on live-updating features are linked from that group's project page, along with agendas and meeting notes. If a recording is missing, check the group's issue or epic for the link.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-036": {
+    "asked": 4,
+    "expanded": 15,
+    "pool": 15,
+    "judged": 1,
+    "queries": [
+     "leadership meetup travel reimbursement transit",
+     "company-sponsored local travel expenses policy commuting to events",
+     "expenses ground transportation public transit rideshare reimbursement handbook"
+    ],
+    "passage": "Ground transportation such as public transit, rideshare, and taxis is reimbursable when it is needed for company business, including attending an in-person event such as a meetup. Keep receipts and submit them through the expense reporting process, and check the expenses section of the handbook for per-trip limits and what counts as local travel versus commuting, which is generally not covered.",
+    "picks": [
+     14,
+     23,
+     0,
+     29,
+     8,
+     7,
+     2
+    ]
+   },
+   "d3-037": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "remote onboarding timeline duration first weeks",
+     "onboarding schedule before team-specific training begins",
+     "new team member onboarding plan remote GitLab handbook"
+    ],
+    "passage": "Remote onboarding is structured as a set of company-wide onboarding issues and tasks that each new team member works through, typically over the first several weeks. Team-specific training begins only after the general onboarding checklist is complete, and your manager will confirm the start date for that training in your onboarding issue. Timing can vary by role and team, so check your onboarding issue or ask your manager for the exact schedule.",
+    "picks": [
+     0,
+     1,
+     15,
+     22,
+     8,
+     29
+    ]
+   },
+   "d3-038": {
+    "asked": 7,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "executive sponsor international expansion revenue new countries",
+     "international revenue expansion working group sponsor",
+     "new market entry countries revenue team executive owner"
+    ],
+    "passage": "The international revenue expansion group, which works on growing revenue into new countries, is overseen by an executive sponsor who sets priorities and removes blockers for the team. The sponsor's name and role are listed on the group's page in the handbook. Questions about the group's scope or membership should go to the sponsor or the group's directly responsible individual.",
+    "picks": [
+     2,
+     10,
+     0,
+     3,
+     13,
+     19
+    ]
+   },
+   "d3-039": {
+    "asked": 2,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 2,
+    "queries": [
+     "career program live sessions missed attend recordings async",
+     "career program eligibility working hours time zone training",
+     "career development program learning schedule self-paced recordings"
+    ],
+    "passage": "Live training sessions are recorded and posted for team members who cannot attend because of their working hours. Team members in any time zone can join the career program and complete the same material on their own schedule. Ask your manager or the program coordinator to confirm how to get access to the recordings and any async assignments.",
+    "picks": [
+     0,
+     1,
+     8,
+     16
+    ]
+   },
+   "d3-040": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "inclusion quiz passing score certificate",
+     "diversity and inclusion training certification requirements",
+     "inclusion badge completion LinkedIn certificate sharing"
+    ],
+    "passage": "Team members who complete the inclusion quiz with a passing score receive a certificate of completion. The passing score and the number of attempts allowed are set by the people group team and listed in the training section of the handbook. Certificates may be shared on professional profiles such as LinkedIn once the quiz is passed.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-041": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab Admin Area section ownership list",
+     "Admin Area sections owners stage group DRI",
+     "Admin Area section with no owner unassigned responsibility"
+    ],
+    "passage": "The Admin Area sections are listed with their assigned owners on the handbook page for Admin Area ownership. Each section names a responsible group or DRI, and that list is the place to check who owns a given section. If a section has no owner, raise it with the Product or Engineering leadership for the relevant stage, or open an issue in the handbook project so the section can be assigned.",
+    "picks": [
+     0,
+     3,
+     8
+    ]
+   },
+   "d3-042": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "community contributors working group executive sponsor",
+     "growing wider community contributions working group charter",
+     "executive sponsor and job title for working groups"
+    ],
+    "passage": "Each working group in the handbook lists an executive sponsor and a team member lead, with the sponsor's job title shown next to their name. The working group focused on growing the number of wider community contributors names its executive sponsor in its charter and on its handbook page. Check that page for the sponsor's current role title.",
+    "picks": [
+     1,
+     8
+    ]
+   },
+   "d3-043": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "database sharding decision long-term scaling rationale",
+     "why database split was dropped scaling approach",
+     "engineering decision record database partitioning scalability"
+    ],
+    "passage": "The group evaluating database sharding for long-term scaling stopped pursuing that approach. The decision record notes the reasons for the change, and the team chose a different scaling path going forward.",
+    "picks": [
+     0,
+     4,
+     7,
+     11,
+     9,
+     12,
+     29
+    ]
+   },
+   "d3-044": {
+    "asked": 1,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "non-GAAP operating profit first achieved history",
+     "company financial results profitability milestone non-GAAP operating income",
+     "when the company became profitable on a non-GAAP basis"
+    ],
+    "passage": "The company's financial reporting section describes its profitability history, including when it first reported positive non-GAAP operating income. Non-GAAP measures exclude items such as stock-based compensation and are reconciled to the closest GAAP measure in the company's quarterly results. The handbook's finance pages list the quarter in which this milestone was first reached.",
+    "picks": [
+     3
+    ]
+   },
+   "d3-045": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "team member engagement and company revenue research",
+     "remote work transition engagement handbook",
+     "Aon Hewitt engagement revenue findings",
+     "how team engagement relates to business results"
+    ],
+    "passage": "The handbook does not cite Aon Hewitt research or give a revenue figure tied to a 5% rise in team member engagement. Engagement is measured through team surveys and feedback, and changes to how the company works, including remote work, are discussed in the communication and how-we-work sections. For questions about outside research, check with People Ops or the relevant team lead.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-046": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "resource group pod budget allocation and billing",
+     "how pods in a resource group are charged",
+     "resource group cost sharing and pod-level spend"
+    ],
+    "passage": "Pods inside a resource group do not get a separate budget of their own; they draw on the budget and spending limit set for the resource group as a whole. Costs incurred by pods are billed to the resource group's account, and the group's owner is responsible for tracking and approving that spend. If a pod needs more funding, the request goes to the resource group owner rather than being paid for directly by the pod.",
+    "picks": [
+     0,
+     1,
+     22,
+     14,
+     3,
+     8
+    ]
+   },
+   "d3-047": {
+    "asked": 7,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "remote work self-management assessment interview",
+     "working remotely for the first time candidate evaluation",
+     "time management and self-discipline in remote roles"
+    ],
+    "passage": "Remote work requires strong self-direction, so we assess candidates' ability to plan and prioritize without daily supervision. Interviewers ask for concrete examples of how the candidate has structured their own time, set goals, and followed through on work with limited oversight. Candidates who have not worked remotely are evaluated on their asynchronous communication habits, their approach to managing distractions, and their ability to ask for help when blocked.",
+    "picks": [
+     1,
+     2,
+     18,
+     7,
+     29,
+     0
+    ]
+   },
+   "d3-048": {
+    "asked": 1,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 3,
+    "queries": [
+     "issue status labels blocked task handbook",
+     "how to label blocked work items cross-team",
+     "status labels for issues and projects in progress blocked done"
+    ],
+    "passage": "Use a single status label on each issue to show where it stands. Apply Blocked when work cannot move forward because it is waiting on another person, team, or decision, and name the blocker in the issue comments. Other common status labels include In Progress, In Review, and Done, and only one status label should be set at a time.",
+    "picks": [
+     7,
+     0,
+     2,
+     5,
+     1,
+     3,
+     4,
+     16,
+     10,
+     19
+    ]
+   },
+   "d3-049": {
+    "asked": 17,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "executive sponsor customer migration to GitLab.com",
+     "customer migration project from self-managed git hosting",
+     "executive stakeholder for professional services migration project"
+    ],
+    "passage": "Customer migration projects that move a customer from another git hosting service to GitLab.com are assigned an executive sponsor, who is the accountable executive stakeholder for the project. The executive sponsor oversees scope, timeline, and escalations, and works with the project's Directly Responsible Individual and customer success team. The handbook page for the project or the account lists the current executive sponsor by role and name.",
+    "picks": [
+     3,
+     0,
+     2,
+     6,
+     19
+    ]
+   },
+   "d3-050": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "Rails unused Git references cleanup",
+     "pruning stale Git refs after dependency removal",
+     "Git references garbage collection handbook engineering"
+    ],
+    "passage": "Once no code or process depends on an extra Git reference, the team must remove it so it does not pile up. Stale references should be pruned and cleaned up, and the cleanup should be part of the same change that stops using them. Leftover references are reviewed and deleted rather than left in place.",
+    "picks": [
+     1,
+     3,
+     0
+    ]
+   },
+   "d3-051": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab UI component library Vue 3 compatibility migration",
+     "Vue compat build migration component library requirements",
+     "Pajamas design system Vue 3 mode support roadmap"
+    ],
+    "passage": "The GitLab UI component library is expected to move its components toward full Vue 3 mode compatibility as part of the Vue compat migration. Teams that own shared components should plan that work alongside the migration so that the Vue compat build can be turned off once their dependencies are ready.",
+    "picks": [
+     0,
+     3,
+     10,
+     1,
+     8
+    ]
+   },
+   "d3-052": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "leadership council diversity and inclusion time commitment per month",
+     "diversity inclusion leadership council member term length",
+     "team member participation expectations inclusion council hours"
+    ],
+    "passage": "Members of the leadership council on diversity and inclusion are expected to contribute a set number of hours per month to council work, such as meetings, sponsorship, and initiative planning. Appointments to the council run for a defined term, and members are expected to serve for the full term unless they step down through the process described in the handbook. Time commitment and term length are set by the council charter and may be updated by the people group.",
+    "picks": [
+     0,
+     1
+    ]
+   },
+   "d3-053": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "company values emoji placement handbook page",
+     "guiding principles icon emoji how to add",
+     "baseline excellence expectation values description format"
+    ],
+    "passage": "Each value in the company's guiding principles has a single emoji that identifies it, and the emoji is placed at the start of the value's heading in the values page. The baseline excellence expectation is listed as a separate expectation rather than a numbered value, so it does not have its own emoji. Changes to the emoji or the list of values follow the handbook's standard merge request and review process.",
+    "picks": [
+     0,
+     18
+    ]
+   },
+   "d3-054": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "database read replica lag and stale reads",
+     "when queries may run on a replica",
+     "routing rarely changing data reads to replicas"
+    ],
+    "passage": "Read replicas receive changes from the primary database with a short delay, so a query can return data that is slightly out of date. Queries that need the latest committed value, such as anything right after a write or any check that must be exact, must stay on the primary. Queries for rarely changing data can be sent to a replica once the query is reviewed for tolerance to replication lag and marked as replica-safe.",
+    "picks": [
+     0,
+     2,
+     6,
+     1
+    ]
+   },
+   "d3-055": {
+    "asked": 17,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 1,
+    "queries": [
+     "women's mentorship program meeting frequency and duration",
+     "mentee mentor meeting cadence and session length",
+     "women mentorship program expectations time commitment"
+    ],
+    "passage": "Mentoring pairs in the women's mentorship program meet on a regular cadence agreed between the mentor and mentee at the start of the program. Each meeting is typically scheduled for about 30 to 60 minutes, and the pair sets their own rhythm, such as every two to four weeks. Mentees should confirm the exact frequency and length with their mentor and program coordinator.",
+    "picks": [
+     7,
+     1,
+     0,
+     8,
+     13
+    ]
+   },
+   "d3-056": {
+    "asked": 5,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "decision to keep browser-based feature tests over JavaScript framework",
+     "why feature test framework migration was abandoned engineering handbook",
+     "end-to-end testing tool evaluation rejected Capybara Selenium JavaScript alternative"
+    ],
+    "passage": "The team evaluated replacing the current browser-based feature test setup with a JavaScript-based testing framework. After review, the team decided to stop the migration and keep the existing browser-based feature tests, weighing the cost of rewriting the test suite against the benefits. The decision and its rationale are recorded in the engineering testing guidelines.",
+    "picks": [
+     1,
+     2,
+     5,
+     0,
+     3
+    ]
+   },
+   "d3-057": {
+    "asked": 1,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 2,
+    "queries": [
+     "social time coworkers informal connection remote team",
+     "virtual coffee chats and team bonding time expectations",
+     "handbook guidance on non-work time with colleagues"
+    ],
+    "passage": "Team members are not required to spend any set amount of time each week on social calls with colleagues. Informal coffee chats and virtual get-togethers are optional and voluntary, and they should never be treated as a work obligation or measured as part of performance. Building relationships happens naturally through asynchronous communication, team calls, and any optional social channels you choose to join.",
+    "picks": [
+     7,
+     5,
+     13,
+     17,
+     1,
+     2,
+     12,
+     29,
+     0,
+     4
+    ]
+   },
+   "d3-058": {
+    "asked": 5,
+    "expanded": 12,
+    "pool": 12,
+    "judged": 1,
+    "queries": [
+     "supplier portal signup time after invitation",
+     "vendor onboarding supplier portal registration process",
+     "how long supplier invitation account setup takes"
+    ],
+    "passage": "Suppliers and vendors invited to the supplier portal receive an emailed invitation to create an account. Completing signup and vendor onboarding through the portal typically takes a few business days, depending on how quickly the required company and tax information is submitted. Contact the GitLab procurement or accounts payable team if the invitation has expired or the process is taking longer than expected.",
+    "picks": [
+     11,
+     3,
+     1,
+     8,
+     0,
+     14,
+     13
+    ]
+   },
+   "d3-059": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "foreign withholding tax deduction from customer payments",
+     "withholding tax gross-up international invoices payment",
+     "customer short-pays invoice for foreign tax withheld"
+    ],
+    "passage": "Customers may not reduce an invoiced amount by foreign withholding tax unless the contract says so. Where a customer is required by law to withhold tax on a payment to us, the handbook's finance guidance expects the customer to pay the full invoice amount or to agree a gross-up in writing before the deal closes. Any withholding that is taken must be documented with a tax receipt or certificate and routed to Finance for review.",
+    "picks": [
+     0,
+     9,
+     18,
+     5,
+     1,
+     4,
+     22,
+     23,
+     2,
+     16
+    ]
+   },
+   "d3-060": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "disclosure committee meeting quarterly report review before filing",
+     "quarterly report drafts disclosure committee schedule days before filing date",
+     "SEC periodic report filing timeline disclosure committee review"
+    ],
+    "passage": "The disclosure committee meets to review draft quarterly reports before filing. The meeting is held a set number of days before the filing deadline so that drafts can be finalized, reviewed, and approved in time for the filing date.",
+    "picks": [
+     0,
+     1,
+     2,
+     8
+    ]
+   },
+   "d3-061": {
+    "asked": 5,
+    "expanded": 15,
+    "pool": 15,
+    "judged": 1,
+    "queries": [
+     "Slack display name for contractors and external users",
+     "Naming convention for contractor Slack accounts",
+     "Temporary accounts and contractor identification in Slack"
+    ],
+    "passage": "Contractors and other non-team-member accounts must be identifiable in Slack. Add the label \"Contractor\" or \"External\" to the display name, followed by the contractor's name, so team members can tell at a glance that the account is not staff. Temporary accounts should be deactivated when the engagement ends.",
+    "picks": [
+     14
+    ]
+   },
+   "d3-062": {
+    "asked": 22,
+    "expanded": 21,
+    "pool": 21,
+    "judged": 1,
+    "queries": [
+     "responsiveness expectations for messages and Slack replies",
+     "out of office coverage and delegation during absence",
+     "communicating with executives response time and escalation"
+    ],
+    "passage": "Team members are expected to respond to direct messages within one business day, and leaders may take longer when they are in meetings or focused work. When someone is out of office, they should set an out-of-office message that names a backup contact and the expected return date, and urgent requests should go to that backup or the manager rather than waiting for the absent person.",
+    "picks": [
+     20
+    ]
+   },
+   "d3-063": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "uncollectible invoice write-off approval quarter end",
+     "bad debt write-off process finance approval issue deadline",
+     "accounts receivable write off quarterly close timeline"
+    ],
+    "passage": "Uncollectible invoices are written off once per quarter as part of the quarter-end close. The finance team must open the write-off approval issue before a set number of days ahead of quarter end so approvers have time to review and sign off. Invoices not approved in time roll over to the next quarter's write-off cycle.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-064": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 2,
+    "queries": [
+     "mentorship program meeting frequency and duration",
+     "mentor mentee check-in cadence handbook",
+     "onboarding mentor pairing expectations and session length"
+    ],
+    "passage": "Mentors and mentees are expected to meet on a regular cadence, typically every two weeks, with each session lasting about 30 to 60 minutes. The mentee owns scheduling and comes prepared with topics, questions, and progress updates. Adjust the cadence and length with your mentor as your goals and workload change.",
+    "picks": [
+     2,
+     0,
+     4,
+     3,
+     1,
+     24,
+     13,
+     5,
+     7,
+     6
+    ]
+   },
+   "d3-065": {
+    "asked": 8,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "supplier invoice payment terms default net days",
+     "accounts payable standard payment terms vendors",
+     "when we pay vendor invoices after receipt"
+    ],
+    "passage": "Unless a different payment term is negotiated in the contract or purchase order, supplier invoices are paid under our standard payment terms, measured in net days from the invoice date or receipt date. Accounts Payable schedules payment within that window, and any exception must be documented and approved before the contract is signed.",
+    "picks": [
+     3,
+     0,
+     1
+    ]
+   },
+   "d3-066": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 2,
+    "queries": [
+     "withholding tax gross-up customer request policy",
+     "customer asks company to pay withholding tax on subscription",
+     "tax withholding responsibility international customers handbook"
+    ],
+    "passage": "Customers are responsible for any withholding tax their own country requires on payments to us, and we do not gross up or absorb withholding tax on subscriptions. The customer should pay the invoiced amount and, where a tax treaty or certificate applies, provide the relevant tax forms so the withholding can be reduced at source. Escalate any request for an exception to Finance or Tax before agreeing to anything.",
+    "picks": [
+     1,
+     0,
+     7,
+     6,
+     11,
+     24,
+     4,
+     2,
+     5,
+     12
+    ]
+   },
+   "d3-067": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "database migrations adding new columns nullable default values",
+     "GitLab database guidelines add column without downtime",
+     "JiHu-only feature migration schema changes nullability"
+    ],
+    "passage": "When adding a new column to an existing table, the column must be nullable or have a default value that does not require rewriting the table, so the migration can run without downtime. Columns added to large tables should not use NOT NULL without a safe default, and any backfill of existing rows must run in a separate, batched step. For features available only in JiHu, the same migration rules apply, and the column must be added in a way that works for all GitLab instances that share the schema.",
+    "picks": [
+     0,
+     3,
+     2,
+     1,
+     12,
+     4
+    ]
+   },
+   "d3-068": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "mentoring pairing finance team meeting cadence",
+     "mentoring program session frequency and duration",
+     "pairing sessions mentor mentee schedule finance"
+    ],
+    "passage": "Mentoring pairings are set up between a mentor and a mentee, and the pair decides how often they meet. Most pairings meet every two weeks for about 30 minutes per session, and the exact cadence can be adjusted by mutual agreement. Finance team members who join a pairing should confirm the schedule with their mentor at the start.",
+    "picks": [
+     0,
+     28,
+     4,
+     2,
+     9,
+     1
+    ]
+   },
+   "d3-069": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "coding interview scheduling candidate GitLab username required",
+     "technical interview booking prerequisites recruiting handbook",
+     "candidate information needed before scheduling coding assessment"
+    ],
+    "passage": "A coding interview is not scheduled until the candidate has provided their GitLab username. Recruiting coordinators should hold the booking and follow up with the candidate to collect the username first. Scheduling without it is not permitted, because the interview setup depends on that account.",
+    "picks": [
+     0,
+     1,
+     14,
+     4
+    ]
+   },
+   "d3-070": {
+    "asked": 3,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "interview question design structured interviews job-relevant skills",
+     "interviewing candidates technical assessment guidance for interview panels",
+     "avoid trick questions and trivia in candidate interviews"
+    ],
+    "passage": "Interview questions should test skills the role needs, and each panel member should ask questions from an agreed set that is mapped to those skills. Knowledge checks are fine when they reflect real work in the role, but avoid trick questions, obscure trivia, and questions designed to catch the candidate out. Interviewers should score answers against the same rubric and give the candidate a fair chance to show what they can do.",
+    "picks": [
+     1,
+     29,
+     9,
+     19,
+     4,
+     0
+    ]
+   },
+   "d3-071": {
+    "asked": 3,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "interview coding exercise submission deadline before call",
+     "take-home assignment review timing before technical interview",
+     "candidate prepare coding challenge review hours before interview"
+    ],
+    "passage": "Candidates should finish reviewing the take-home code exercise well before the interview call so they can discuss it confidently. The recommended lead time is at least 24 hours before the scheduled call, and candidates should confirm the exact timing with their recruiter. Reviewers may be asked to walk through design choices, trade-offs, and possible improvements during the call.",
+    "picks": [
+     0,
+     15,
+     1
+    ]
+   },
+   "d3-072": {
+    "asked": 11,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "manager support resources handbook new managers",
+     "managing through organizational change and team stress",
+     "leadership coaching and manager guidance during reorganization"
+    ],
+    "passage": "New managers are encouraged to reach out to their own manager first, who can help think through team challenges and priorities. For support during periods of change, managers can also work with People Business Partners and the People Group, and can use leadership coaching resources available to them. Managers should plan next steps with their manager and keep team members informed as decisions are made.",
+    "picks": [
+     3,
+     2,
+     5,
+     6,
+     0,
+     27,
+     13,
+     24,
+     14,
+     4
+    ]
+   },
+   "d3-073": {
+    "asked": 2,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "psychological safety survey results handling and access",
+     "speaking up survey team results sharing guidelines",
+     "employee engagement survey results who sees data"
+    ],
+    "passage": "Survey results on psychological safety and speaking up are reviewed first by the People team and the manager's leadership chain only, not by the individual team. Results are shared with the team only in aggregate, with groups too small to protect anonymity suppressed, and each team member's responses are never attributed to them. Teams discuss the summary together and agree on follow-up actions, with the People team available to help plan the conversation.",
+    "picks": [
+     2,
+     11,
+     18
+    ]
+   },
+   "d3-074": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "conflict resolution between employees escalation process",
+     "manager escalating unresolved interpersonal conflict HR support",
+     "mediation and people group help with coworker disputes"
+    ],
+    "passage": "If two team members cannot resolve a conflict themselves, the manager should bring in the People Group (People Business Partner or People Ops) to help find a resolution. The manager may involve the People Group early, and can ask for mediation or facilitated conversations where the parties agree to them. Anyone who is concerned about harassment, discrimination, or a serious misconduct issue should report it through the formal reporting channels rather than waiting for an informal resolution.",
+    "picks": [
+     0,
+     1,
+     13,
+     29,
+     12,
+     7,
+     2,
+     22
+    ]
+   },
+   "d3-075": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "one-on-one meetings manager direct report frequency",
+     "handbook 1-1 cadence synchronous meetings minimum per month",
+     "manager and team member one-on-one meeting expectations",
+     "live versus async one-on-one meeting requirements"
+    ],
+    "passage": "Managers and their direct reports hold regular, synchronous one-on-one meetings on a recurring schedule, set by the team member and manager together. The minimum number of live one-on-ones per month is defined in the one-on-one section of the handbook. Asynchronous check-ins, shared documents, and written updates do not replace these live meetings.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-076": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "online strengths assessment time to complete",
+     "strengths assessment estimated duration minutes",
+     "team strengths assessment how long it takes"
+    ],
+    "passage": "The online strengths assessment is expected to take about 30 to 45 minutes to complete. Team members should set aside uninterrupted time in one sitting, since the assessment must be finished by the team's deadline. If you have questions about the assessment or need accommodations, contact your manager or the People Operations team.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-077": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "invention disclosure process for team members",
+     "reporting patentable ideas to legal and patent review",
+     "intellectual property assignment and inventions policy",
+     "submitting a potential invention before determining novelty"
+    ],
+    "passage": "Team members who believe they have an idea that may be patentable should report it through the invention disclosure process so the Legal team can review it. You do not need to confirm that an idea is novel before reporting it; the review team determines patentability and whether to pursue protection. Disclose the invention as early as possible, and keep related work in company systems, since the intellectual property assignment terms in your employment agreement apply to inventions made during your work.",
+    "picks": [
+     0,
+     2,
+     8,
+     4,
+     1
+    ]
+   },
+   "d3-078": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "leadership development course manager completion target fiscal year",
+     "manager leadership training completion goal percentage handbook",
+     "people management development program managers completing next fiscal year OKR"
+    ],
+    "passage": "The company's goal is for a specified percentage of people managers to complete the leadership development course by the end of next fiscal year. Completion is tracked as part of the people management enablement goals, and managers who have not yet finished are expected to schedule the course with their manager and People Group. Check the current People Group OKRs or the leadership development page for the exact target figure.",
+    "picks": [
+     0,
+     1,
+     20,
+     8
+    ]
+   },
+   "d3-079": {
+    "asked": null,
+    "expanded": null,
+    "pool": null,
+    "judged": null,
+    "queries": [
+     "conference giveaway prize winner eligibility release form deadline",
+     "sweepstakes prize claim sign return release days",
+     "event contest winner notification forms signing timeline"
+    ],
+    "passage": "Winners of conference giveaways and prize drawings must sign and return the eligibility and release forms by the deadline stated in the winner notification email. Forms that are not returned by that date may result in the prize being forfeited and awarded to an alternate winner. Questions about the timeline should be directed to the event or marketing contact listed in the notification.",
+    "picks": [
+     2,
+     0,
+     1,
+     3,
+     7,
+     6,
+     4
+    ]
+   },
+   "d3-080": {
+    "asked": 2,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 4,
+    "queries": [
+     "software subscription auto-renewal notice period cancellation deadline",
+     "SaaS contract renewal opt-out notice days before end date",
+     "vendor subscription non-renewal finance procurement policy"
+    ],
+    "passage": "Software subscriptions that renew automatically must be reviewed before the renewal date. To stop an auto-renewing subscription, notify the vendor and the finance or procurement team within the notice period stated in the contract, which is typically 30 days before the subscription end date.",
+    "picks": [
+     6,
+     4,
+     2,
+     5,
+     0,
+     1,
+     3,
+     12,
+     7
+    ]
+   },
+   "d3-081": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "confidential information disclosure policy social media",
+     "what to do if you shared confidential company information",
+     "public posts about company information incident reporting"
+    ],
+    "passage": "If you believe you have shared confidential or non-public company information, tell your manager and the People Operations or Security team right away, even if you are not sure it was a problem. Remove or edit the post as soon as you can, but do not delete it without first noting what was shared, so the team can assess the impact. Prompt reporting is expected, and the company will focus on containing the exposure rather than blaming the person who made the mistake.",
+    "picks": [
+     0,
+     6,
+     4,
+     19,
+     5,
+     7,
+     1,
+     2,
+     18,
+     9
+    ]
+   },
+   "d3-082": {
+    "asked": 7,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 5,
+    "queries": [
+     "beta testing agreement limitation of liability cap",
+     "customer beta feature damages indemnification terms",
+     "pre-release feature testing agreement liability exposure"
+    ],
+    "passage": "Under the beta testing agreement, a customer's use of a beta feature is provided as is, without warranty. GitLab's total liability for all claims arising from beta testing is limited to the cap stated in the testing agreement, and that cap applies in place of any other damages. Customers should review the agreement's limitation of liability and indemnification sections before enrolling in a beta program.",
+    "picks": [
+     1,
+     2,
+     0,
+     7,
+     5,
+     6,
+     3,
+     8,
+     4,
+     11
+    ]
+   },
+   "d3-083": {
+    "asked": 9,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 5,
+    "queries": [
+     "cancel software subscription before auto-renewal notice period",
+     "subscription renewal notice days before expiration",
+     "non-renewal of annual software subscription policy",
+     "how to opt out of subscription auto renew"
+    ],
+    "passage": "Software subscriptions renew automatically at the end of each term unless the subscription is cancelled or non-renewal is requested before the renewal date. To avoid renewal for another term, the subscriber must notify the vendor or the responsible team within the notice period stated in the subscription terms or order form. Requests received after the notice deadline may not prevent renewal, so subscribers should check their contract for the exact number of days before expiration.",
+    "picks": [
+     6,
+     5,
+     4,
+     1,
+     2,
+     0,
+     9,
+     18
+    ]
+   },
+   "d3-084": {
+    "asked": 6,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 2,
+    "queries": [
+     "GitLab license tiers planning only premium features billing",
+     "seat usage overage charges unlicensed features",
+     "license assignment without signed order form billing"
+    ],
+    "passage": "Seats are billed according to the license tier assigned to each user. A user with a planning-only license who uses features included in a higher tier is considered to be using paid features without a matching license, and the account may be charged for the difference at the applicable rate. Charges for this kind of usage can apply even if no new order form or contract has been signed, so the license tier of each team member should be checked before premium features are used.",
+    "picks": [
+     3,
+     4,
+     15,
+     9,
+     2,
+     18,
+     7
+    ]
+   },
+   "d3-085": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "account reinstatement after suspension or ban",
+     "appeals process for banned or suspended accounts",
+     "conditions for restoring access to a blocked account"
+    ],
+    "passage": "An account that has been suspended or banned may be reinstated only if the person submits an appeal through the designated process and the appeal is reviewed by the responsible team. Reinstatement generally requires that the underlying violation be resolved, corrected, or shown to have been an error, and that the person agree to comply with the applicable policies going forward. The reviewing team makes the final decision and notifies the person of the outcome.",
+    "picks": [
+     0,
+     1,
+     5,
+     24,
+     22,
+     9
+    ]
+   },
+   "d3-086": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "free software seats nonprofits annual cap",
+     "nonprofit donation program software licenses per year limit",
+     "in-kind software grants for nonprofit organizations eligibility and limits"
+    ],
+    "passage": "The company offers free software seats to qualifying nonprofit organizations through its nonprofit program. Each nonprofit may receive a set number of seats per year, and the company may limit the total number of seats it donates in a given year. Requests are reviewed against the program's eligibility criteria and the annual allocation.",
+    "picks": [
+     0,
+     1,
+     2,
+     9,
+     11
+    ]
+   },
+   "d3-087": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "minimum age requirement account users under 13",
+     "age verification underage accounts policy handbook",
+     "what happens if user is under age of 13"
+    ],
+    "passage": "Company accounts and services are intended for people who meet the minimum age requirement. If the company learns that a user is under 13, it may restrict or suspend the account and remove associated personal information in line with applicable child privacy laws. Employees who believe a user may be underage should report it to the relevant team so it can be reviewed.",
+    "picks": [
+     0,
+     2,
+     7,
+     4
+    ]
+   },
+   "d3-088": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "usage ping air-gapped instance default setting",
+     "service ping offline GitLab self-managed disable",
+     "usage data collection air-gapped installations"
+    ],
+    "passage": "Service Ping is the usage data collection feature for self-managed GitLab instances. It is enabled by default unless an administrator turns it off, and it sends usage data to GitLab. An air-gapped instance that has no outbound internet access cannot send this data, so nothing is transmitted from it until the instance can reach GitLab, or the administrator has set up a manual or offline method for sharing usage data.",
+    "picks": [
+     0,
+     20,
+     5,
+     15,
+     24
+    ]
+   },
+   "d3-089": {
+    "asked": 5,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 2,
+    "queries": [
+     "software subscription auto-renewal cancellation notice period",
+     "cancel subscription before renewal date handbook policy",
+     "vendor contract renewal notice finance procurement"
+    ],
+    "passage": "Software and vendor subscriptions renew automatically at the end of each term unless they are cancelled. To prevent renewal, the subscription owner must give written notice to Finance or Procurement before the notice deadline, which is set in the vendor agreement and is typically at least 30 days before the term ends.",
+    "picks": [
+     6,
+     5,
+     3,
+     4,
+     1,
+     0,
+     14,
+     23,
+     26,
+     11
+    ]
+   },
+   "d3-090": {
+    "asked": 2,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 5,
+    "queries": [
+     "prize notification claim deadline days to respond",
+     "conference booth drawing winner accept prize within days",
+     "sweepstakes winner notification response period acceptance deadline"
+    ],
+    "passage": "Prize winners must reply and accept their prize within the response period stated in the winner notification email, which is typically a set number of days from the date the notice was sent. If no reply is received by that deadline, the prize may be forfeited and awarded to an alternate winner. Check the notification email or the official contest rules for the exact number of days and the required method of acceptance.",
+    "picks": [
+     2,
+     0,
+     9,
+     7,
+     1,
+     3,
+     24,
+     4
+    ]
+   },
+   "d3-091": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "minimum contrast ratio text color accessibility training course",
+     "WCAG 2.1 text contrast requirements readability",
+     "color contrast guidelines course content accessible design"
+    ],
+    "passage": "Text in training courses must meet a minimum contrast ratio against its background so it is easy to read. Normal-size text should have a contrast ratio of at least 4.5:1, and large text should have at least 3:1, following WCAG AA guidance. Check contrast with a tool before publishing any course material.",
+    "picks": [
+     0,
+     5,
+     1,
+     8,
+     4,
+     2
+    ]
+   },
+   "d3-092": {
+    "asked": 5,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "subscription auto-renewal notice period cancellation",
+     "how to cancel subscription before renewal date",
+     "software subscription renewal terms notice days"
+    ],
+    "passage": "Subscriptions to tools and vendors renew automatically at the end of each term unless the subscription is cancelled or non-renewal is requested before the renewal date. The notice period required to stop automatic renewal is set out in the vendor's subscription terms or order form, and the owner should confirm it with the finance or procurement team before the deadline.",
+    "picks": [
+     3,
+     4,
+     2,
+     1,
+     7,
+     0,
+     21,
+     16,
+     12,
+     23
+    ]
+   },
+   "d3-093": {
+    "asked": 3,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "reporting retaliation by manager alternative channels",
+     "report retaliation skip manager escalation policy",
+     "speak up concerns HR ethics compliance reporting options"
+    ],
+    "passage": "If your manager is involved in the concern, you do not need to go through them. You can raise a complaint of retaliation with People Operations (HR), with another manager or leader you trust, or through the company's ethics or speak-up reporting channel, and you may report anonymously where the process allows it. The company prohibits retaliation against anyone who raises a concern in good faith.",
+    "picks": [
+     2,
+     15,
+     12,
+     5,
+     17,
+     19,
+     1,
+     4,
+     27,
+     18
+    ]
+   },
+   "d3-094": {
+    "asked": 3,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 6,
+    "queries": [
+     "AI generated output usage rights terms of service",
+     "using company AI tool output to train or build models",
+     "restrictions on developing competing products with AI services"
+    ],
+    "passage": "Output generated by the company's AI features may be used by customers for their own purposes, but customers may not use the services or their outputs to develop a competing model or product. Terms prohibit using output to train machine learning models that compete with the company's offerings. Employees should check with Legal before using any AI-generated code or output in a project outside their assigned work.",
+    "picks": [
+     4,
+     0,
+     21,
+     3,
+     1,
+     2,
+     8,
+     27,
+     10,
+     9
+    ]
+   },
+   "d3-095": {
+    "asked": 1,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "contact employment legal team preparation checklist",
+     "how to request employment legal advice handbook",
+     "employment legal team when to reach out what to prepare"
+    ],
+    "passage": "Before contacting the employment legal team, gather the relevant facts, dates, and documents, and write a short summary of the question you need answered. Check the handbook and any existing policies first, since many questions are already covered there. Then submit your request through the channel the handbook lists for legal questions, and include enough context for the team to triage it.",
+    "picks": [
+     3,
+     0,
+     12,
+     2,
+     4,
+     16
+    ]
+   },
+   "d3-096": {
+    "asked": 8,
+    "expanded": 40,
+    "pool": 40,
+    "judged": 40,
+    "queries": [
+     "beta features liability cap limitation of liability",
+     "pre-release early access features damages maximum amount",
+     "GitLab beta program terms total liability exceed fees paid"
+    ],
+    "passage": "Beta and early-access features are provided as is, without warranty. GitLab's total liability for any claim arising from a beta feature is limited to the amount the customer paid for the relevant product or service in the twelve months before the claim, and is capped at zero if the feature is free. Liability for indirect, incidental, or consequential damages is excluded.",
+    "picks": []
+   },
+   "d3-097": {
+    "asked": 3,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "gift and meal dollar limit per event federal employees",
+     "gifts from outside sources limit $20 federal ethics rules",
+     "meal and gift value cap for executive branch employees"
+    ],
+    "passage": "Under the federal gift rules, an executive branch employee may accept a gift from an outside source worth no more than $20 per occasion, with a total of no more than $50 from any one source in a calendar year. Meals offered as part of an event are treated under the same gift limits, so the value of a meal provided to an employee at a single event should not exceed the per-occasion gift limit unless an exception applies. Employees should check with their agency ethics official before accepting any gift or meal above these amounts.",
+    "picks": [
+     0,
+     4,
+     7,
+     8
+    ]
+   },
+   "d3-098": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "legal team conference attendance budget request lead time",
+     "legal department professional development funds conference approval process",
+     "how often legal staff can request conference funding"
+    ],
+    "passage": "Legal team members who want to attend a conference paid for from legal team funds must submit a request at least 30 days before the event start date, with the conference name, dates, cost, and business justification. Requests are limited to a set number of conferences per team member per fiscal year, so check the current limit with your manager before submitting another request.",
+    "picks": [
+     0,
+     8,
+     25
+    ]
+   },
+   "d3-099": {
+    "asked": 1,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "sweepstakes and giveaway prize value limits",
+     "promotions contests prize total state registration bonding",
+     "contests giveaways legal review requirements prize value"
+    ],
+    "passage": "Any giveaway, contest, or sweepstakes run by the company must be reviewed by Legal before launch, including the total retail value of all prizes. Some states require registration or a surety bond for promotions above a set prize value, and those thresholds vary by state. Contact Legal to confirm the applicable limit before setting prize amounts.",
+    "picks": [
+     4,
+     1,
+     0,
+     3,
+     6
+    ]
+   },
+   "d3-100": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "manager coaching team member stuck on starting a project",
+     "guiding team members through problem solving instead of directing",
+     "coaching approach for managers asking questions before giving answers",
+     "new manager supporting individual contributor who is blocked on kickoff"
+    ],
+    "passage": "Managers coach rather than direct. When a team member is stuck on how to start, ask them what they have already considered, which options they see, and what they would try first, then help them test those ideas. Share your own approach only after they have offered theirs, and present it as one option among several.",
+    "picks": [
+     0,
+     19,
+     12,
+     26
+    ]
+   },
+   "d3-101": {
+    "asked": 1,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "onboarding buddy responsibilities new hire first week check-ins",
+     "buddy program new team member check-in cadence first weeks",
+     "onboarding buddy meeting schedule first 30 days new hire"
+    ],
+    "passage": "The onboarding buddy supports a new team member through their first weeks by scheduling regular check-in calls, typically at least one short call in each of the first days of the first week, with more informal touchpoints as needed. The buddy should confirm the new hire's onboarding checklist, access, and questions are on track, and adjust the schedule based on the new hire's needs.",
+    "picks": [
+     1,
+     6,
+     4,
+     14
+    ]
+   },
+   "d3-102": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "career growth without promotion expectations",
+     "individual contributor career path handbook",
+     "career development learning and growth at GitLab"
+    ],
+    "passage": "Career growth at GitLab does not require moving into management or seeking a promotion. Team members are encouraged to develop skills, take on new work, and grow within their current role, and growth in skills and impact is recognized without a title change. Team members who prefer an individual contributor path can pursue advancement along that track, and managers should support development goals that the team member chooses.",
+    "picks": [
+     0,
+     1,
+     4,
+     7,
+     13,
+     27,
+     2,
+     6,
+     10
+    ]
+   },
+   "d3-103": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "data warehouse access request approval process",
+     "requesting access to employee data systems approvals",
+     "people data access sensitive data approver handbook"
+    ],
+    "passage": "Access to employee data in the data warehouse requires a written access request that is approved before any access is granted. The request is reviewed by the data owner for the dataset, and sensitive people data needs sign-off from the people team and the manager of the requester. Access is granted only for the scope approved, and it is reviewed and removed when it is no longer needed.",
+    "picks": [
+     0,
+     2,
+     5,
+     9,
+     23
+    ]
+   },
+   "d3-104": {
+    "asked": 1,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "emergency travel expense reimbursement policy",
+     "natural disaster evacuation transportation costs company paid",
+     "personal safety emergency situations team member guidance",
+     "rideshare taxi expenses during emergencies expense policy"
+    ],
+    "passage": "If you are in an emergency, such as a natural disaster or evacuation, your personal safety comes first. Contact local emergency services and tell your manager as soon as you can. Reasonable transportation costs incurred to reach safety during an emergency may be eligible for reimbursement under the expense policy, so keep receipts and submit them with a short note explaining the situation.",
+    "picks": [
+     2,
+     24,
+     17,
+     6,
+     8,
+     0,
+     5
+    ]
+   },
+   "d3-105": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "PTO average calculation prorated for partial reporting period",
+     "time off usage adjusted for new hires and leavers",
+     "average PTO days per team member calculation method"
+    ],
+    "passage": "Time off usage is reported as an average number of days per team member over the reporting period. For team members who did not work the full reporting period, such as new hires, leavers, or people on leave of absence, the PTO days taken are prorated by the share of the period they were employed, so the average reflects an equivalent full-period rate. Team members who were not employed for any part of the period are excluded from the average.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-106": {
+    "asked": 24,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 1,
+    "queries": [
+     "request a new HR dashboard or report from analytics",
+     "analytics team request form people data reports",
+     "how to request people analytics dashboard data request"
+    ],
+    "passage": "To request a new dashboard or report built from people data, submit a data request through the analytics team's request process, which is linked from the People Operations and analytics pages of the handbook. Include the business question, the HR data fields needed, the intended audience, and how often the report should refresh, so the analytics team can scope and prioritize it. Requests for sensitive employee-level data are reviewed against the company's data access and privacy guidelines before work begins.",
+    "picks": [
+     5,
+     9,
+     20,
+     17,
+     25
+    ]
+   },
+   "d3-107": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "mentorship meeting frequency and session length",
+     "mentor mentee meeting cadence guidelines",
+     "how often mentoring sessions should occur duration"
+    ],
+    "passage": "Mentoring pairs typically meet every two to four weeks, with each session lasting about 30 to 60 minutes. Mentors and mentees should agree on a regular cadence and session length at the start, and adjust them as goals and availability change.",
+    "picks": [
+     0,
+     3,
+     9,
+     5,
+     2,
+     4,
+     26,
+     1,
+     6,
+     11
+    ]
+   },
+   "d3-108": {
+    "asked": 3,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "time off notice period manager business days",
+     "how far in advance to request time off",
+     "PTO request approval process and notice requirements",
+     "extended absence trip notify manager handbook"
+    ],
+    "passage": "Team members should give their manager advance notice of planned time off, and the handbook sets the minimum notice in business days based on the length of the absence. For a multi-day absence, notify your manager as soon as the trip is planned and record the dates in the time off tracker so coverage can be arranged.",
+    "picks": [
+     0,
+     4,
+     2,
+     8,
+     1,
+     9,
+     16
+    ]
+   },
+   "d3-109": {
+    "asked": 1,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "home office equipment stipend reimbursement eligibility",
+     "equipment purchases before start date new hire expenses",
+     "ergonomic furniture chair reimbursement policy"
+    ],
+    "passage": "New team members may use their equipment budget for home office items such as an ergonomic chair, desk, and monitor. Purchases made before the start date are generally eligible for reimbursement if they fall within the stated budget and are submitted through the expense process with receipts once the employee's first day has begun. Check the current amount and submission deadline in the equipment policy before buying.",
+    "picks": [
+     4,
+     0,
+     1,
+     6,
+     10,
+     2,
+     27,
+     12,
+     16,
+     14
+    ]
+   },
+   "d3-110": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "promotion case writing impact measurable results",
+     "career development promotion criteria impact examples",
+     "describing contributions in promotion packet quantified outcomes",
+     "how to write impact statements for promotion"
+    ],
+    "passage": "A promotion case should describe the impact of your work with specific, measurable outcomes rather than general adjectives. State what changed, the measured result, and the scope of your contribution, such as who was affected and how many. Avoid words like significantly or greatly unless a number or comparison backs them up.",
+    "picks": [
+     0,
+     4,
+     1,
+     3
+    ]
+   },
+   "d3-111": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "program manager roles shared project ownership handbook",
+     "project ownership when multiple teams collaborate single project",
+     "directly responsible individual DRI cross-functional project lead"
+    ],
+    "passage": "When two or more program managers from different teams work on the same project, one of them is designated as the directly responsible individual (DRI) and is in charge of running the project from start to finish. The other program manager supports the work from their own team, and the two agree on the division of responsibilities in writing. Questions about scope, timeline, and final decisions go to the DRI.",
+    "picks": [
+     0,
+     10,
+     2,
+     1,
+     11
+    ]
+   },
+   "d3-112": {
+    "asked": 14,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 4,
+    "queries": [
+     "HR team response time for employee inquiries",
+     "contacting People Operations confidential workplace concern response time",
+     "how to raise a private issue with HR and expected turnaround"
+    ],
+    "passage": "Employees can contact the People Operations team by email about private workplace concerns. The team aims to acknowledge each message within a set number of business days, and sensitive matters are handled confidentially with follow-up scheduled as the case requires.",
+    "picks": [
+     18,
+     8,
+     2,
+     6,
+     13,
+     19
+    ]
+   },
+   "d3-113": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "notifications do not disturb while away on vacation",
+     "Slack notifications pause or snooze on mobile",
+     "Gmail vacation responder and mobile notification settings"
+    ],
+    "passage": "Use Do Not Disturb or Snooze on your phone so Slack and Gmail stop sending alerts while you are away. In Slack, set a Snooze or pause notifications for the length of your time off, and set a status such as away or on vacation so colleagues know when to expect a reply. In Gmail, turn on the vacation responder to tell senders you are out, and turn off mobile notifications for the Gmail app until you return.",
+    "picks": [
+     0,
+     2,
+     3,
+     5,
+     4,
+     22,
+     1,
+     6,
+     20
+    ]
+   },
+   "d3-114": {
+    "asked": 33,
+    "expanded": 21,
+    "pool": 21,
+    "judged": 2,
+    "queries": [
+     "remote employee home office stipend internet heating electricity France",
+     "monthly utility allowance internet energy costs remote work France",
+     "home internet and electricity reimbursement minimum remote team members"
+    ],
+    "passage": "Remote employees based in France receive a monthly home office allowance that covers home internet, heating and electricity costs. The allowance amount and any minimum threshold are set by the company's France-specific benefits policy, and employees should confirm the current figures with People Operations before relying on them.",
+    "picks": [
+     0,
+     20,
+     14,
+     1,
+     3
+    ]
+   },
+   "d3-115": {
+    "asked": 1,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "sexual harassment complaint filing deadline time limit",
+     "reporting harassment timeline statute of limitations extension",
+     "harassment complaint window good cause waiver late filing"
+    ],
+    "passage": "Employees may file a sexual harassment complaint within a limited period after the incident, and that period is set by the policy and applicable law. The filing window can be extended in certain circumstances, such as where the employee was prevented from filing in time or where good cause exists. Employees with questions about a specific incident should contact People Operations so the timeline can be reviewed for their situation.",
+    "picks": [
+     2,
+     24,
+     5,
+     0,
+     4,
+     25
+    ]
+   },
+   "d3-116": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "developer laptop hardware specs IDE memory allocation",
+     "JetBrains IDE heap size large monorepo setup",
+     "engineering workstation requirements for GitLab development environment"
+    ],
+    "passage": "Team members who work on the GitLab codebase should give their JetBrains IDE enough heap memory to index a large repository without slowing down. For the main GitLab project, the handbook suggests allocating several gigabytes of maximum heap in the IDE's custom VM options file, and raising it further if indexing or code search stalls. Keep some memory free for the operating system and the other tools you run, and check the current developer environment guidance before changing the defaults.",
+    "picks": [
+     0,
+     3,
+     5,
+     9,
+     2
+    ]
+   },
+   "d3-117": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "PyCharm license request process employees",
+     "software access request IT approval workplace tools",
+     "JetBrains IDE licensing policy company laptops"
+    ],
+    "passage": "Employees must request access before installing or using licensed software such as PyCharm. Submit an access request through the IT ticketing system, and wait for manager and IT approval before the license is assigned. Unapproved software may not be installed on company devices.",
+    "picks": [
+     0,
+     23,
+     9,
+     12,
+     1
+    ]
+   },
+   "d3-118": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "usage limits long conversations context length tips",
+     "reducing token usage in long chats",
+     "Claude plan usage limits settings and new chat best practices"
+    ],
+    "passage": "Long conversations consume more usage because each new message is processed along with the full prior chat history, so usage climbs as a thread grows. To reduce usage, start a new chat when a topic changes, keep prompts short and specific, and avoid attaching large files when only part of them is needed. Check your current plan's usage limits and any model or feature settings in your account, since choosing a lighter model for simple tasks can stretch your allowance further.",
+    "picks": [
+     0,
+     4,
+     27,
+     9,
+     8
+    ]
+   },
+   "d3-119": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "time off request advance notice notice period vacation",
+     "how far in advance to request paid time off leave",
+     "vacation request lead time approval process Brazil employees"
+    ],
+    "passage": "Employees should submit time off requests for vacation as early as possible, and in advance of the planned dates so the manager can review them. Requests for extended time off need to be made with advance notice and approved by the manager before the time is taken. Employees based in Brazil follow the same time off request process, with any local legal requirements applied on top of the company policy.",
+    "picks": [
+     0,
+     4,
+     2,
+     3,
+     14,
+     28
+    ]
+   },
+   "d3-120": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "default medical plan enrollment if employee does not elect coverage",
+     "auto-enrollment default health plan benefits no election made",
+     "benefits enrollment missed deadline default coverage contribution"
+    ],
+    "passage": "If an employee does not pick a medical plan during benefits enrollment, they are enrolled in the default plan. The monthly employee contribution for that default plan is deducted from pay, and the amount depends on the plan and coverage tier listed in the current benefits guide. Employees can change their elections during the next open enrollment period or after a qualifying life event.",
+    "picks": [
+     0,
+     4
+    ]
+   },
+   "d3-121": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "total rewards statement direct reports manager access",
+     "view team member equity compensation Workday",
+     "manager Workday total rewards statement location",
+     "stock options equity grants team view handbook"
+    ],
+    "passage": "Managers can view the total rewards statement of their direct reports in Workday. Open the team member's profile, then select the Total Rewards tab, which shows base pay, variable pay, benefits, and equity grants. Equity details for direct reports are visible only to their manager and People Operations, and managers should not share them outside that access.",
+    "picks": [
+     0,
+     1,
+     2,
+     5,
+     17
+    ]
+   },
+   "d3-122": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "Netherlands employees health insurance collective plan cancellation deadline",
+     "Dutch basic health insurance switching to company collective contract",
+     "Zorgverzekering Netherlands employee benefits enrollment and cancelling existing policy"
+    ],
+    "passage": "Employees in the Netherlands who move to the company's collective health insurance plan must cancel their current Dutch basic health insurance policy before the new coverage starts. The cancellation must be submitted by the deadline set in the Netherlands benefits guide, and enrollment in the collective plan must be completed within the enrollment window stated there. Contact People Operations if you are unsure of either date.",
+    "picks": [
+     0
+    ]
+   },
+   "d3-123": {
+    "asked": 9,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "who to contact for pay benefits stock options questions",
+     "total rewards compensation equity questions contact",
+     "payroll benefits equity administration support team handbook"
+    ],
+    "passage": "For questions about pay, benefits, or stock options (equity), contact the People Operations team, which handles total rewards, payroll, benefits, and equity administration. Use the People Ops support channel or submit a request through the internal People Ops help process, and your questions will be routed to the right specialist. For questions about your own equity grant details, your People Ops contact or the equity administration provider listed in your onboarding documents can confirm your grant status.",
+    "picks": [
+     1,
+     24,
+     7,
+     25,
+     19,
+     29,
+     8,
+     9
+    ]
+   }
+  }
+ }
+}

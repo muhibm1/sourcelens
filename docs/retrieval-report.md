@@ -7,6 +7,12 @@ checkout; the raw JSON of each run is beside this file.
 
 ## The plain version
 
+Update, 2026-11-09 (v0.3.0). The gap described below is now closed by deep retrieval (round
+five): a model rewrites the question into the handbook's words before the search and reads the
+pooled passages after it. The right passage is in the top five for 23 of 24 held-out questions
+(0.958, from 0.542) and 43 of 46 asker-language questions (0.935, from 0.500), at about 12
+seconds a question. The rest of this section is the v0.1.0 picture, kept as it was written.
+
 Retrieval is the step where a question is turned into the handful of passages a model will read.
 If the passage that holds the answer is not among them, the answer will be wrong or made up,
 whatever the model does afterwards. So the first thing to know about any question-answering
@@ -510,6 +516,82 @@ more at recall@10 (the depth the model now reads) on every set, for half again t
 time, so it is an option (`--rerank-k 30`), not the default. The prior was chosen on these
 three sets, so the next held-out score is its real test.
 
+## Round five: deep retrieval, the model widens the search and judges the pool
+
+Date: 2026-11-09. Raw: `deep-dev.json`, `deep-dev2.json`, `deep-dev3.json`, `deep-multi.json`,
+and the three `deep-dev2-*` variants. Command: `sourcelens eval-deep --gold <set> --via cli`.
+
+The plain version. Round three showed the misses are vocabulary: the asker says "card slip", the
+handbook says "receipt", and no local model bridges that reliably. Round four showed the second
+loss is ordering: the right passage is in the pool of twenty but not in the top five. Deep
+retrieval adds one model call for each problem and leaves everything else in place.
+
+1. **Expand** (`claude-haiku-5-5`): the question becomes three short searches in the handbook's
+   words plus a two or three sentence passage written the way the handbook would state the
+   answer (a "hypothetical passage"; the dense arm matches it against real passages).
+2. **Pool** (code, local): the question as asked and each of the four searches run through the
+   same BM25 and dense arms, 20 each; reciprocal rank fusion merges all ten lists; the top 30
+   are the pool.
+3. **Judge** (`claude-sonnet-5-5`): the model reads the 30 pooled passages, each with its page
+   and heading and cut to 1,500 characters, and returns the numbers of the passages that state
+   what the question asks, best first. Its picks go to the top in its order; every other
+   pooled passage follows in the fused order.
+
+The model cannot add a passage the local search did not return, never sees a gold set, and
+never decides what counts as correct: scoring is the same anchor match as every other run.
+
+| recall@5 (coverage@5 for multi) | v0.3 default before this round | asked only | expanded pool | judged |
+| --- | --- | --- | --- | --- |
+| dev, page's words (46) | 0.826 | 0.804 | 0.717 | **0.957** |
+| dev2, asker's words (46) | 0.500 | 0.348 | 0.652 | **0.935** |
+| dev3, model-drafted (123) | 0.870 | 0.789 | 0.837 | **0.959** |
+| multi, two passages (15) | 0.70 | 0.533 | 0.633 | **0.967** |
+
+What moved it, all measured on dev2 only and then checked on the other three sets:
+
+- The expansion lifts the pool, not the top. recall@20 on dev2 goes from 0.630 to 0.870, and
+  only two questions are missing from the pool entirely (they were eleven). The fused order of
+  the bigger pool is no better at the top (recall@5 0.652), which is why the judge exists.
+- The judge does the ordering. With Haiku as judge reading 700 characters a passage, dev2
+  recall@5 was 0.804 (0.783 and 0.804 for pools of 30 and 40). Reading 1,500 characters took it
+  to 0.891: three of the misses had the answer past the cut. Sonnet as judge, same 1,500
+  characters, took it to 0.935, and recall@1 from 0.652 to 0.739.
+- The cross-encoder before the judge did not help measurably (0.804 with it, 0.783 to 0.804
+  without, Haiku judge) and costs about five seconds a question, so it is off by default
+  (`--cross-encode` restores it). It was not re-measured under the Sonnet judge.
+
+What is still missed on dev2: two answers never reach the pool, both on the anti-harassment
+page (the search finds the same advice on other pages, which the gold set does not count), and
+one answer sits in the pool but the judge prefers a passage on the same topic. dev3 was drafted
+by `claude-sonnet-5-5`, the same model that now judges, so its 0.959 may flatter the judge; dev2
+(written by a person) is the set to trust, and it agrees.
+
+Cost and time. Two model calls a question, through the `claude` command line on a subscription,
+so no API credit is spent; on the Messages API it would be about 9,000 input tokens a question,
+nearly all of it the judge reading the pool. Latency is about 12 seconds a question run one at a
+time (five fresh questions: 9.5 to 13.5 s), against 4.8 s for the local reranker, nearly all of
+it the two calls; four questions in parallel bring the amortized cost to about 3 s each. That
+is acceptable for a support agent drafting a reply, not for search-as-you-type.
+
+## Held-out split, scored once for v0.3.0
+
+Raw: `deep-heldout-v0.3.0.json`. Version v0.3.0 is commit `95e55f5` (deep retrieval with the
+defaults above), frozen before the split was run, and scored once.
+
+| stage | recall@1 | recall@3 | recall@5 | recall@20 |
+| --- | --- | --- | --- | --- |
+| v0.2.0 reranked (for comparison) | | | 0.542 | 0.833 |
+| asked only (fused, no reranker) | 0.292 | 0.458 | 0.583 | 0.833 |
+| expanded pool | 0.458 | 0.667 | 0.708 | 0.958 |
+| **judged (v0.3.0)** | **0.708** | **0.917** | **0.958** | 0.958 |
+
+The right passage is in the top five for 23 of 24 held-out questions (0.958, from 0.542), and in
+first place for 17. The one miss (`h-04`) is a search miss: its passage ranks 96th after
+expansion and never reaches the pool, so no judge could place it. The held-out number sits at
+the dev numbers (0.935 to 0.959) rather than below them, which is what a change chosen on dev
+and not fitted to it should look like. Answers have not been re-run on top of this retrieval;
+that is the next measurement.
+
 ## What the gold set is, and what it is not
 
 Fifty-one questions written by one person in one sitting against pages he had just read. That
@@ -547,3 +629,7 @@ and is pinned by hash once it exists.
    123 questions could, and this was the only rule at the same cost never worse on any of the
    three. Its gain is
    small and the held-out split has not seen it.
+7. Deep retrieval (v0.3.0) is the route that clears the bar: a model expands the question into
+   the handbook's words before the local search and judges the pooled passages after it.
+   recall@5 0.935 on the asker's words and 0.958 on held-out, at about 12 seconds and two model
+   calls a question. The local path stays the fast route and the fallback.

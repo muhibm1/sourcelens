@@ -1,0 +1,645 @@
+{
+ "gold": "gold/heldout.jsonl",
+ "gold_sha256": "ad130c0da6966fa4fce5ed5d9e516dd8c04392d41223e294a9046846e4da3e88",
+ "frozen": "v0.3.0",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "arm_k": 20,
+ "pool_k": 30,
+ "judge_chars": 1500,
+ "expand": true,
+ "judge": true,
+ "judge_model": "claude-sonnet-5-5",
+ "cross_encode": false,
+ "index": "index",
+ "strategy": "heading+",
+ "summary": {
+  "questions": 24,
+  "traps": 4,
+  "stages": {
+   "asked": {
+    "recall@1": 0.2917,
+    "coverage@1": 0.2917,
+    "recall@3": 0.4583,
+    "coverage@3": 0.4583,
+    "recall@5": 0.5833,
+    "coverage@5": 0.5833,
+    "recall@10": 0.7917,
+    "coverage@10": 0.7708,
+    "recall@20": 0.8333,
+    "coverage@20": 0.8125,
+    "mrr@10": 0.4124,
+    "missed": [
+     "h-04",
+     "h-06",
+     "h-16"
+    ]
+   },
+   "expanded": {
+    "recall@1": 0.4583,
+    "coverage@1": 0.4583,
+    "recall@3": 0.6667,
+    "coverage@3": 0.6458,
+    "recall@5": 0.7083,
+    "coverage@5": 0.6875,
+    "recall@10": 0.8333,
+    "coverage@10": 0.8333,
+    "recall@20": 0.9583,
+    "coverage@20": 0.9583,
+    "mrr@10": 0.575,
+    "missed": []
+   },
+   "pool": {
+    "recall@1": 0.4583,
+    "coverage@1": 0.4583,
+    "recall@3": 0.6667,
+    "coverage@3": 0.6458,
+    "recall@5": 0.7083,
+    "coverage@5": 0.6875,
+    "recall@10": 0.8333,
+    "coverage@10": 0.8333,
+    "recall@20": 0.9583,
+    "coverage@20": 0.9583,
+    "mrr@10": 0.575,
+    "missed": []
+   },
+   "judged": {
+    "recall@1": 0.7083,
+    "coverage@1": 0.7083,
+    "recall@3": 0.9167,
+    "coverage@3": 0.8958,
+    "recall@5": 0.9583,
+    "coverage@5": 0.9583,
+    "recall@10": 0.9583,
+    "coverage@10": 0.9583,
+    "recall@20": 0.9583,
+    "coverage@20": 0.9583,
+    "mrr@10": 0.816,
+    "missed": []
+   }
+  },
+  "by_kind@5": {
+   "asked": {
+    "lookup": {
+     "n": 22,
+     "hit": 14,
+     "recall@5": 0.6364
+    },
+    "temporal": {
+     "n": 1,
+     "hit": 0,
+     "recall@5": 0.0
+    },
+    "multi": {
+     "n": 1,
+     "hit": 0,
+     "recall@5": 0.0
+    }
+   },
+   "expanded": {
+    "lookup": {
+     "n": 22,
+     "hit": 16,
+     "recall@5": 0.7273
+    },
+    "temporal": {
+     "n": 1,
+     "hit": 0,
+     "recall@5": 0.0
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    }
+   },
+   "pool": {
+    "lookup": {
+     "n": 22,
+     "hit": 16,
+     "recall@5": 0.7273
+    },
+    "temporal": {
+     "n": 1,
+     "hit": 0,
+     "recall@5": 0.0
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    }
+   },
+   "judged": {
+    "lookup": {
+     "n": 22,
+     "hit": 22,
+     "recall@5": 1.0
+    },
+    "temporal": {
+     "n": 1,
+     "hit": 0,
+     "recall@5": 0.0
+    },
+    "multi": {
+     "n": 1,
+     "hit": 1,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "latency_ms": {
+   "p50": 3119.2,
+   "p95": 3119.2,
+   "by_stage_p50": {
+    "expand": 1508.0,
+    "local": 320.3,
+    "judge": 1278.5
+   }
+  },
+  "per_question": {
+   "h-01": {
+    "asked": 3,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "parental leave duration for birth parents",
+     "parental leave eligibility and entitlement weeks after birth",
+     "parental leave expiration and deadline to take leave"
+    ],
+    "passage": "Team members who are new parents are eligible for paid parental leave following the birth or adoption of a child, with the leave duration and pay set out in the parental leave policy. The leave must be taken within a defined period after the child's birth or placement, and any unused leave after that window expires. Team members should confirm the exact entitlement and deadline with their People Group partner before scheduling their leave.",
+    "picks": [
+     1,
+     7,
+     21,
+     0,
+     27
+    ]
+   },
+   "h-02": {
+    "asked": 9,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 4,
+    "queries": [
+     "parental leave adoption eligibility",
+     "parental leave birth and adoption policy",
+     "new parent leave for adoptive and foster parents"
+    ],
+    "passage": "Parental leave applies to new parents regardless of how the child joins the family, so it covers both birth and adoption. Adoptive and foster parents are eligible for the same parental leave as birth parents, and the leave period starts on the date the child is placed with the employee. Check the parental leave section of the time off policy for the exact length and any conditions that apply.",
+    "picks": [
+     1,
+     0,
+     4,
+     6,
+     20,
+     9,
+     28,
+     12
+    ]
+   },
+   "h-03": {
+    "asked": 36,
+    "expanded": 18,
+    "pool": 18,
+    "judged": 1,
+    "queries": [
+     "learning and development certification reimbursement policy",
+     "professional certification exam fees team members",
+     "education budget courses and certifications benefit",
+     "professional development stipend training courses handbook",
+     "manager approval for certification costs reimbursement"
+    ],
+    "passage": "Team members may request support for job-related certifications and training courses through the learning and development budget. Eligible costs, such as certification exam fees and course fees, can be reimbursed when the certification relates to the team member's current role or development plan. Manager approval is required before enrolling, and the handbook's expense process applies to submitting the request and receipts.",
+    "picks": [
+     17,
+     0,
+     3,
+     23,
+     18,
+     12,
+     5,
+     20,
+     9,
+     15
+    ]
+   },
+   "h-04": {
+    "asked": null,
+    "expanded": 96,
+    "pool": 96,
+    "judged": 96,
+    "queries": [
+     "course reimbursement request process handbook",
+     "professional development learning and development expense reimbursement",
+     "how to submit training or course expense reimbursement request"
+    ],
+    "passage": "Employees can request reimbursement for approved courses and training through the expense reimbursement process. Submit the request in the company's expense tool with the course receipt and proof of completion, and get manager approval before enrolling where the policy requires it. Because issues are no longer used, the handbook directs requests to the expense or learning and development channel listed on the Expenses and Learning and Development pages.",
+    "picks": [
+     3,
+     0,
+     2,
+     6,
+     4,
+     1,
+     28,
+     9,
+     27,
+     10
+    ]
+   },
+   "h-05": {
+    "asked": 9,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "life insurance coverage employees outside country where no company plan",
+     "international employee benefits life insurance eligibility by country",
+     "company paid life and disability insurance country availability"
+    ],
+    "passage": "Life insurance is offered through the company only in countries where a company-sponsored plan is available. Where no company plan exists for your country, you are not covered by a company life insurance policy, and you should arrange any personal life insurance yourself or through a local provider. Your People Group contact can confirm which benefits, if any, apply in your country of residence.",
+    "picks": [
+     0,
+     5,
+     1,
+     14,
+     11,
+     16,
+     19
+    ]
+   },
+   "h-06": {
+    "asked": null,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "interview notes scorecard submission deadline hiring",
+     "interviewer feedback timing after candidate interview",
+     "hiring process interview notes writeup within hours",
+     "recruiting interview evaluation documentation requirements"
+    ],
+    "passage": "Interviewers must record their notes and submit their interview feedback in the applicant tracking system within 24 hours of each interview, so the hiring team can review candidates while the details are fresh. Notes should be written as observations tied to the interview scorecard, and interviewers should avoid including unrelated personal information about the candidate.",
+    "picks": [
+     1
+    ]
+   },
+   "h-07": {
+    "asked": 3,
+    "expanded": 2,
+    "pool": 2,
+    "judged": 1,
+    "queries": [
+     "interview notes storage and sharing policy",
+     "hiring interview notes Google Docs recruiting handbook",
+     "candidate interview feedback where to record notes"
+    ],
+    "passage": "Interview notes should be recorded in the approved applicant tracking system so that the hiring team can access them. Interviewers may link to a document stored outside the tracking system only if the document follows the company's access and confidentiality rules for candidate information. Check the hiring section of the handbook for the current guidance on sharing candidate notes.",
+    "picks": [
+     1,
+     10,
+     0,
+     9
+    ]
+   },
+   "h-08": {
+    "asked": 1,
+    "expanded": 12,
+    "pool": 12,
+    "judged": 1,
+    "queries": [
+     "procurement contract approval thresholds by spend amount",
+     "marketing vendor contract owner and procurement review process",
+     "who approves software and services contracts over annual value"
+    ],
+    "passage": "Procurement reviews and approves vendor contracts based on their annual contract value. Marketing vendor contracts are sponsored by the requesting department, which works with the Procurement team to complete the purchase request, vendor review, and signature approvals. Contracts above the stated annual value threshold require additional approvals from the budget holder and the finance approver.",
+    "picks": [
+     11,
+     1,
+     0,
+     15,
+     10,
+     22,
+     2
+    ]
+   },
+   "h-09": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "offboarding Slack access former team members channel",
+     "last working day account deprovisioning Slack alumni",
+     "GitLab handbook offboarding former employees Slack group access"
+    ],
+    "passage": "Access to the former-employees Slack channel is granted as part of the offboarding process after the team member's last working day. Slack access is removed from the active workspace on the final day, and eligibility for the alumni or former-employees channel is confirmed by People Operations once offboarding is complete. The exact timing depends on the separation type and the offboarding checklist for that role.",
+    "picks": [
+     0,
+     1
+    ]
+   },
+   "h-10": {
+    "asked": 5,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 2,
+    "queries": [
+     "resignation notice who to send email to employer",
+     "offboarding resignation process France employees",
+     "how to resign handbook notice period resignation email"
+    ],
+    "passage": "To resign, send your resignation email to your manager and copy People Operations so the offboarding process can start. If you are employed in France, follow the local notice period and resignation requirements that apply to your contract, and confirm the steps with People Operations before you send anything. People Operations will then coordinate your offboarding tasks, including final pay and benefits details.",
+    "picks": [
+     0,
+     4,
+     1,
+     5,
+     2,
+     3
+    ]
+   },
+   "h-11": {
+    "asked": 5,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "offboarding open merge requests handover before last day",
+     "team member separation transition work in progress merge requests",
+     "offboarding checklist handover issues reassign open work"
+    ],
+    "passage": "Before your last working day, review every open merge request you own and transition it. Either finish and merge it, close it, or reassign it to a teammate who will continue the work, and record the status in your offboarding or handover issue. Tell your manager and the reviewers of each merge request so that no in-progress work is left without an owner.",
+    "picks": [
+     0,
+     6,
+     23,
+     1,
+     10
+    ]
+   },
+   "h-12": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "360 feedback results manager share timing after review cycle closes",
+     "360 review results delivery deadline managers handbook",
+     "performance feedback 360 summary manager timeline after survey closes"
+    ],
+    "passage": "Once a 360 feedback round closes, the manager shares the results with the employee within a set window, and the handbook gives the target timing for that handoff. Managers should review the summarized feedback before the conversation and use it to discuss strengths and development areas. If a manager cannot meet the timeline, they should tell the People Group so the review can be completed on schedule.",
+    "picks": []
+   },
+   "h-13": {
+    "asked": 14,
+    "expanded": 15,
+    "pool": 15,
+    "judged": 1,
+    "queries": [
+     "360 feedback role in performance review",
+     "performance review process peer feedback input",
+     "360 feedback performance evaluation handbook"
+    ],
+    "passage": "360 feedback is one input to the performance review, not the main one. The manager weighs it alongside the team member's own self-assessment, goal progress, and contributions over the review period. Feedback from peers and others is used to add context and perspective, and the manager makes the final rating.",
+    "picks": [
+     14,
+     2,
+     13,
+     6,
+     0,
+     16,
+     5,
+     12,
+     3,
+     11
+    ]
+   },
+   "h-14": {
+    "asked": 5,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 2,
+    "queries": [
+     "communication language policy colleagues speaking same language",
+     "writing in languages other than English internal communication",
+     "multilingual communication guidelines team messages and email"
+    ],
+    "passage": "Team members may communicate in any language they share, including in written messages and chat, when all participants understand it. English remains the default for company-wide and asynchronous documentation so that everyone can read it, and any decision or action item discussed in another language should also be recorded in English in the appropriate issue or handbook page.",
+    "picks": [
+     0,
+     5,
+     29,
+     23,
+     20
+    ]
+   },
+   "h-15": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "one-time passcode authenticator app recommendation",
+     "two-factor authentication TOTP app which to use",
+     "MFA authenticator app choice security keys policy"
+    ],
+    "passage": "Use an authenticator app that supports time-based one-time passwords (TOTP), such as a standard authenticator app on your phone. Store one-time codes only in an app you control, and keep recovery codes in a separate, secure place. Hardware security keys are also an accepted second factor where the company provides them.",
+    "picks": [
+     0,
+     24,
+     16,
+     7,
+     2,
+     4,
+     14,
+     19
+    ]
+   },
+   "h-16": {
+    "asked": null,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 2,
+    "queries": [
+     "acceptable use of company-issued laptop for personal use",
+     "personal use of company equipment policy",
+     "work device personal use and security expectations"
+    ],
+    "passage": "Company-issued laptops and other equipment are provided for work purposes. Limited incidental personal use is generally acceptable, provided it does not interfere with job duties, violate security or acceptable use rules, or create legal or financial risk for the company. Team members should check the handbook's equipment and acceptable use sections for specific limits.",
+    "picks": [
+     16,
+     7,
+     6,
+     9,
+     19,
+     8
+    ]
+   },
+   "h-17": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "manager of one self-directed work handbook",
+     "manager of one role expectations team members",
+     "working autonomously without a manager handbook page",
+     "what is a manager of one at GitLab"
+    ],
+    "passage": "A manager of one is a team member who runs their own work with little day-to-day direction from a manager. They set priorities, make decisions within their scope, and raise issues in the open, using the handbook and async communication to stay aligned. This is not a title or a separate track; it describes how everyone at the company is expected to work.",
+    "picks": [
+     0,
+     2,
+     10,
+     7,
+     18,
+     19
+    ]
+   },
+   "h-18": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 3,
+    "queries": [
+     "screenshots of competitor products in internal communication",
+     "using third-party product screenshots in company Slack",
+     "confidential information and external material sharing policy"
+    ],
+    "passage": "Sharing screenshots of a competitor's product in internal Slack channels is generally acceptable when it is used for research, analysis, or competitive learning. Do not share material that is confidential, behind a login, or obtained under a restricted agreement, and do not reproduce copyrighted content beyond what is needed for discussion. If you are unsure whether a screenshot can be shared, check with your manager or the legal team before posting it.",
+    "picks": [
+     1,
+     2,
+     0,
+     13,
+     3
+    ]
+   },
+   "h-19": {
+    "asked": 6,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "fraud policy definition of fraud",
+     "what counts as fraud handbook",
+     "fraudulent activity examples misrepresentation company policy"
+    ],
+    "passage": "Fraud means any intentional act of deception, misrepresentation, or concealment made to obtain an improper financial or personal gain for oneself or another person, or to cause loss to the company. Examples include falsifying expense claims, submitting false timesheets or invoices, forging signatures or documents, and misusing company funds or accounts. Suspected fraud should be reported promptly to the people or team named in the policy.",
+    "picks": [
+     0,
+     2,
+     4,
+     12,
+     10,
+     9
+    ]
+   },
+   "h-20": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "org chart reporting structure manager hierarchy",
+     "team structure who reports to whom",
+     "company directory manager reporting lines org structure"
+    ],
+    "passage": "The company org chart shows the reporting structure, including each team member's manager and the teams they belong to. Reporting lines are maintained in the company's people systems and the team pages linked from the org chart, and the chart is updated when managers or teams change. Team members can check their manager and direct reports in the org chart or in the employee directory.",
+    "picks": [
+     0
+    ]
+   },
+   "h-21": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "handbook overview total number of pages",
+     "how large the handbook is and what it covers",
+     "handbook scope, page count, and repository size"
+    ],
+    "passage": "The handbook is a public collection of web pages covering people policies, benefits, time off, expenses, finance, legal, hiring, communication, and how the company works. It is maintained as a set of Markdown pages in a single repository, and the total page count changes as pages are added, merged, or retired.",
+    "picks": [
+     0,
+     22,
+     2,
+     6
+    ]
+   },
+   "h-22": {
+    "asked": 7,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "why provide context in messages to colleagues",
+     "communication guidelines give context when asking questions",
+     "written communication context and background in requests"
+    ],
+    "passage": "Handbook guidance asks team members to include context in their messages so that readers can act without a follow-up. A message should state the goal, the background, what has been tried, and what decision or help is needed. This reduces back-and-forth, supports asynchronous work across time zones, and keeps decisions and reasoning visible to everyone, not only to those in a live conversation.",
+    "picks": [
+     2,
+     7,
+     14,
+     4,
+     28,
+     15,
+     8,
+     18,
+     3
+    ]
+   },
+   "h-23": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "ten-year vision company strategy handbook",
+     "long-term vision 10 year goal company",
+     "company vision statement mission handbook page"
+    ],
+    "passage": "The company's ten-year vision is published in the public handbook under the company vision and strategy section. It describes the long-term direction the company is working toward and the outcomes it aims to achieve over the next decade. Employees and the public can read the full vision text on the handbook page linked from the company overview.",
+    "picks": [
+     0,
+     1,
+     5,
+     16,
+     2,
+     12,
+     22
+    ]
+   },
+   "h-24": {
+    "asked": 10,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 2,
+    "queries": [
+     "parental leave policy weeks eligibility",
+     "learning and development budget annual stipend",
+     "parental leave benefits birth adoption caregiver",
+     "professional development learning budget per year team members"
+    ],
+    "passage": "Parental leave is available to team members who become a parent through birth, adoption, or foster placement, and it is paid at the company's parental leave rate for the stated number of weeks. Team members have an annual learning and development budget that they can use for courses, books, conferences, and certifications related to their role. The current yearly amount for the learning budget is listed in the benefits section of the handbook.",
+    "picks": [
+     1,
+     2,
+     5,
+     6,
+     3,
+     13,
+     0,
+     14,
+     4,
+     9
+    ]
+   }
+  }
+ }
+}

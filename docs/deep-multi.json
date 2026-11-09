@@ -1,0 +1,441 @@
+{
+ "gold": "gold/multi.jsonl",
+ "gold_sha256": "eb4fd4c4335e4e656fa1384cdfbf4901a3c297ef13a338023102a6962a19ff8a",
+ "frozen": null,
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "arm_k": 20,
+ "pool_k": 30,
+ "judge_chars": 1500,
+ "expand": true,
+ "judge": true,
+ "judge_model": "claude-sonnet-5-5",
+ "cross_encode": false,
+ "index": "index",
+ "strategy": "heading+",
+ "summary": {
+  "questions": 15,
+  "traps": 0,
+  "stages": {
+   "asked": {
+    "recall@1": 0.4,
+    "coverage@1": 0.2667,
+    "recall@3": 0.5333,
+    "coverage@3": 0.4667,
+    "recall@5": 0.6667,
+    "coverage@5": 0.5333,
+    "recall@10": 0.8667,
+    "coverage@10": 0.6667,
+    "recall@20": 0.8667,
+    "coverage@20": 0.8,
+    "mrr@10": 0.5096,
+    "missed": []
+   },
+   "expanded": {
+    "recall@1": 0.4667,
+    "coverage@1": 0.3,
+    "recall@3": 0.5333,
+    "coverage@3": 0.5,
+    "recall@5": 0.7333,
+    "coverage@5": 0.6333,
+    "recall@10": 1.0,
+    "coverage@10": 0.8333,
+    "recall@20": 1.0,
+    "coverage@20": 0.9667,
+    "mrr@10": 0.5679,
+    "missed": []
+   },
+   "pool": {
+    "recall@1": 0.4667,
+    "coverage@1": 0.3,
+    "recall@3": 0.5333,
+    "coverage@3": 0.5,
+    "recall@5": 0.7333,
+    "coverage@5": 0.6333,
+    "recall@10": 1.0,
+    "coverage@10": 0.8333,
+    "recall@20": 1.0,
+    "coverage@20": 0.9667,
+    "mrr@10": 0.5679,
+    "missed": []
+   },
+   "judged": {
+    "recall@1": 0.7333,
+    "coverage@1": 0.4667,
+    "recall@3": 1.0,
+    "coverage@3": 0.9667,
+    "recall@5": 1.0,
+    "coverage@5": 0.9667,
+    "recall@10": 1.0,
+    "coverage@10": 0.9667,
+    "recall@20": 1.0,
+    "coverage@20": 0.9667,
+    "mrr@10": 0.8667,
+    "missed": []
+   }
+  },
+  "by_kind@5": {
+   "asked": {
+    "multi": {
+     "n": 15,
+     "hit": 10,
+     "recall@5": 0.6667
+    }
+   },
+   "expanded": {
+    "multi": {
+     "n": 15,
+     "hit": 11,
+     "recall@5": 0.7333
+    }
+   },
+   "pool": {
+    "multi": {
+     "n": 15,
+     "hit": 11,
+     "recall@5": 0.7333
+    }
+   },
+   "judged": {
+    "multi": {
+     "n": 15,
+     "hit": 15,
+     "recall@5": 1.0
+    }
+   }
+  },
+  "latency_ms": {
+   "p50": 3322.4,
+   "p95": 3322.4,
+   "by_stage_p50": {
+    "expand": 1658.2,
+    "local": 323.5,
+    "judge": 1323.2
+   }
+  },
+  "per_question": {
+   "m-01": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "coworking desk membership pricing monthly fee",
+     "day pass coworking drop-in rate expense policy",
+     "office space rental cost per month employee expenses"
+    ],
+    "passage": "Employees may rent a coworking desk when it is the most practical place to work, and the monthly cost must stay within the approved budget set by the manager before signing. For occasional needs, a day pass can be purchased as a reimbursable expense, provided the receipt is attached and the purchase is recorded in the expense report. Anything beyond the approved monthly amount or any multi-month commitment requires prior approval from the manager and the finance team.",
+    "picks": [
+     1,
+     0,
+     2,
+     5
+    ]
+   },
+   "m-02": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "home office stipend amount new hire",
+     "home office reimbursement annual allowance refresh",
+     "remote work equipment and home office expense policy"
+    ],
+    "passage": "New team members receive a one-time home office stipend when they start, which covers the desk, chair, and other equipment needed to work from home. Team members may also be eligible for a recurring home office allowance in later years, paid on a set schedule under the benefits and expenses policy. Exact amounts and eligibility rules are listed on the home office section of the handbook.",
+    "picks": [
+     0,
+     10,
+     9,
+     3,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   "m-03": {
+    "asked": 3,
+    "expanded": 3,
+    "pool": 3,
+    "judged": 1,
+    "queries": [
+     "hotel lodging reimbursement nightly rate cap",
+     "booking hotel directly versus travel tool expense policy",
+     "maximum lodging cost per night travel policy"
+    ],
+    "passage": "Lodging expenses are reimbursed up to a maximum nightly rate set in the travel policy, and that cap applies to the room cost before taxes and fees. If you book a hotel yourself instead of through the company travel tool, the same nightly maximum applies, but you must submit the itemized receipt and the booking must be made in advance through the expense process.",
+    "picks": [
+     2,
+     3,
+     0,
+     5,
+     16
+    ]
+   },
+   "m-04": {
+    "asked": 1,
+    "expanded": 4,
+    "pool": 4,
+    "judged": 1,
+    "queries": [
+     "expense reimbursement books and professional development",
+     "conference ticket expense approval requirements",
+     "what expenses are reimbursable learning and development policy"
+    ],
+    "passage": "Books and learning materials that support your job can be expensed as part of the professional development budget, provided the purchase is submitted with a receipt through the expense tool. Before expensing a conference ticket, you need prior manager approval, and the conference must be pre-approved under the learning and development guidelines, with the ticket cost and business justification recorded in the expense request.",
+    "picks": [
+     3,
+     25,
+     4,
+     2,
+     13,
+     0,
+     15,
+     1,
+     5
+    ]
+   },
+   "m-05": {
+    "asked": 36,
+    "expanded": 7,
+    "pool": 7,
+    "judged": 1,
+    "queries": [
+     "learning and development budget annual limit",
+     "professional development course reimbursement approval",
+     "training and courses spend approval threshold manager",
+     "education budget per year team member expenses"
+    ],
+    "passage": "Team members have an annual learning and development budget for courses, training, and conferences. Purchases above the budget or above a set approval threshold need sign-off from the team member's manager, and larger amounts may also need approval from a higher level in the approval matrix. Submit the request before purchase and track spend through the expense process.",
+    "picks": [
+     6,
+     5,
+     2,
+     22,
+     3,
+     0,
+     16,
+     8,
+     11,
+     25
+    ]
+   },
+   "m-06": {
+    "asked": 8,
+    "expanded": 6,
+    "pool": 6,
+    "judged": 2,
+    "queries": [
+     "parental leave duration and eligibility",
+     "parental leave gradual return to work part-time",
+     "flexible work schedule after parental leave transition back"
+    ],
+    "passage": "Parental leave gives eligible team members paid time away from work after the birth, adoption, or foster placement of a child, and the length is set out in the parental leave section of the benefits and time off handbook. Team members returning from parental leave may ask to ease back in gradually, including on a part-time or reduced schedule for a period agreed with their manager. Requests for a gradual return are reviewed with the manager and People Group, and the agreed schedule is confirmed in writing before the leave ends.",
+    "picks": [
+     0,
+     7,
+     5,
+     11,
+     22,
+     1,
+     16,
+     25,
+     14,
+     13
+    ]
+   },
+   "m-07": {
+    "asked": 8,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 1,
+    "queries": [
+     "extended time off leave of absence approval policy",
+     "long leave more than four weeks manager approval notice period",
+     "time off policy taking consecutive weeks off advance notice"
+    ],
+    "passage": "Team members may take extended time off, such as a block of several consecutive weeks, under the time off policy. Requests of this length need approval from your manager, and you should give notice as early as possible, ideally several weeks or more before the leave starts, so the team can plan coverage. Check the time off policy for any additional approval steps or documentation required for leave longer than a standard vacation period.",
+    "picks": [
+     8,
+     1,
+     4,
+     7,
+     5,
+     3,
+     11,
+     6
+    ]
+   },
+   "m-08": {
+    "asked": 5,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "GitLab relocation eligibility time in home location per year",
+     "remote work relocation requirements minimum days in home country",
+     "relocating within the country after probation or tenure requirement"
+    ],
+    "passage": "Team members must spend a minimum number of days per year in their home location to remain eligible for their remote arrangement. Before relocating, a team member must have completed a set period of employment in their current location, which the handbook sets out in the relocation policy. Requests to relocate are reviewed by People Operations and must be approved before the move.",
+    "picks": [
+     0,
+     13,
+     5,
+     2,
+     9,
+     4,
+     28
+    ]
+   },
+   "m-09": {
+    "asked": 9,
+    "expanded": 5,
+    "pool": 5,
+    "judged": 2,
+    "queries": [
+     "stock options post-termination exercise period handbook",
+     "equity refresh grant eligibility tenure requirement",
+     "leaving the company what happens to vested options"
+    ],
+    "passage": "Vested stock options that you do not exercise within the post-termination exercise period expire. Refresh grants are considered for team members who have reached a minimum tenure, and the handbook's equity section describes when a team member becomes eligible for review.",
+    "picks": [
+     1,
+     11,
+     4,
+     21,
+     0,
+     3,
+     6,
+     5,
+     19,
+     2
+    ]
+   },
+   "m-10": {
+    "asked": 23,
+    "expanded": 8,
+    "pool": 8,
+    "judged": 2,
+    "queries": [
+     "promotion salary increase compensation handbook",
+     "interim manager stipend acting role bonus",
+     "career progression pay adjustment on promotion"
+    ],
+    "passage": "When an employee is promoted, their compensation is adjusted according to the compensation calculator and the promotion increase guidelines in the handbook. Employees who take on the responsibilities of a manager for an extended period while the role is vacant or the manager is out may be eligible for an interim or acting-role bonus, which is set by their manager and approved through the compensation process. Specific percentages and amounts are defined in the compensation section of the handbook.",
+    "picks": [
+     2,
+     17,
+     7,
+     4,
+     3,
+     1,
+     22,
+     5,
+     12,
+     0
+    ]
+   },
+   "m-11": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "probation period length maximum duration policy",
+     "probationary period manager notification end of probation",
+     "probation review reminder to manager before probation ends"
+    ],
+    "passage": "The probationary period for a new team member can last up to a maximum length set by the handbook's probation policy. Before the probation period ends, the People Group sends a reminder to the team member's manager so that a confirmation or decision can be made in time.",
+    "picks": [
+     1,
+     0
+    ]
+   },
+   "m-12": {
+    "asked": 4,
+    "expanded": 10,
+    "pool": 10,
+    "judged": 2,
+    "queries": [
+     "offboarding timeline when an team member leaves",
+     "employee departure communication and offboarding checklist",
+     "offboarding process steps access removal last working day"
+    ],
+    "passage": "Offboarding tasks, including access removal and account deactivation, must be completed within the timeframe set in the offboarding process for the team member's departure date. The departure should be communicated to the team and relevant stakeholders as soon as it is confirmed, following the communication guidelines for the role and the reason for leaving. The manager and People Group coordinate the checklist so that all steps are finished on or before the last working day.",
+    "picks": [
+     11,
+     9,
+     12,
+     21,
+     2,
+     4,
+     1,
+     8,
+     25,
+     22
+    ]
+   },
+   "m-13": {
+    "asked": 2,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "Dutch 30% ruling duration of benefit period",
+     "30% ruling eligibility years lived outside Netherlands requirement",
+     "expat tax regime 30 percent allowance qualifying conditions residence abroad"
+    ],
+    "passage": "The 30% ruling allows qualifying employees to receive a tax-free allowance of up to 30% of salary for a fixed period, generally 5 years, with the benefit period ending after that time. To qualify, the employee must not have been a resident of the Netherlands in the 16 years before the start of employment, which is the required period of living outside the Netherlands.",
+    "picks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "m-14": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "Netherlands work permit renewal validity period and deadline",
+     "IND residence permit processing time and decision period",
+     "highly skilled migrant permit extension Netherlands how long to decide"
+    ],
+    "passage": "A Dutch work permit or combined residence and work permit is issued for a fixed validity period set by the permit type and the employment contract. It must be renewed or extended before it expires, and the renewal application should be filed in time for the immigration service (IND) to decide before the current permit ends. The IND's decision period depends on the permit category and is stated in the application confirmation or on the IND website.",
+    "picks": [
+     0,
+     1,
+     3,
+     4
+    ]
+   },
+   "m-15": {
+    "asked": 1,
+    "expanded": 1,
+    "pool": 1,
+    "judged": 1,
+    "queries": [
+     "conference travel approved learning request flight reimbursement",
+     "learning and development request professional development travel expenses",
+     "airfare for approved conference attendance expense claim policy"
+    ],
+    "passage": "Travel costs for an approved learning request, including airfare, are claimed separately from regular business expenses. The approved learning request covers the event and its registration, and the flight is submitted through the travel and expense process with the learning request ID attached. Check the expense policy for the required receipts and the approval step before booking.",
+    "picks": [
+     0,
+     5,
+     1,
+     12,
+     28,
+     18,
+     20,
+     4,
+     19,
+     29
+    ]
+   }
+  }
+ }
+}

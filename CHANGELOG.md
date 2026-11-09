@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## v0.3.0 (2026-11-09)
+
+Held-out, scored once: recall@5 0.958 (23 of 24, from 0.542), recall@1 0.708, recall@20 0.958.
+
+- Deep retrieval (`sourcelens eval-deep`, `sourcelens/deep.py`): `claude-haiku-5-5` expands the
+  question into three handbook-style searches and a hypothetical passage, the local BM25 and
+  dense arms run each one, fusion pools the top 30, and `claude-sonnet-5-5` ranks the pool by
+  which passages state the answer. recall@5 on dev 0.826 to 0.957, dev2 (asker's words) 0.500
+  to 0.935, dev3 0.870 to 0.959; coverage@5 on two-passage questions 0.70 to 0.967. About 12
+  seconds and two model calls a question, on the subscription route (`--via cli`), recorded in
+  `replay/`.
+- The replay record is safe to write from several threads at once.
+
+The changes below landed between v0.2.0 and v0.3.0.
 
 - A stricter answer prompt, now the default (`--answer-prompt strict`; `v0.2.0` keeps the old
   one): on the asker's words, wrong-passage answers 13 to 7 and refusals 4 to 10, all on

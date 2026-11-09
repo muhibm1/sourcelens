@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 import subprocess
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -189,6 +190,7 @@ class ReplayProvider:
         self.model = inner.model if inner else self._stored_model()
         self.billed = getattr(inner, "billed", True) if inner else False
         self._cache: dict[str, dict[str, Any]] = {}
+        self._lock = threading.Lock()
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 if line.strip():
@@ -230,10 +232,11 @@ class ReplayProvider:
             "output_tokens": c.output_tokens,
             "stop_reason": c.stop_reason,
         }
-        self._cache[k] = rec
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        with self._lock:
+            self._cache[k] = rec
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return c
 
 

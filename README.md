@@ -22,38 +22,45 @@ sent to any service, and the whole evaluation reruns from a clean checkout in mi
 
 ## Results
 
-Three numbers, and the gaps between them are the finding. These are the v0.1.0 settings (fixed
-250-word windows, `bge-small`, fused and reranked); the current default (`heading+`, `bge-base`)
-scores 0.826 on the same development questions and 0.500 in a new hire's words, and a clean-box
-run on 2026-11-08 reproduced 0.826 (38 of 46). On 46 development questions, the
-passage holding the answer is among the top five returned for 45 (recall@5 0.978). On the same
-46 questions rewritten in a new hire's own words, with the same answers, it is there for 14
-(0.304). On 24 held-out questions written afterwards and scored once, it is there for 13 (0.542).
-The system is strong when a question uses the page's vocabulary and weak when it does not, which
-is the case that matters. A larger embedding model moves the asker-language number to 0.543 and
-costs 0.17 on the easy set. Measured 2026-11-05, GitLab Handbook at commit `74bb2fbd`; every
-number reproduces with `sourcelens eval` under the settings named in the table below (the default gives the 0.826 row); raw runs in [`docs/`](docs/), the reasoning in
-[docs/retrieval-report.md](docs/retrieval-report.md).
+The headline: for 23 of 24 held-out questions, written afterwards and scored once, the passage
+holding the answer is among the top five returned (recall@5 0.958, up from 0.542 in v0.2.0). On
+the same questions rewritten in a new hire's own words, it is there for 43 of 46 (0.935, from
+0.500). That is v0.3.0, "deep retrieval": a model rewrites the question into the handbook's
+words before the local search, and reads the pooled passages after it to put the ones that
+answer first. It costs two model calls and about 12 seconds a question. The local path alone,
+with no model, stays available and is what the earlier rows measure.
 
-| configuration (`bge-reranker-base` over the top 20) | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
+| configuration | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
 | --- | --- | --- | --- | --- |
 | `fixed` chunks, `bge-small`, BM25 alone | 0.717 | 0.109 | 0.375 | 5 ms |
 | `fixed`, `bge-small`, dense alone, no rerank | 0.522 | 0.196 | 0.292 | 25 ms |
 | `fixed`, `bge-small`, BM25 + dense fused, no rerank | 0.804 | 0.152 | 0.542 | about 60 ms |
 | `fixed`, `bge-small`, fused, reranked (v0.1.0 default) | **0.978** | 0.304 | 0.542 | 5.7 s |
 | `heading+`, `bge-base`, fused, reranked (v0.2.0 default) | 0.804 | 0.478 | 0.542 (v0.2.0) | 4.8 s |
-| the same, reranker score less 0.5 log(fused rank) (current default) | 0.826 | 0.500 | not scored | 4.8 s |
-| `heading+`, `bge-base`, dense only, reranked | 0.717 | **0.543** | not scored | 4.8 s |
-| `heading+`, `nomic-embed-text-v1.5` with its prefixes, fused, reranked | 0.804 | 0.457 | not scored | 4.8 s |
-| `heading+`, `nomic-embed-text-v1.5`, dense only, no reranker | 0.783 | **0.543** | not scored | 0.1 s |
+| the same, reranker score less 0.5 log(fused rank) | 0.826 | 0.500 | not scored | 4.8 s |
+| `heading+`, `bge-base`, dense only, reranked | 0.717 | 0.543 | not scored | 4.8 s |
+| `heading+`, `nomic-embed-text-v1.5`, dense only, no reranker | 0.783 | 0.543 | not scored | 0.1 s |
+| **deep retrieval: expand, pool, judge (v0.3.0, `eval-deep`)** | 0.957 | **0.935** | **0.958 (v0.3.0)** | about 12 s |
 
-The held-out column is scored once per frozen version. For v0.2.0 the top-five number did not
-move (0.542, the same as v0.1.0), but the pool under it did: the share of held-out answers
-anywhere in the top 20 rose from 0.583 to 0.833, so the loss moved from search to ranking. With
-the model step on top (`--combine`), 12 of 24 held-out questions were answered citing the gold
-passage. That is the honest number for this version; the report has the breakdown.
+Deep retrieval also gets both passages of a two-passage question into the top five for 14 of 15
+(coverage@5 0.967, from 0.70), and 0.959 on a third dev set of 123 questions. Measured
+2026-11-09, GitLab Handbook at commit `74bb2fbd`; raw runs in [`docs/`](docs/), the reasoning in
+[docs/retrieval-report.md](docs/retrieval-report.md) (round five and the v0.3.0 held-out
+section).
+
+How the earlier versions got here: on 46 development questions v0.1.0 found the answer in the
+top five for 45 (0.978), but for only 14 (0.304) when the same questions were asked in a new
+hire's words, and for 13 of 24 held-out questions (0.542). The system was strong when a question
+used the page's vocabulary and weak when it did not, which is the case that matters. The
+held-out column is scored once per frozen version.
 
 What the measurement decided, each written up in the report:
+
+- Deep retrieval (round five) fixes both losses the local path has. Rewriting the question into
+  three handbook-style searches plus a hypothetical answer passage lifts the pool (asker-language
+  recall@20 0.630 to 0.870); a model reading the pool of 30 does the ordering (recall@5 0.652 to
+  0.935). Reading 1,500 characters of each passage instead of 700, and a stronger judge model,
+  were each worth about four points; the local cross-encoder before the judge was not.
 
 - The held-out loss is upstream: ten of the 24 answers never reach the reranker's pool, so no
   reranker can recover them. A second dev set that rewrites every dev question in asker's words
@@ -132,6 +139,16 @@ Latency figures are from a four-core CPU container with no GPU.
    passages from sections the asker cannot read. The policy is a table, so a real deployment
    swaps in its own (`--policy policy.json`).
 
+7. **Deep retrieval (v0.3.0).** `eval-deep` wraps steps 4 and 5 with two model calls. Before
+   the search, a small model (`claude-haiku-5-5`) writes three short searches in the handbook's
+   words and one passage phrased the way the handbook would state the answer; each runs through
+   the same BM25 and dense arms, and reciprocal rank fusion merges all of them into a pool of
+   30. After the search, a stronger model (`claude-sonnet-5-5`) reads the pool and lists the
+   passages that state what was asked, best first; those go to the top and the rest keep their
+   fused order. The model can reorder the pool but never add to it, and code still decides
+   what counts as a hit. Both calls go through the `claude` command line (`--via cli`) and are
+   recorded in `replay/`, so a rerun replays them for free.
+
 Full reasoning in [docs/design.md](docs/design.md).
 
 ## Run it
@@ -146,6 +163,7 @@ sourcelens eval --gold gold/dev2.jsonl --arms dense   # asker-language set; arms
 sourcelens check-gold --gold gold/dev.jsonl      # every quote still present at this commit
 sourcelens eval --gold gold/dev.jsonl            # per-stage table and reports/<gold>-<time>.json
 sourcelens search "how much notice do I give before taking time off?"
+sourcelens eval-deep --gold gold/dev2.jsonl --via cli --replay-only   # deep retrieval from the recorded replies
 ```
 
 Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_URL` is set).
@@ -254,6 +272,7 @@ What it shows:
 
 ## What is not here yet
 
-The next version is chosen on the dev sets, not on the held-out result. Latency on a CPU, the
-ranking step (the held-out loss now sits between the top 20 and the top five), and a second
-corpus follow, listed in [docs/design.md](docs/design.md).
+The next version is chosen on the dev sets, not on the held-out result. Answers on top of deep
+retrieval (measured so far only on the local path), its latency (about 12 seconds a question,
+nearly all of it the two model calls), a `search --deep` command, and a second corpus follow,
+listed in [docs/design.md](docs/design.md).
