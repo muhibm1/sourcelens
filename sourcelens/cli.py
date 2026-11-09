@@ -455,8 +455,22 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
                 con, args.strategy, args.index, reranker=Reranker(args.rerank_model), arms=args.arms
             )
             provider = _provider(args)
+            deep_rows: dict[str, list[dict]] = {}
+            if args.deep:
+                d = deep.DeepRetriever(
+                    r,
+                    _provider(argparse.Namespace(**{**vars(args), "model": ans.DEFAULT_MODEL})),
+                    judge_provider=_provider(argparse.Namespace(**{**vars(args), "model": deep.JUDGE_MODEL})),
+                )
+                qs = [it.question for it in items]
+                for q, res in zip(qs, d.run_many(qs), strict=True):
+                    ids = res.stages["judged"][: max(args.k, 20)]
+                    rows = store.fetch_chunks(con, ids)
+                    deep_rows[q] = [rows[c] for c in ids]
 
             def retrieve(q: str) -> list[dict]:
+                if args.deep:
+                    return deep_rows[q]
                 return [h.row | {"chunk_id": h.chunk_id} for h in r.search(q, k=max(args.k, 20))]
 
             def progress(qr: answers_mod.QuestionResult) -> None:
@@ -468,7 +482,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
                 retrieve,
                 provider,
                 k=args.k,
-                rewrite_step=not args.no_rewrite,
+                rewrite_step=not (args.no_rewrite or args.deep),
                 on_question=progress,
                 combine=args.combine,
                 answer_system=ans.ANSWER_PROMPTS[args.answer_prompt],
@@ -489,8 +503,9 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         "model": args.model,
         "via": args.via,
         "effort": args.effort if args.via == "api" else None,
-        "rewrite": not args.no_rewrite,
+        "rewrite": not (args.no_rewrite or args.deep),
         "combine": args.combine,
+        "deep": args.deep,
         "answer_prompt": args.answer_prompt,
         "frozen": args.frozen,
         "estimate": est,
@@ -523,9 +538,19 @@ def cmd_eval_access(args: argparse.Namespace) -> int:
                 policy=policy,
             )
             rows: dict[str, dict] = {}
+            d = None
+            if args.deep:
+                d = deep.DeepRetriever(
+                    r,
+                    _provider(argparse.Namespace(**{**vars(args), "model": ans.DEFAULT_MODEL})),
+                    judge_provider=_provider(argparse.Namespace(**{**vars(args), "model": deep.JUDGE_MODEL})),
+                )
 
             def stages(question: str, groups: frozenset[str] | None) -> dict[str, list[str]]:
-                st = r.stages(question, arm_k=args.arm_k, rerank_k=args.rerank_k, groups=groups)
+                if d is not None:
+                    st = d.run_many([question], groups=groups, workers=1)[0].stages
+                else:
+                    st = r.stages(question, arm_k=args.arm_k, rerank_k=args.rerank_k, groups=groups)
                 missing = {cid for ids in st.values() for cid in ids} - rows.keys()
                 if missing:
                     rows.update(store.fetch_chunks(con, list(missing)))
@@ -542,6 +567,7 @@ def cmd_eval_access(args: argparse.Namespace) -> int:
         "gold_sha256": gold_mod.sha256(args.gold),
         "strategy": args.strategy,
         "arms": args.arms,
+        "deep": args.deep,
         "index": str(args.index),
         "policy": policy.rules,
         **summary.as_dict(),
@@ -659,6 +685,15 @@ def main(argv: list[str] | None = None) -> int:
     ac.add_argument("--arms", default="bm25,dense")
     ac.add_argument("--policy", type=Path, default=None, help="JSON section -> groups; default: access.py")
     ac.add_argument("--strict", action="store_true", help="exit 1 on any leak (for a CI gate)")
+    ac.add_argument(
+        "--deep",
+        action="store_true",
+        help="score deep retrieval (model calls through the claude command line, recorded in replay/)",
+    )
+    ac.add_argument("--via", choices=["api", "cli"], default="cli", help=argparse.SUPPRESS)
+    ac.add_argument("--replay", type=Path, default=None, help=argparse.SUPPRESS)
+    ac.add_argument("--replay-only", action="store_true", help="never call the model")
+    ac.add_argument("--effort", default="low", help=argparse.SUPPRESS)
     ac.set_defaults(fn=cmd_eval_access)
 
     an = sub.add_parser("answer", help="answer one question with citations (model call)")
@@ -674,6 +709,9 @@ def main(argv: list[str] | None = None) -> int:
         "--combine",
         action="store_true",
         help="interleave passages for the original and the rewritten question instead of replacing",
+    )
+    ea.add_argument(
+        "--deep", action="store_true", help="retrieve with deep retrieval (expand, pool, judge); no rewrite"
     )
     _model_args(ea)
     ea.set_defaults(fn=cmd_eval_answers)

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.1 (2026-11-09)
+
+Held-out answers, scored once: 21 of 24 cite the gold passage (0.875, from 12 of 24 in v0.2.0).
+
+- `eval-answers --deep`: answers from deep retrieval's top ten, no separate rewrite. With
+  `--model claude-sonnet-5-5`: dev2 43 of 46, dev 44 of 46, dev3 112 of 123, multi 15 of 15.
+- `eval-access --deep`: the leak check through expand, pool and judge. 0 leaks and 0 of 36 gold
+  passages surfaced when denied, on dev and dev2.
+
 ## v0.3.0 (2026-11-09)
 
 Held-out, scored once: recall@5 0.958 (23 of 24, from 0.542), recall@1 0.708, recall@20 0.958.

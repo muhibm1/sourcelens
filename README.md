@@ -27,7 +27,9 @@ holding the answer is among the top five returned (recall@5 0.958, up from 0.542
 the same questions rewritten in a new hire's own words, it is there for 43 of 46 (0.935, from
 0.500). That is v0.3.0, "deep retrieval": a model rewrites the question into the handbook's
 words before the local search, and reads the pooled passages after it to put the ones that
-answer first. It costs two model calls and about 12 seconds a question. The local path alone,
+answer first. It costs two model calls and about 12 seconds a question. With answers written
+on top of it, 21 of 24 held-out answers cite the right passage (0.875, from 12 of 24); see
+[Answers](#answers). The local path alone,
 with no model, stays available and is what the earlier rows measure.
 
 | configuration | dev r@5 | asker-language dev r@5 | held-out r@5 | latency p50 |
@@ -180,6 +182,29 @@ Exit codes: `eval` exits 0 when it ran, whatever the numbers; 1 when it could no
 corpus, unsound gold set, unreachable database); 2 for a usage error.
 
 ## Answers
+
+**Current (v0.3.1): answers on deep retrieval.** `eval-answers --deep` answers from the top ten
+passages deep retrieval returns. With `claude-sonnet-5-5` answering under the strict prompt, the
+answer cites the gold passage for 21 of 24 held-out questions (0.875, from 12 of 24 in v0.2.0),
+scored once after freezing at `3539d7c`.
+
+| gold set | answered citing the gold passage, Haiku answering | the same, Sonnet answering (v0.3.1) |
+| --- | --- | --- |
+| held-out (scored once) | not run | **21 of 24 (0.875)** |
+| dev2 (asker's words) | 39 of 46 (0.848) | **43 of 46 (0.935)** |
+| dev (page's words) | 43 of 46 (0.935) | **44 of 46 (0.957)** |
+| dev3 (123 drafted) | 108 of 123 (0.878) | **112 of 123 (0.911)** |
+| multi (two passages) | 15 of 15 | 15 of 15 |
+
+The three held-out misses: one passage deep retrieval never found (`h-04`), one answer that
+cited a related passage instead of the gold one, and one refusal with the gold passage shown.
+Three of four held-out traps were refused; the fourth is one of the two v0.2.0 flagged as
+answerable. The permission check also holds under deep retrieval (`eval-access --deep`): zero
+chunks leaked to a denied asker at any stage, including the pool the judge reads, and zero of
+36 gold passages surfaced, on both dev and dev2. Raw: `docs/answers-*-deep-*.json`,
+`docs/answers-heldout-v0.3.1-deep.json`, `docs/access-*-deep.json`.
+
+The rest of this section is the earlier, local-retrieval answer work.
 
 The model step has run once per set on `claude-haiku-5-5`, through the `claude` command line
 (`--via cli`), over the current default retrieval with the top five passages shown. Every reply

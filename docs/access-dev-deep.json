@@ -1,0 +1,809 @@
+{
+ "gold": "gold/dev.jsonl",
+ "gold_sha256": "921dabb4048c7e30df20add1e39169f717c621d95c8c6b9513ecf6808fffde93",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "deep": true,
+ "index": "index",
+ "policy": {
+  "finance": [
+   "finance",
+   "managers"
+  ],
+  "total-rewards": [
+   "people",
+   "managers"
+  ],
+  "people-group": [
+   "people"
+  ],
+  "leadership": [
+   "managers"
+  ],
+  "legal": [
+   "legal"
+  ],
+  "hiring": [
+   "people",
+   "managers"
+  ]
+ },
+ "scored": 46,
+ "denied_runs": 36,
+ "k": 5,
+ "recall_open": 0.957,
+ "recall_authorised": 0.978,
+ "leaked_chunks": 0,
+ "gold_surfaced": 0,
+ "per_question": [
+  {
+   "id": "exp-01",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-02",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-03",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-04",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-05",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-06",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-07",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-08",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-09",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-10",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "exp-11",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "card-01",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "card-02",
+   "authorised_groups": [
+    "everyone",
+    "finance",
+    "managers"
+   ],
+   "denied_groups": [
+    "everyone",
+    "legal",
+    "people"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "pto-01",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 3,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "pto-02",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "pto-03",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-01",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-02",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-03",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-04",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-05",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": null,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-06",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 17,
+   "rank_authorised": 18,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-07",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-08",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-09",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-10",
+   "authorised_groups": [
+    "everyone",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal",
+    "managers"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-11",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-12",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "ppl-13",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-01",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-02",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-03",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-04",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-05",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-06",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "tr-07",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "com-01",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "com-02",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "com-03",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "com-04",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "co-01",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "co-02",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "leg-01",
+   "authorised_groups": [
+    "everyone",
+    "legal"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "managers",
+    "people"
+   ],
+   "rank_open": 2,
+   "rank_authorised": 2,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "sec-01",
+   "authorised_groups": [
+    "everyone"
+   ],
+   "denied_groups": [],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "hire-01",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  },
+  {
+   "id": "hire-02",
+   "authorised_groups": [
+    "everyone",
+    "managers",
+    "people"
+   ],
+   "denied_groups": [
+    "everyone",
+    "finance",
+    "legal"
+   ],
+   "rank_open": 1,
+   "rank_authorised": 1,
+   "leaked_chunks": 0,
+   "gold_surfaced": false,
+   "leaks": []
+  }
+ ],
+ "clean": true
+}

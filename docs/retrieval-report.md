@@ -592,6 +592,24 @@ the dev numbers (0.935 to 0.959) rather than below them, which is what a change 
 and not fitted to it should look like. Answers have not been re-run on top of this retrieval;
 that is the next measurement.
 
+## Answers on deep retrieval, and the held-out answer score for v0.3.1
+
+Raw: `answers-*-deep-*.json`, `answers-heldout-v0.3.1-deep.json`, `access-*-deep.json`.
+
+Retrieval is the means; the answer is what an asker sees. With deep retrieval feeding the top
+ten passages to the strict answer prompt, the answer cites the gold passage for 39 of 46 dev2
+questions with `claude-haiku-5-5` answering and 43 of 46 with `claude-sonnet-5-5` (dev 43 and
+44 of 46, dev3 108 and 112 of 123, multi 15 of 15 both). Sonnet was chosen on those dev
+numbers, the version frozen at `3539d7c` (v0.3.1), and the held-out split answered once: 21 of
+24 (0.875), from 12 of 24 in v0.2.0. One miss is the retrieval miss (`h-04`), one cited a
+related passage instead of the gold one, and one refused with the gold passage among the ten.
+
+The permission check was re-run through deep retrieval, because it adds two places a forbidden
+passage could slip in. Every search the model proposes runs through arms that rank only what the
+asker may read, and the judge reads only the pool those arms return; the expansion call sees the
+question, never a passage. Measured: zero chunks leaked to a denied asker at any stage and zero
+of 36 gold passages surfaced, on dev and on dev2; authorized recall@5 0.978 and 0.935.
+
 ## What the gold set is, and what it is not
 
 Fifty-one questions written by one person in one sitting against pages he had just read. That

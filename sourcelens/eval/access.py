@@ -86,6 +86,14 @@ def _first_match(item: GoldItem, ids: list[str], row_of: Callable[[str], dict[st
     return None
 
 
+def _final(st: dict[str, list[str]]) -> list[str]:
+    """The ranking an asker is shown: judged (deep retrieval), else reranked, else fused."""
+    for name in ("judged", "reranked"):
+        if name in st:
+            return st[name]
+    return st["fused"]
+
+
 def run(
     items: list[GoldItem],
     stages: Callable[[str, frozenset[str] | None], dict[str, list[str]]],
@@ -101,10 +109,10 @@ def run(
             continue
         auth, denied = groups_for(policy, item)
         open_st = stages(item.question, None)
-        final = open_st.get("reranked", open_st["fused"])
+        final = _final(open_st)
         rank_open = _first_match(item, final, row_of)
         auth_st = stages(item.question, auth)
-        final = auth_st.get("reranked", auth_st["fused"])
+        final = _final(auth_st)
         rank_auth = _first_match(item, final, row_of)
         leaks: list[dict[str, Any]] = []
         surfaced = False
