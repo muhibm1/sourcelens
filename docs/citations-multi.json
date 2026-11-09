@@ -1,0 +1,338 @@
+{
+ "answers_report": "reports/answers-multi-20261109-140926.json",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "answers_checked": 15,
+ "citations": 50,
+ "unreadable": 0,
+ "supported_share": 0.94,
+ "answers_fully_supported": 13,
+ "answers_fully_supported_share": 0.867,
+ "per_answer": [
+  {
+   "id": "m-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Monthly coworking space is reimbursable up to $700 per month, and you need pre-approval before submitting claims .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Day passes are limited to $100 per day, and up to 5 one-off days in a calendar month don't need Manager or Finance approval .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you book more than 5 days in a month, you need Manager and Finance approval before you submit the expense .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You buy items with your own funds and submit a claim in Navan, using the Expense Type \"Work From Home – New Hire Stipend\" .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "You buy items with your own funds and submit a claim in Navan, using the Expense Type \"Work From Home – New Hire Stipend\" .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "In later years, existing Team Members get a yearly refresh of 500 USD (or local equivalent) for upgrades, replacements, or enhancements, and it excludes laptops .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It resets each calendar year, unused funds don't roll over, and only those employed the entire previous calendar year are eligible .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "It resets each calendar year, unused funds don't roll over, and only those employed the entire previous calendar year are eligible .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Hotel stays are reimbursable up to $300 USD per night (or local equivalent), inclusive of tax, for standard rooms, with a 7 day booking lead time .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Navan's dynamic policy sets a fair market price for each search, and anything over 20% above it is flagged for your manager's review .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you book outside Navan, you need approval from both your Manager and the AP Admin .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Yes, books are reimbursable if they help you optimize your job position, up to $60 per year, so a couple of books work as long as they stay within that limit .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "You also tag the expense as \"Growth and Development\" in Navan .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Travel to the conference isn't covered by the G&D limits and needs your manager's approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You can be reimbursed for up to $10,000 per calendar year for eligible growth experiences .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You can be reimbursed for up to $10,000 per calendar year for eligible growth experiences .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "If a course spans more than one year, its cost can be spread across years, but you can't expense more than $10,000 in any one year .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "They only say the request must be submitted through Compass and approved .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "They only say the request must be submitted through Compass and approved .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Parental leave is 16 weeks of paid leave .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Parental leave is 16 weeks of paid leave .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Afterwards you can return at 50% capacity, with the standard guideline being two to four weeks at reduced capacity .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Arrange it with your manager before starting leave or a few weeks before you return, since it doesn't need Absence Management's approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Time off beyond 25 consecutive calendar days requires permission from your Manager, your People Business Partner, and the Absence Management Team at leaves@gitlab.com .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For notice, give at least twice as many days of advance notice as the length of your absence, for example 6 business days for 3 days off .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-08",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You must live in your primary location for at least 183 days (consecutive or not) per calendar year, meaning at least half of your working time is from there .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "To be eligible for relocation, you must have completed one year of tenure .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-09",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You have three months (90 days) after you leave to exercise your vested options, or you lose them .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "You have three months (90 days) after you leave to exercise your vested options, or you lose them .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Unvested options and RSUs are forfeited on your exit date .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "To be considered for an annual refresh grant, you need to have completed six months of service, though meeting that doesn't guarantee a grant .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-10",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A promotion typically comes with a 5%-10% increase in cash compensation as recommended by the Total Rewards Team, and an increase of more than 10% needs extra justification .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "For covering a manager's job on a base salary plan, the interim bonus is the greater of the standard $1,000 discretionary amount or (annual base salary / 365) x 10% x calendar days in the interim role .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "For example, a $125,000 base over 90 days gives $3,082.19 ; the coverage must also last longer than 30 days to be considered .",
+     "supported": false
+    },
+    {
+     "n": 4,
+     "claim": "For example, a $125,000 base over 90 days gives $3,082.19 ; the coverage must also last longer than 30 days to be considered .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "m-11",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Where a probation period applies, it is between 1 and 9 months depending on your location .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Your manager gets a Workday email 28 days before it ends, reminding them to submit the outcome .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If you are in the Netherlands or Austria, that email comes 14 days before the end .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-12",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "All offboarding tasks across departments must be completed within 5 days of the offboarding date, and more critical, time-sensitive systems (for example 1Password and Slack) must be done within the first 24 hours .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "All offboarding tasks across departments must be completed within 5 days of the offboarding date, and more critical, time-sensitive systems (for example 1Password and Slack) must be done within the first 24 hours .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Departures should be communicated to key stakeholders as soon as possible, and no later than 2 business days after the team member's departure .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-13",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The 30% ruling is granted for five years .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "To qualify, you must have lived outside the Netherlands for more than 16 months in the two years before being hired by a Dutch employer, at a minimum distance of 150 kilometers from the Dutch border .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-14",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A Dutch work permit must be renewed at the end of each contract period, and at minimum once every 5 years .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The IND generally takes about 4 to 6 weeks to decide on a renewal application, but officially it has 90 days .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "m-15",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Travel, lodging, and meals must be expensed separately under the Travel and Expense policy and are funded from your department's Travel & Expense budget, not the G&D allocation .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Travel, lodging, and meals must be expensed separately under the Travel and Expense policy and are funded from your department's Travel & Expense budget, not the G&D allocation .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Only the conference registration fee goes through G&D .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "Book the flight through Navan , and get Manager approval for the travel cost, since the G&D reimbursement limits don't include travel to and from the conference .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Book the flight through Navan , and get Manager approval for the travel cost, since the G&D reimbursement limits don't include travel to and from the conference .",
+     "supported": true
+    }
+   ]
+  }
+ ]
+}

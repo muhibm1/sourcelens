@@ -1,0 +1,903 @@
+{
+ "answers_report": "reports/answers-dev-20261109-140809.json",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "answers_checked": 47,
+ "citations": 131,
+ "unreadable": 0,
+ "supported_share": 0.824,
+ "answers_fully_supported": 34,
+ "answers_fully_supported_share": 0.723,
+ "per_answer": [
+  {
+   "id": "exp-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "US team members only need to submit receipts for expenses over $50 USD, while Non-US team members need receipts for all expenses .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The same $50 threshold applies to Navan Purchasing Card charges .",
+     "supported": true
+    },
+    {
+     "n": 10,
+     "claim": "Lodging is a separate case, where receipts are required for all of it (in the sponsored travel policy) .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A receipt must show the vendor name, the date of purchase, a listing of what was purchased, and a full breakout of the subtotal and tax amounts .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Phone or computer screenshots of applications, and card or bank statements, are not acceptable receipts .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "For Navan Purchasing Card purchases, the receipt must also be fully legible and show the total purchase amount .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A snapshot from a phone or computer screen of applications or card/bank statements is not an acceptable receipt .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "A valid receipt must show the vendor name, date of purchase, a list of what was purchased, and a full breakout of subtotal and tax .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If you don't have a proper receipt, you can complete a Missing Receipt Affidavit and attach it as a PDF .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Single items up to $5,000 can be expensed via Navan .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Expense claims over 90 days from the purchase date will not be reimbursed unless your manager approves them .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Expense claims over 90 days from the purchase date will not be reimbursed unless your manager approves them .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "New hires receive a 1,500 USD (or equivalent local currency) stipend to set up their home office in their first year .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You purchase the items yourself and submit a claim in Navan for reimbursement .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "You purchase the items yourself and submit a claim in Navan for reimbursement .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Existing team members get a yearly refresh of 500 USD (or equivalent local currency) for upgrading their home office setup .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It only applies to those employed the entire previous calendar year, and unused funds don't roll over to the next year .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "It only applies to those employed the entire previous calendar year, and unused funds don't roll over to the next year .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-08",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The daily limit for a co-working day pass is $100.00 per day .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Up to 5 one-off days in a calendar month do not require Manager or Finance approval .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If more than 5 days are booked in a month, Manager and Finance approval is required before submitting expenses .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-09",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Team Members are not allowed to expense items on behalf of their managers .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Doing so violates the Expense policy and GitLab's internal controls, and the expense must be repaid to GitLab immediately, with the manager resubmitting it themselves .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-10",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If it is left blank, the expense is bounced back to the team member to complete .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-11",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A receipt must show the vendor name, purchase date, a list of what was purchased, and a full breakout of subtotal and tax, and screenshots of apps or card/bank statements are not accepted .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "If a receipt is missing, you complete a Missing Receipt Affidavit and attach it to the expense as a PDF .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "A claim made more than 90 days after the purchase date will not be reimbursed unless your Manager approves it .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "A claim made more than 90 days after the purchase date will not be reimbursed unless your Manager approves it .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "card-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A Navan purchasing card is acceptable for ad hoc vendors with less than $5,000 USD annually, or when the vendor only accepts credit card payments .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It is meant for lower cost, necessary goods and services, and it must not be used to bypass the Procurement process .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Charges above $5,000 USD annually need a Purchase Requisition in Zip , and software subscriptions are not permitted on the card .",
+     "supported": false
+    },
+    {
+     "n": 7,
+     "claim": "Charges above $5,000 USD annually need a Purchase Requisition in Zip , and software subscriptions are not permitted on the card .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "card-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Software subscriptions of any kind aren't permitted on the Navan Purchasing Card , and the card can't be used for charges above $5,000 USD annually, which must go through Zip for procurement .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "Software subscriptions of any kind aren't permitted on the Navan Purchasing Card , and the card can't be used for charges above $5,000 USD annually, which must go through Zip for procurement .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Submit a Purchase Request via Zip instead , and note that software charged to a personal or corporate credit card will be denied for reimbursement .",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "Submit a Purchase Request via Zip instead , and note that software charged to a personal or corporate credit card will be denied for reimbursement .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "pto-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For example, a 3-day absence needs at least 6 business days of notice .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For example, a 3-day absence needs at least 6 business days of notice .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Discuss the plan with your manager first , and log the request in Workday .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "Discuss the plan with your manager first , and log the request in Workday .",
+     "supported": true
+    },
+    {
+     "n": 7,
+     "claim": "Brazil, for example, requires at least 30 days' notice for vacation .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "pto-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Your manager must tell you within 48 hours, and they need to specify which goal or result may be impacted by your PTO plans .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "pto-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "\"Leave\" means longer, approved absences for specific life circumstances, such as parental or medical leave, which typically need a separate request and approval process .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The distinction is about duration and purpose, not the exact words used in a region .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Common practice is for each country's contracts to use the maximum allowable probationary period .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If your tenure is uninterrupted and you already passed the probationary period of your original location or contract, you don't need to go through the probation period of your new location or contract .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The same rule is repeated in the relocation tasks for People Operations .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You must reside in your primary location for at least 183 days (consecutive or not) per calendar year, which means at least half of your working time must be from that location .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You may spend a maximum of about 183 days (roughly 6 months) per year living or working elsewhere .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You may spend a maximum of about 183 days (roughly 6 months) per year living or working elsewhere .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-04",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Relocation requests need business approval from your manager, plus written pre-approval from your functional VP and People Business Partner .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "People Operations then obtains the approvals and works with the proper leaders and approvers, and your manager reviews whether the role can be done from the new location .",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "People Operations then obtains the approvals and works with the proper leaders and approvers, and your manager reviews whether the role can be done from the new location .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "A location factor increase of .20 or more also needs VP approval and then E-Group member approval before manager approval .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "A move within the same country and same location factor needs no approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You can report harassment to the Chief People Officer, Team Member Relations, or a People Business Partner .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You can also go to the Chief Legal Officer , or to your manager if you're comfortable doing so, in which case the manager must pass it on to the People Business Partner or another reporting avenue .",
+     "supported": false
+    },
+    {
+     "n": 6,
+     "claim": "You can also go to the Chief Legal Officer , or to your manager if you're comfortable doing so, in which case the manager must pass it on to the People Business Partner or another reporting avenue .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "To report anonymously, use Lighthouse Services .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "To report non-anonymously, you can send the Harassment Complaint Form to teammemberrelations@gitlab.com .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab prohibits retaliation against anyone who makes a good-faith complaint of harassment, and retaliation for filing a harassment claim \"will not be tolerated\" .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "GitLab prohibits retaliation against anyone who makes a good-faith complaint of harassment, and retaliation for filing a harassment claim \"will not be tolerated\" .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Prohibited retaliation includes dismissal, demotion, discipline or reprimand, and threats of reprisal, and it is prohibited even if the investigation does not substantiate your concern .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "Prohibited retaliation includes dismissal, demotion, discipline or reprimand, and threats of reprisal, and it is prohibited even if the investigation does not substantiate your concern .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "The exception is a knowingly false allegation, false or misleading information in an investigation, or other bad-faith conduct, which can lead to discipline .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It does not offer any form of work or study sponsorship anywhere in the world, with two exceptions: a specific internal Netherlands process, and support for highly skilled candidates in certain countries where the candidate is already based .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "GitLab also does not support transferring an existing work permit , and candidates are told they must already be authorized to work in the country of hire .",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "GitLab also does not support transferring an existing work permit , and candidates are told they must already be authorized to work in the country of hire .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "ppl-08",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "The first, third, fifth and tenth anniversaries get a gift .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The options are a custom GitLab Tech-Caddy at one year, a branded 3-piece tumbler, pen and notebook set at three years, a GitLab branded computer backpack at five years, and a custom swag package at ten years .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-09",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Plan for at least two full weeks of general onboarding, with team-specific onboarding and training starting in week three .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Plan for at least two full weeks of general onboarding, with team-specific onboarding and training starting in week three .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "During the first two weeks you're encouraged to take part in your team's work, but without pressure to contribute heavily .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "During the first two weeks you're encouraged to take part in your team's work, but without pressure to contribute heavily .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-10",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For offboarding laptop wipes, email `gitlab-laptop-recovery@gitlab.com` .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "The FAQ also says to contact IT through the Compass app in Slack or at it-help@gitlab.com, and to book an appointment with an IT Ops team member for your last day .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Don't wipe the laptop yourself, because IT Ops has to do it so the wipe is logged .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-11",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You can also go to your manager's manager, your assigned People Business Partner, or Team Member Relations, and you won't be subject to retaliation for doing so .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-12",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Legal & PeopleOps Management (Code Owners) are responsible for approving significant changes and exceptions to the people policies .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-13",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The people policies are translated into Dutch, French, German and Spanish, with further languages planned .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Another handbook page lists only Dutch, French and German , but the People Policies page itself includes Spanish .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Another handbook page lists only Dutch, French and German , but the People Policies page itself includes Spanish .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You have 90 days (three months) after your employment ends to exercise your vested options, or you lose them .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You have 90 days (three months) after your employment ends to exercise your vested options, or you lose them .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Unvested options and RSUs are forfeited on your exit date .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Unvested RSUs and options are forfeited on the date the team member exits the company .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "tr-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The referral bonus is offered once the new team member has been employed with the company for 3 months .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "People Operations processes referral bonuses weekly from the Workday referral bonus audit report .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "The referring team member must still be employed on the payout date, or no bonus is paid .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Contract or temporary roles, including internships, are not eligible for referral bonuses , and there is no bonus if the referral is an intern .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Contract or temporary roles, including internships, are not eligible for referral bonuses , and there is no bonus if the referral is an intern .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "However, if the intern is converted to a team member in the same or a similar role, the referrer receives the bonus upon that transition .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The handbook also describes this as a full-time, intermediate-level conversion .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For someone on a base salary plan, the bonus is the greater of the standard discretionary bonus ($1,000 at the current exchange rate) or an additional 10% of salary for the interim period .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The calculation is (Annual Base Salary in Local Currency / 365) x 0.10 x the number of calendar days in the interim role, and it is paid when the interim role ends .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "It uses the pay rate during the interim period, not the salary after it .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Director bonuses are paid twice per year (semi-annually), based on company performance .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab pays local market rates based on cost of labor, using country-specific Radford market data to build ranges in local currencies, which eliminates location factor calculations and foreign exchange conversions .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The relocation passages still refer to a location factor when adjusting pay after a move , so that page may not reflect the newer approach, and the passages don't say which takes precedence.",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "The relocation passages still refer to a location factor when adjusting pay after a move , so that page may not reflect the newer approach, and the passages don't say which takes precedence.",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "com-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "\"Internal\" means the information is for GitLab team members only .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Where a topic should only be accessible to team members but would otherwise be in the public handbook, it goes in GitLab's Internal Handbook .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Only items in the \"not public\" category belong there, and limited-access items must not be added, because every team member can access the Internal Handbook .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Only items in the \"not public\" category belong there, and limited-access items must not be added, because every team member can access the Internal Handbook .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Ask it in a public place, such as an issue or merge request, or a public Slack channel like `#questions`, instead of a direct message or one-on-one email, so many people can answer and others can benefit from seeing the answer .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If your question doesn't fit an existing topic channel, post it in `#questions`, and once you get an answer, document it in the handbook and post the MR link in your thread .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's communication guidelines say there is no expectation to respond to messages outside your planned working hours , and you shouldn't feel obligated to answer Slack messages when you're not working .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "GitLab's communication guidelines say there is no expectation to respond to messages outside your planned working hours , and you shouldn't feel obligated to answer Slack messages when you're not working .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Slack messages are asynchronous, so you shouldn't expect an instant response from others either .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "The Ireland and France right-to-disconnect documents allow limited exceptions, such as emergencies and scheduled on-call periods .",
+     "supported": false
+    },
+    {
+     "n": 6,
+     "claim": "The Ireland and France right-to-disconnect documents allow limited exceptions, such as emergencies and scheduled on-call periods .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-04",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "The E-Group, the Board of Directors, and other groups who want to host an AMA on a specific topic can host one .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Executives, VPs, and Directors can also host, and their function's EBA arranges it .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "An AMA doesn't strictly need a host, but someone should be available to answer questions on the topic .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "co-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab started the Family & Friends Day benefit in early 2020 to help team members cope with the COVID-19 pandemic .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It was originally planned to continue for as long as most of the world was dealing with the pandemic, and it has been kept as a team member benefit, in different forms each fiscal year, since the WHO ended the global health emergency in early 2023 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "co-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's cadences, from longest to shortest, are: 30 years, 10 years, 3 years, year, quarter, month, and week .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "leg-01",
+   "pairs": [
+    {
+     "n": 3,
+     "claim": "The anti-corruption policy treats \"government official\" as including employees of a business owned or controlled by a government , and it gives the example of someone working for a hospital in another country that is owned or controlled by that country's government .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "The anti-corruption policy treats \"government official\" as including employees of a business owned or controlled by a government , and it gives the example of someone working for a hospital in another country that is owned or controlled by that country's government .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The related gifts policy likewise lists employees of state-owned hospitals as government officials .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "sec-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It is the preferred 2FA method and is highly recommended by GitLab's Security Department .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For hardware tokens, the recommended solution for team members is Yubico's YubiKeys .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "hire-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Offer & Background Screening",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "hire-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It is integrated with Greenhouse, Google Workspace, Zoom and Slack .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "trap-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's paid Parental Leave is 16 weeks, and team members in Brazil are eligible for it, running concurrently with statutory leave .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "GitLab's paid Parental Leave is 16 weeks, and team members in Brazil are eligible for it, running concurrently with statutory leave .",
+     "supported": false
+    },
+    {
+     "n": 5,
+     "claim": "The statutory leave is 120 days for maternity, which also applies to adoption , and up to five days of paid paternity leave .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "The statutory leave is 120 days for maternity, which also applies to adoption , and up to five days of paid paternity leave .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "Eligible team members can receive up to 100% of their regular salary for the full 16 weeks .",
+     "supported": true
+    }
+   ]
+  }
+ ]
+}

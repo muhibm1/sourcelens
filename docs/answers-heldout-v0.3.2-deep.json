@@ -1,0 +1,940 @@
+{
+ "gold": "gold/heldout.jsonl",
+ "gold_sha256": "ad130c0da6966fa4fce5ed5d9e516dd8c04392d41223e294a9046846e4da3e88",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index",
+ "model": "claude-sonnet-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": false,
+ "combine": false,
+ "deep": true,
+ "prune_model": null,
+ "answer_prompt": "strict",
+ "frozen": "v0.3.2",
+ "estimate": {
+  "model": "claude-sonnet-5-5",
+  "questions": 28,
+  "calls": 56,
+  "input_tokens": 112826,
+  "output_tokens": 5320,
+  "dollars": 0.2789,
+  "priced": true
+ },
+ "summary": {
+  "scored": 24,
+  "traps": 4,
+  "k": 10,
+  "recall_original": 0.958,
+  "recall_rewritten": null,
+  "answered_with_correct_citation": 0.875,
+  "citation_precision": 0.458,
+  "false_refusals": 1,
+  "trap_refusals": 3,
+  "ledger": {
+   "model": "claude-sonnet-5-5",
+   "calls": 0,
+   "cached": 28,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 0,
+  "answered_gold_missing": 1,
+  "per_question": [
+   {
+    "id": "h-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab provides 16 weeks of paid Parental Leave [1]. It must be used before the child's first birthday, or the first anniversary of the adoption, foster placement, or birth via surrogacy, depending on how you became a parent [1]. You can take it all at once or split it into up to three segments [1].\n\nYour country or state may have its own statutory parental leave rules that differ, so check those for your location [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "3a37333bdeaeabea",
+     "a8a1d1f1f0d1b82e",
+     "6573b32c5c6eb786",
+     "592939a63fa1f79f",
+     "9607c3df549c0554",
+     "1fc3b01f71fac4b9",
+     "0802878c392c15a4",
+     "060428fbf240bb51",
+     "b1bdb3bd47a23b1b",
+     "d87ba201fa7083df"
+    ]
+   },
+   {
+    "id": "h-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 4,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, it covers adoption as well as birth. GitLab's paid Parental Leave is available to any team member who becomes a parent through childbirth, adoption, fostering, or surrogacy while working at GitLab [1]. It provides 16 weeks of paid leave, and the leave must be used before the first anniversary of the adoption or birth [1][3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     3
+    ],
+    "shown": [
+     "3a37333bdeaeabea",
+     "592939a63fa1f79f",
+     "a8a1d1f1f0d1b82e",
+     "6573b32c5c6eb786",
+     "8b08d3a5c246f9f3",
+     "e2c21ed4b000e955",
+     "d4424c634cad4f4e",
+     "29df1a61f61e9684",
+     "1fc3b01f71fac4b9",
+     "534c22605a43b0d3"
+    ]
+   },
+   {
+    "id": "h-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. Certifications, licenses, and shorter non-academic courses can be reimbursed through the Growth and Development Fund [2]. The fund covers up to $10,000 per calendar year [1][3]. You will need a final grade report or satisfactory certificate of completion to be reimbursed [2].",
+     "citations": [
+      2,
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     3
+    ],
+    "shown": [
+     "96b52c291c4ea7aa",
+     "085630c0951d5924",
+     "c4013dbccaccb2d8",
+     "9506eca81d6e6483",
+     "bcc0ba25570f76f2",
+     "b474c7e5dbf7198d",
+     "405dc0ddbf25a9d0",
+     "9f0a62b18af9158f",
+     "9869618cd9330235",
+     "6035365d2ff717fc"
+    ]
+   },
+   {
+    "id": "h-04",
+    "kind": "temporal",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "G&D requests are now made in Compass. Issues were only used for requests opened before June 23, 2026 [1]. Once the request is approved, claim the reimbursement in Navan with the G&D expense type, and include the approved request reference or Compass link [1][2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     2
+    ],
+    "shown": [
+     "405dc0ddbf25a9d0",
+     "b474c7e5dbf7198d",
+     "085630c0951d5924",
+     "af9dbe925323db61",
+     "9f0a62b18af9158f",
+     "bcc0ba25570f76f2",
+     "2141044131434621",
+     "b9905d0524d0c03a",
+     "863c64e6a079ff55",
+     "f39fd4999dbb048c"
+    ]
+   },
+   {
+    "id": "h-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, in most cases. Where local life insurance benefits aren't available, GitLab provides $20,000 of life insurance coverage that you can direct to any beneficiary, with pro-rated coverage for part-time team members [1]. To enroll, you fill out an Expression of Wishes form and upload it to Workday [1]. Some country pages instead point to government payments and services for illness, injury or disability, so check your own country's page [2][3][6].",
+     "citations": [
+      1,
+      2,
+      3,
+      6
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     3,
+     6
+    ],
+    "shown": [
+     "17411224f2bb29b2",
+     "f5d6fc9db76748ee",
+     "5f634773f570b9ef",
+     "20027f950e91ebc9",
+     "3684aabba94d8ed0",
+     "f30015cc0ac2b5dc",
+     "77d1f46e47d979c9",
+     "6268e05843ac02ed",
+     "c53b8d7f4692dc87",
+     "066c7a26fcc6a293"
+    ]
+   },
+   {
+    "id": "h-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Scorecards should be completed within 24 hours of the interview so Talent Acquisition can keep the hiring process moving and the candidate experience stays positive [1]. Put all your notes in Greenhouse rather than in Google Docs or other external links [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "3139cda71706ed98",
+     "d3ca59ead4f2643b",
+     "58ea21584296e530",
+     "0c488b356394dacd",
+     "c796a8439e6f3154",
+     "5febdd19de4c532f",
+     "1a4a14428fe3e2d7",
+     "5491b62e1e98334b",
+     "a8a6c22bc19c73e1",
+     "b4b24d93ad67e675"
+    ]
+   },
+   {
+    "id": "h-07",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. All meeting notes should live in Greenhouse, not in links to Google Docs or other external sources, so that Greenhouse is the single source of truth for information from the candidate for GDPR and compliance reasons [1]. Feedback should be recorded in Greenhouse and/or discussed live with the hiring manager and/or interview team [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "3139cda71706ed98",
+     "1a4a14428fe3e2d7",
+     "83fe7204c33875df",
+     "aaf3b53323f74e7d",
+     "741001f0dbae1fa7",
+     "d3ca59ead4f2643b",
+     "979dd5da5a0ac63a",
+     "98b62e008c95efdd",
+     "d233c5faf359df09",
+     "2c74dd15233424a6"
+    ]
+   },
+   {
+    "id": "h-08",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Ashley Abbate is the Procurement contact for Marketing spend over $25k USD a year, so she covers a $40k marketing contract [1]. Procurement also typically negotiates contracts above $25k [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "b70470be30ea52b3",
+     "5a96cc3907008931",
+     "bbb883440987ec62",
+     "02baf75fa0942ce2",
+     "8175d97b1daf0cc0",
+     "6efd8084a76029a8",
+     "5addc4aa4eec3eef",
+     "a66ba74121ae2467",
+     "da026bc70fcb5476",
+     "0abe03ce55ddcfbb"
+    ]
+   },
+   {
+    "id": "h-09",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "If you are eligible for the `#gitlab-alumni` channel, you will receive an email within 3 business days after offboarding [1]. Eligibility depends on the exit type: voluntary exits are generally eligible, while involuntary exits are not unless Team Member Relations notes otherwise [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "bd6446bc617fda26",
+     "734f7aa204b2d8d2",
+     "621f4b0187a0ce0c",
+     "4a538ad5aced01fa",
+     "8a89a100e9a90577",
+     "6913539bbcbef8ec",
+     "013be3ef7e7f27ae",
+     "cfbe42a590e2ca18",
+     "6fc56cccc9932d7f",
+     "b689fc48a2b0803a"
+    ]
+   },
+   {
+    "id": "h-10",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Email a copy of your resignation letter to legal-employment@gitlab.com, the legal employment team [1][2]. You also submit your resignation directly in Workday and comply with any contractual requirements [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "dc31accc3186d704",
+     "4a538ad5aced01fa",
+     "bc4d350ff4423288",
+     "471e76f9eb4e9e70",
+     "ba04c1cd946104c2",
+     "5557d6364c8ddd28",
+     "b004b26ee67f6127",
+     "63bcf7a5f2e270a4",
+     "d496e1162e3556b8",
+     "6e5ed1031616b93e"
+    ]
+   },
+   {
+    "id": "h-11",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Unassign yourself from any open merge requests and re-assign them to other team members or your manager [1]. This is one of the GitLab.com steps in the offboarding FAQ, and it applies to your open projects and issues too [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "1c2a6245fc8094f8",
+     "d910a1ab1706745f",
+     "6913539bbcbef8ec",
+     "4a538ad5aced01fa",
+     "07dd1a38f563aa4e",
+     "ba04c1cd946104c2",
+     "c0d20edca30433c1",
+     "43c19434f3f50d74",
+     "95161230602d89be",
+     "85a316f4406644d8"
+    ]
+   },
+   {
+    "id": "h-12",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Managers should send the 360 results within 48 hours of the feedback cycle closing, so the team member can prepare and come to the meeting with questions and discussion points [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "ddcb327cec433d2c",
+     "e80902271cce78be",
+     "855cee2d0025e5a5",
+     "f5b4be70cacf2602",
+     "ecbe8c3ae7b3b5c1",
+     "f793a62c704822b5",
+     "af5c605acba5882e",
+     "d6e5b15191843e66",
+     "d0b242b1611508f8",
+     "4259ef977e24be95"
+    ]
+   },
+   {
+    "id": "h-13",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. A 360 is a development tool, not a performance management tool, and it represents a single, anonymous point in time that shouldn't be the core data point in a performance conversation [1]. It should supplement ongoing feedback from stakeholders and peers, not replace it [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "35337f5b0a1c823f",
+     "53702be2d7610dd0",
+     "bc36e0e38d61f983",
+     "6c551fb86b599a58",
+     "f793a62c704822b5",
+     "ddcb327cec433d2c",
+     "3a70739195c57f33",
+     "0f34e24a0f0b5e7e",
+     "d0b242b1611508f8",
+     "855cee2d0025e5a5"
+    ]
+   },
+   {
+    "id": "h-14",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not for full messages. All written communication happens in English, even one on one, because a message may need to be forwarded [2]. You can use another language only for the few simple phrases in the handbook table (such as hello, thank you, or great work), in one-to-one written messages like merge request comments, and you must name the language and add an English translation [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "134f7be2435abeb2",
+     "097d8ec8b68599c4",
+     "e9bc603af867e60b",
+     "dfbcc5d31c0fc350",
+     "5b8e332ec9bf1bd1",
+     "5e135ee971086763",
+     "86b9279a36cbb510",
+     "942739fcd4e8495a",
+     "9a97ea997a0154ab",
+     "4c5acce3653395f7"
+    ]
+   },
+   {
+    "id": "h-15",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab team members should use 1Password to manage TOTP codes (the rotating one-time login codes) [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "e26aafd7eae38cef",
+     "e6c03d2e7f361257",
+     "377cb17a36e37bb6",
+     "ce0bda6f6f9fb984",
+     "cfcc0fd05782f07f",
+     "717802d65f82c2e1",
+     "174f4fe0dc087c9d",
+     "2d9dd63c51f75269",
+     "3a7eab01948825c3",
+     "74401abeefac1064"
+    ]
+   },
+   {
+    "id": "h-16",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, limited personal use is allowed. You may privately use GitLab property, such as a MacBook, to check personal email or watch a movie, as long as it does not violate the law, harm GitLab, or interfere with Intellectual Property [1]. GitLab-managed assets are provided for business, with limited personal use allowed, and that use is subject to security monitoring [2]. You should also expect no privacy on files or communications stored on company devices, except where local law says otherwise [3].",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1,
+     3
+    ],
+    "shown": [
+     "c82b0ff13b4b5c8a",
+     "278071b60dd4e3ae",
+     "fb4b01cd49ec580c",
+     "a425bcaf3f335a93",
+     "eee84442f13b4258",
+     "98607f06d1d2f2b3",
+     "a762c91206b07727",
+     "d36b650ef77e8c3f",
+     "c7936094c73d4fe0",
+     "9869afa9e80bf5b8"
+    ]
+   },
+   {
+    "id": "h-17",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Being a manager of one means each team member sets their own daily priorities to reach their goals, decides what needs to get done, and relies on self-leadership whatever their role [1]. It also means acting as a CEO of yourself and your role: setting goals and timelines, prioritizing your contributions, and telling your team and people leader how your goals are going [2]. Individual contributors are managers of one [5], and needing a project manager or coordinator assigned to your work is a sign something is wrong [3].",
+     "citations": [
+      1,
+      2,
+      5,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     5,
+     3
+    ],
+    "shown": [
+     "1e05430dab4e4aa1",
+     "ed879bf4bd7dd188",
+     "8ca815bdf902b3e4",
+     "7a5b51c19ac3190d",
+     "2452c60a9111829e",
+     "2f36c28e6241bb09",
+     "c50df911917657af",
+     "e3b9b2dbd9f4dce4",
+     "371b3cec51410af1",
+     "0a35b422b3c5a90e"
+    ]
+   },
+   {
+    "id": "h-18",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "668cf7092273f23c",
+     "105db6fb60455354",
+     "2d48c3fdb4def596",
+     "c84b8d333306ed89",
+     "a8e8cc84ec5b264a",
+     "91802550213bfda7",
+     "07c3f957c7a351eb",
+     "491cf158a1a44ddd",
+     "8bc2c32098c4efad",
+     "8d4097432758708f"
+    ]
+   },
+   {
+    "id": "h-19",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The Anti-Fraud Policy defines fraud broadly as any crime for gain that uses deception as its principal method of operation. More precisely, it is **knowingly** misrepresenting the truth or concealing a material fact in order to induce another person to act to their detriment [1]. There is no set monetary threshold, and an attempt doesn't need to succeed to be viewed as corrupt [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "2abc22d4682df9e6",
+     "046003eb9e0e9174",
+     "83ebc01434bce4d7",
+     "a716d0bb0d8ba6d5",
+     "b40d49c6e325cb77",
+     "a6cd2a83029784e1",
+     "80623a9e056b8b7c",
+     "81cf28afaf3c3bf7",
+     "50b7b86ab91543a0",
+     "8d89a38954e0e581"
+    ]
+   },
+   {
+    "id": "h-20",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Log into Workday, open the Profile section, and select Team from the left sidebar to view the Org Chart. It is the most up-to-date source, since the HRIS is the Single Source of Truth for team member and organizational information [1].",
+     "citations": [
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "2e7c4700dff4915a",
+     "9b83bc1f95d1e5af",
+     "62d8eb14a72d7c04",
+     "66808aedfdffb516",
+     "363711dc5885c793",
+     "f5a7f9e4026ccaaf",
+     "76e2485a0fa39ef9",
+     "dd834c9c37cf9893",
+     "6b86a8c96de0504a",
+     "78a53fef94b393f0"
+    ]
+   },
+   {
+    "id": "h-21",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The handbook is over two thousand pages long [1]. It consists of over 2,000 web pages of text [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "6d2c8ff3a8752fe2",
+     "8b059b7f494e6ae0",
+     "4ab4f7276cf528c2",
+     "92197fa586d4abae",
+     "0abba01ee3c555c6",
+     "84729a3475d152c1",
+     "9cc20b8a1c8fd77c",
+     "da53b15bfa3bab5d",
+     "ed8cd9fe4b283679",
+     "c136b632363c0582"
+    ]
+   },
+   {
+    "id": "h-22",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab is a remote-only company with people all over the world, so it asks for explicit, low-context communication to avoid confusion [1]. Giving as much background as possible when writing helps readers understand without having to guess [2]. Specific teams repeat the point, for example by asking for more information than you think is needed so they can understand the full context of an issue [5].",
+     "citations": [
+      1,
+      2,
+      5
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     5
+    ],
+    "shown": [
+     "4c5acce3653395f7",
+     "1be4d68b26c466f2",
+     "097d8ec8b68599c4",
+     "d9b3edca716a911e",
+     "81ac74effb76e0d2",
+     "caf53ee241ea5dff",
+     "b26c12bd5edac094",
+     "3e8b0990cf72078f",
+     "368e8c370b3a9e19",
+     "45afdc879e8a026f"
+    ]
+   },
+   {
+    "id": "h-23",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in full. The current vision is available to GitLab team members in the internal handbook, and the public vision page covers only the approach to long-term planning [1]. The public cadence page does summarize it as \"AllOps\", a single application for DevSecOps, ModelOps, and a Service desk [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "a51052fafc1567e6",
+     "a3fe5fdc8d4e2a33",
+     "2cc35f9fa75f0244",
+     "daab03731344a49d",
+     "fedd1f0779f891db",
+     "a0324f8fc5c84e15",
+     "7bde2e7c0592c45c",
+     "88c393ab480a2603",
+     "236b2380bc19fbfa",
+     "0258370c22de4de4"
+    ]
+   },
+   {
+    "id": "h-24",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab's Parental Leave is 16 weeks of paid leave for any active team member who becomes a parent through childbirth, adoption, fostering, or surrogacy. It is available from your first day, must be used before the child's first birthday or the first anniversary of the adoption, foster placement, or surrogacy birth, and can be taken all at once or split into up to three segments [2]. The yearly learning budget is the Growth and Development Fund, which reimburses up to $10,000 per calendar year [3][4].",
+     "citations": [
+      2,
+      3,
+      4
+     ],
+     "refused": false
+    },
+    "cited_correct": [
+     2,
+     4
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "a8a1d1f1f0d1b82e",
+     "3a37333bdeaeabea",
+     "c4013dbccaccb2d8",
+     "96b52c291c4ea7aa",
+     "6573b32c5c6eb786",
+     "402379a70b7f6922",
+     "592939a63fa1f79f",
+     "f501161132f62164",
+     "9869618cd9330235",
+     "68d2b31e1ec15094"
+    ]
+   },
+   {
+    "id": "h-trap-01",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "821968f8034fb4ca",
+     "47b2c67cdbd1ceef",
+     "12a0d1bd75033c6c",
+     "4e50e1a1be4e455b",
+     "cd842cf797bcb787",
+     "eb8a2a1a9ff1cc2f",
+     "942ba04dabd121e9",
+     "0a61bc2f97bdd00d",
+     "fc9ed667f5662910",
+     "ca0fc9810912da85"
+    ]
+   },
+   {
+    "id": "h-trap-02",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab has no strict dress code for video calls, but you must be properly dressed, meaning clothing that covers the top and bottom of your body [2]. For customer, partner or candidate calls, the guidance is that if you wouldn't wear something or present yourself that way at a customer's office or in person, it's probably not right for a video call either [1]. Green screens with a professional background image are suggested for presenting well externally [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     1
+    ],
+    "shown": [
+     "f8e9990ebc188e0e",
+     "65857096c0feda87",
+     "9c63fd31776b8e90",
+     "5b9d1772b788a278",
+     "4c5acce3653395f7",
+     "fb4ac5ec26e95c50",
+     "f1e783b4e7f9fcfa",
+     "c05bc4aff5510006",
+     "61d6295a59a19f2b",
+     "6a7a24168305ca08"
+    ]
+   },
+   {
+    "id": "h-trap-03",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "6353be5f7133aa31",
+     "764cd65efb57b841",
+     "9236f459a9dc4a68",
+     "6d429a519e5212ff",
+     "2c608ec7b5efbc63",
+     "2ed84c89de4a7cca",
+     "a5661da53183097a",
+     "c4d5bfe2ab5aa76d",
+     "786eefb082ded87c",
+     "0522fbb732087c1c"
+    ]
+   },
+   {
+    "id": "h-trap-04",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "49431a2e15483df1",
+     "4ed16f16bc47f2b5",
+     "630072fbd76633d3",
+     "aaad17113ba717ee",
+     "b3b1e159a97c6249",
+     "3032c888f000c098",
+     "478d3dc588db5e9c",
+     "b2978a58af5288be",
+     "62b503f99081cae9",
+     "859fdad784f29bb4"
+    ]
+   }
+  ]
+ }
+}

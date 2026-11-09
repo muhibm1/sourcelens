@@ -33,6 +33,7 @@ from .chunking import STRATEGIES, chunk
 from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
 from .eval import access as access_mod
 from .eval import answers as answers_mod
+from .eval import citations as citations_mod
 from .eval import gold as gold_mod
 from .eval import metrics
 from .retrieve import RANK_PRIOR, STAGES, Retriever
@@ -324,6 +325,41 @@ def cmd_eval_deep(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval_citations(args: argparse.Namespace) -> int:
+    """Check, with a second model, that each citation in an answer report supports its claim."""
+    data = json.loads(args.report.read_text())
+    pq = data["summary"]["per_question"]
+    if not any(q.get("shown") for q in pq):
+        return _fail(f"{args.report} records no shown passages; rerun eval-answers to produce one")
+    if args.via != "cli" and not args.yes:
+        return _fail("the API route needs --yes; the cli route bills the subscription")
+    ids = sorted({c for q in pq for c in q.get("shown", [])})
+    try:
+        with store.connect(args.database_url) as con:
+            rows = store.fetch_chunks(con, ids)
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    text_of = {cid: r["text"] for cid, r in rows.items()}
+    try:
+        out = citations_mod.run(pq, text_of, _provider(args), workers=args.workers)
+    except (LookupError, RuntimeError) as e:
+        return _fail(str(e))
+    code_only = data["summary"].get("citation_precision")
+    print(
+        f"{out['answers_checked']} answers, {out['citations']} citations checked by {args.model}\n"
+        f"citations supporting their claim     {out['supported_share']}\n"
+        f"answers fully supported              {out['answers_fully_supported']} of {out['answers_checked']}\n"
+        f"unreadable verdicts                  {out['unreadable']}\n"
+        f"code-only precision (gold anchor)    {code_only}"
+    )
+    report = {"answers_report": str(args.report), "model": args.model, "via": args.via, **out}
+    REPORTS.mkdir(exist_ok=True)
+    dest = REPORTS / f"citations-{args.report.stem}.json"
+    dest.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    print(f"report: {dest}")
+    return 0
+
+
 def cmd_freshness(args: argparse.Namespace) -> int:
     """Fetch a newer commit beside the indexed corpus and report what moved."""
     new_root = args.corpus.parent / f"{args.corpus.name}@{args.commit[:12]}"
@@ -486,6 +522,9 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
                 on_question=progress,
                 combine=args.combine,
                 answer_system=ans.ANSWER_PROMPTS[args.answer_prompt],
+                prune_with=_provider(argparse.Namespace(**{**vars(args), "model": args.prune_model}))
+                if args.prune_model
+                else None,
             )
     except store.psycopg.Error as e:
         return _fail(f"database: {type(e).__name__}")
@@ -506,6 +545,7 @@ def cmd_eval_answers(args: argparse.Namespace) -> int:
         "rewrite": not (args.no_rewrite or args.deep),
         "combine": args.combine,
         "deep": args.deep,
+        "prune_model": args.prune_model,
         "answer_prompt": args.answer_prompt,
         "frozen": args.frozen,
         "estimate": est,
@@ -593,7 +633,7 @@ def _model_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--yes", action="store_true", help="run after printing the estimate")
     p.add_argument(
         "--answer-prompt",
-        choices=["strict", "v0.2.0"],
+        choices=["strict", "grounded", "precise", "v0.2.0"],
         default="strict",
         help="strict: refuse unless a passage states the fact asked for; v0.2.0: the earlier prompt",
     )
@@ -711,6 +751,11 @@ def main(argv: list[str] | None = None) -> int:
         help="interleave passages for the original and the rewritten question instead of replacing",
     )
     ea.add_argument(
+        "--prune-model",
+        default=None,
+        help="a model that checks each citation and drops the ones that do not support their sentence",
+    )
+    ea.add_argument(
         "--deep", action="store_true", help="retrieve with deep retrieval (expand, pool, judge); no rewrite"
     )
     _model_args(ea)
@@ -737,6 +782,12 @@ def main(argv: list[str] | None = None) -> int:
     dp.add_argument("--workers", type=int, default=4, help="model calls in flight at once")
     _model_args(dp)
     dp.set_defaults(fn=cmd_eval_deep)
+
+    ct = sub.add_parser("eval-citations", help="check each citation in an answer report (model calls)")
+    ct.add_argument("--report", type=Path, required=True, help="a reports/answers-*.json file")
+    ct.add_argument("--workers", type=int, default=4)
+    _model_args(ct)
+    ct.set_defaults(fn=cmd_eval_citations)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")
     fr.add_argument("--commit", required=True)

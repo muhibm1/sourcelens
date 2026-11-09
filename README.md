@@ -196,6 +196,16 @@ scored once after freezing at `3539d7c`.
 | dev3 (123 drafted) | 108 of 123 (0.878) | **112 of 123 (0.911)** |
 | multi (two passages) | 15 of 15 | 15 of 15 |
 
+Are the citations right? The code-only score counts a citation as correct only when it is the
+one gold passage, so an answer citing the gold passage and a second true one scores 0.5 there
+(0.458 on held-out). `eval-citations` asks a different model (`claude-haiku-5-5`; Sonnet
+writes the answers) whether each cited passage states the sentence it is attached to. On the
+held-out answers, 56 of 61 citations do (0.918) and 20 of 24 answers have every citation
+supported; on dev2, dev and dev3, 0.82, 0.82 and 0.85 of citations. That check is the one
+number here a model gives, so it is reported beside the code-only score, never instead of it.
+Three ways to make the model cite more carefully (cite less, one fact per sentence, a second
+model pruning weak citations) each cost correct answers on dev and were not adopted.
+
 The three held-out misses: one passage deep retrieval never found (`h-04`), one answer that
 cited a related passage instead of the gold one, and one refusal with the gold passage shown.
 Three of four held-out traps were refused; the fourth is one of the two v0.2.0 flagged as

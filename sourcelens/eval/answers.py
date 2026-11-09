@@ -29,6 +29,7 @@ class QuestionResult:
     answer: ans.Answer
     cited_correct: list[int]
     cited_wrong: list[int]
+    shown: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         """Plain data for the report."""
@@ -41,6 +42,7 @@ class QuestionResult:
             "answer": self.answer.as_dict(),
             "cited_correct": self.cited_correct,
             "cited_wrong": self.cited_wrong,
+            "shown": self.shown,
         }
 
 
@@ -86,6 +88,7 @@ def run(
     on_question: Callable[[QuestionResult], None] | None = None,
     combine: bool = False,
     answer_system: str = ans.ANSWER_SYSTEM,
+    prune_with: ans.Provider | None = None,
 ) -> Summary:
     """Run every gold question; `retrieve` returns the top rows (with chunk_id, path, text) for a query.
 
@@ -115,10 +118,23 @@ def run(
         a = ans.answer(provider, item.question, rows[:k], answer_system)
         if a.completion:
             ledger.add(a.completion)
+        if prune_with is not None:
+            from .citations import prune
+
+            a = prune(prune_with, a, rows[:k])
         correct = [n for n in a.citations if item.matches(rows[n - 1]["path"], rows[n - 1]["text"])]
         wrong = [n for n in a.citations if n not in correct]
         qr = QuestionResult(
-            item.id, item.kind, item.question, rewritten, rank_orig, rank_rw, a, correct, wrong
+            item.id,
+            item.kind,
+            item.question,
+            rewritten,
+            rank_orig,
+            rank_rw,
+            a,
+            correct,
+            wrong,
+            [r["chunk_id"] for r in rows[:k]],
         )
         results.append(qr)
         if on_question:

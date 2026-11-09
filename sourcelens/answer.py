@@ -58,7 +58,22 @@ ANSWER_SYSTEM_STRICT = (
     "Otherwise answer in at most three sentences and cite the passage that supports each claim "
     "as [n]. Never use knowledge from outside the passages."
 )
-ANSWER_PROMPTS = {"v0.2.0": ANSWER_SYSTEM, "strict": ANSWER_SYSTEM_STRICT}
+ANSWER_SYSTEM_PRECISE = ANSWER_SYSTEM_STRICT + (
+    " Cite only a passage that itself states the claim it follows; a passage that merely relates "
+    "to the topic or repeats the context is not cited. Most answers need one citation; add a "
+    "second only when a different passage states a different part of the answer."
+)
+ANSWER_SYSTEM_GROUNDED = ANSWER_SYSTEM_STRICT + (
+    " Write one fact per sentence and put the citation right after it. Cite a passage only for a "
+    "fact that passage itself states; never cite a passage for background, and never state a fact "
+    "that no passage states."
+)
+ANSWER_PROMPTS = {
+    "v0.2.0": ANSWER_SYSTEM,
+    "strict": ANSWER_SYSTEM_STRICT,
+    "precise": ANSWER_SYSTEM_PRECISE,
+    "grounded": ANSWER_SYSTEM_GROUNDED,
+}
 
 _CITE = re.compile(r"\[(\d+)\]")
 

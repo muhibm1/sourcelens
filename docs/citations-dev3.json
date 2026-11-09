@@ -1,0 +1,2043 @@
+{
+ "answers_report": "reports/answers-dev3-20261109-141038.json",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "answers_checked": 122,
+ "citations": 284,
+ "unreadable": 0,
+ "supported_share": 0.845,
+ "answers_fully_supported": 91,
+ "answers_fully_supported_share": 0.746,
+ "per_answer": [
+  {
+   "id": "d3-001",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "When you propose a process change, a merge request is preferred over an issue description, and you should mention the people the change affects .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You should also never ask someone to create an issue when they can default to a merge request .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If the material isn't public by default, open a confidential issue with suggestions for the specific changes you're proposing .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-002",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The handbook says GitLab is not currently investigating a transition to a separate, external content management system or publishing platform, and it is not planning to migrate content into a wiki-style product .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-003",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "External channels with no activity in the last year are removed by CorpSec .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-004",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It's required so the call length isn't limited and so you can cloud record .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-005",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The shared activity tracker should be updated within 48 hours of each activity .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The shared activity tracker should be updated within 48 hours of each activity .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "The handbook also suggests doing it right after the event, in about 5 minutes or less .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-006",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's stock began trading publicly on October 14, 2021, on the Nasdaq Global Select Market under the ticker \"GTLB\" .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Another passage describes it as the Nasdaq Global Market .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-007",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The Retention part of the standardized logging lifecycle requires three things for log data: defining the necessary retention policies, providing a means to enforce them, and verifying that they are met .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It is one of five parts of the lifecycle, alongside Contribution, Production, Aggregation and Accessibility .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-008",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It is meant for individual user experiments that aren't impacted if powered off by the infrastructure or security team, or if data is lost due to systems change .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Use `test` only if the experiment affects multiple users and would be disruptive if powered off .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-009",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Calendar events can take up to 24 hours to appear after you join the Google Group, so a meeting within that window won't show up on its own .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-010",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Automated accessibility checks with axe-core cover at least 57% of the WCAG guidelines, which is the percent of accessibility issues that can be automated .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-011",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The migration covered all stateless services and some selected stateful ones, but the group deliberately chose not to migrate Gitaly because a new architecture is coming and they wanted to avoid effort on components that will soon be replaced .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "They plan to revisit it at the end of FY24Q2 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-012",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Design pairs usually meet once a week for 30 minutes to an hour, according to a Senior Product Designer's account of the Pair Design program .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Each pair stays together for six months before being swapped out .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-013",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Only TMR sees your ticket, and only the requested accommodations are shared with your manager or PBP as needed .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "Only TMR sees your ticket, and only the requested accommodations are shared with your manager or PBP as needed .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "You can also email them at teammemberrelations@gitlab.com .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You don't have to give a diagnosis, though you may be asked how your condition affects the essential functions of your job .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-014",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Join the GitLab Pride Google Group to get meeting invites .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You can also join the #lgbtq Slack channel , which is a space for LGBTQ people and allies in GitLab .",
+     "supported": false
+    },
+    {
+     "n": 7,
+     "claim": "You can also join the #lgbtq Slack channel , which is a space for LGBTQ people and allies in GitLab .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "Allies are welcome at TMRG activities unless an event is explicitly marked members-only .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-015",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The team member decides, since the handbook says each person has different needs and should configure the setup that works best for them .",
+     "supported": false
+    },
+    {
+     "n": 6,
+     "claim": "The team member decides, since the handbook says each person has different needs and should configure the setup that works best for them .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "GitLab empowers team members to spend company money as they would their own on a home office , and the equipment policy says \"We want you to set up your office the way you want it\" .",
+     "supported": false
+    },
+    {
+     "n": 7,
+     "claim": "GitLab empowers team members to spend company money as they would their own on a home office , and the equipment policy says \"We want you to set up your office the way you want it\" .",
+     "supported": false
+    },
+    {
+     "n": 7,
+     "claim": "That freedom has limits: the stipend has set amounts, and items outside the covered list need prior approval through Compass .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Needs beyond standard equipment can go through the Team Member Relations team for individualized assessment and pre-approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-016",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The Ally Lab Learning Group asks for one synchronous session of 30-45 minutes per week, at a time and place convenient for your timezone .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The group runs as a 4-week program .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-017",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Security reviews of externally contributed code focus on functionality that involves any of the following :\n\n- processing credentials or tokens\n- storing credentials or tokens\n- logic for privilege escalation\n- authorization logic\n- user and account access controls\n- authentication mechanisms",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-018",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Mek Stittri, VP of Quality, is the Executive Sponsor of the Improve Ops Quality working group .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "That group aims to mitigate future incidents by helping developers work on test coverage and by filling test gaps in high-risk product categories .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-019",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Before scheduling, ask whether asynchronous methods could achieve the outcome, and prefer async when it works efficiently .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Cancel meetings that lack a clear objective or adequate preparation, and don't hesitate to cancel recurring ones whose purpose has been served .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For the ones that remain, attach an agenda at least 72 hours ahead and make attendance optional so people can contribute asynchronously .",
+     "supported": false
+    },
+    {
+     "n": 5,
+     "claim": "For the ones that remain, attach an agenda at least 72 hours ahead and make attendance optional so people can contribute asynchronously .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-020",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "They are permanently destroyed after 90 days if they haven't been powered up since the sandbox automation scripts shut them down .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-021",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The VP of Product Management is the DRI for the CDF, and all changes to it are approved via the VP .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-022",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "This sends attendees to the preview version, and the document body should include instructions directing those with questions to the editable version .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-023",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Funds your group hasn't assigned or requested by the forecast deadline are reallocated by the DIB team to other initiatives, other TMxGs, or external partnerships .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "TMxG budgets are use-it-or-lose-it .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Forecast updates are due mid-January, April, July and October .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-024",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It marks an issue that has been completed and should be closed .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-025",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The Vue 3 working group was disbanded on October 10th 2024 in favor of smaller, more focused task groups, and the migration is not yet complete .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The main exit-criteria items were picked up by related task groups, and the final two (switching Vue Compat from mode 2 to mode 3, and switching to Vue 3 proper) will be picked up once they're unblocked .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-026",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "We can't switch right away because the ecommerce working group set prerequisites that must be completed before pursuing any build or buy recommendation, since they have blocked progress so far and would get worse with more investment .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "These include making Zuora the single source of truth for the product catalog and for what a customer has bought, and resolving that users map to subscriptions while Zuora accounts map to customers .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "On login, a customer can currently have two logins, a GitLab.com account and a customers.gitlab.com account, and these need to be merged into a single SSO system based on the GitLab.com account .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The Fulfillment plan does this by making GitLab.com SSO the only sign-in option for the Customers Portal, removing the legacy email and password sign-up and preparing for a future third-party e-commerce provider .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-027",
+   "pairs": [
+    {
+     "n": 3,
+     "claim": "The working group's exit criteria include \"Training for Engineering Managers and Product Managers to use Priority and Severity label effectively,\" and the same criteria refer to labels such as severity::1/severity::2 and priority::1/priority::2 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-028",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Jackie Porter is the DRI for the Enterprise Market Leadership effort .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Investment cases are approved by the VP of Product Management .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-029",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The first meeting with a newly assigned executive sponsor should be a 60-minute initial engagement session, with DIB facilitation where possible .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Use the Executive Sponsor Meeting Agenda template for it .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Use the Executive Sponsor Meeting Agenda template for it .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-030",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Email help@joinmodernhealth.com and ask for a provider who specializes in working with neurodiversity; the more specific you are, the better .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Modern Health has counselors and therapists who specialize in working with people across the spectrum of neurodiversity .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-031",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Pre-read or pre-work materials should be emailed to attendees at least 24 hours in advance .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-032",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The handbook says that protecting a delivery target while ignoring a failure that blocks customers serves the team's scorecard at the company's expense .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "An owner makes the impact visible, works with the people involved to change priorities where needed, and helps get the problem fixed, and we should be willing to explain a missed local target when the tradeoff is better for GitLab .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-033",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Solution blueprints should be successfully deployed in 5 major automotive customers .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "This is one of the exit criteria of the Automotive Development Working Group, which focuses on automotive software development use cases .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-034",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Updates for the Frontend Vision group are tracked every other week in the GitLab issue https://gitlab.com/gitlab-org/gitlab/-/issues/419576 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-035",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The Real-Time Working Group's meetings are recorded and publicly available on YouTube in the Real-Time Working Group playlist : https://www.youtube.com/playlist?list=PL05JrBw4t0KoMOc_LID1fKWWR4H_2n2hQ\n\nI'm assuming \"live-updating features\" means the Real-Time Working Group, since the passages don't describe its scope.",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-036",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The amount may vary slightly by location .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "This assumes your \"leadership meetup\" is an Executive Connect event, which is open to team members within about 60 minutes of the host city .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-037",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Expect at least two full weeks of general onboarding, with team-specific onboarding and training starting in the third week .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Expect at least two full weeks of general onboarding, with team-specific onboarding and training starting in the third week .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You're welcome to join your team's work in the first two weeks, but without pressure to contribute heavily .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You're welcome to join your team's work in the first two weeks, but without pressure to contribute heavily .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-038",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Michael McBride, the CRO, is the Executive Sponsor of the Revenue Globalization Working Group .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-039",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "All 3 live sessions are recorded, and cohorts are organized across timezones, so the accountability and book reading discussions happen in your working hours .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You can watch the recordings and collaborate with a cohort that meets in your timezone .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Recording access is removed 45 days after the last live session, 2022-01-11 , and the handbook notes that applications for this pilot are currently closed .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Recording access is removed 45 days after the last live session, 2022-01-11 , and the handbook notes that applications for this pilot are currently closed .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-040",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Once you pass, you'll receive an email with your certification that you can share on your personal LinkedIn or Twitter pages .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-041",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The owner list is in the description of [this GitLab issue](https://gitlab.com/gitlab-org/gitlab/-/issues/396707) .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "For areas that still have no owner, keep following the [Shared responsibility functionality](/handbook/product/categories/#shared-responsibility-functionality) guidance while GitLab continues seeking clarification on who owns them .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-042",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The executive sponsor of the Contributor Growth working group is Mek Stittri, who is the VP of Quality .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "That group's goal is to produce substantial and sustained increases in community contributors and contributions .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-043",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "That decision drew on investigation, proofs of concept, research, interviews and several implementation proposals .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "A later page on the database scalability effort says the market solutions didn't fit financially or in product terms, since they would have forced a solution that was difficult, if not impossible, to ship as part of the product .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Separately, analysis showed the current architecture should handle needs for the next 12 months, which greatly reduced the urgency of database scalability .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-044",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab first achieved non-GAAP operating profit in the third quarter of fiscal year 2024 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-045",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Aon Hewitt research found that a 5% increase in team member engagement led to a 3% increase in revenue the following year .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-046",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "They have no separate budget line, and instead work with the parent TMxG leads on budget requests using the parent's existing TMxG allocation .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-047",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab says this gives useful insight even when a candidate has never worked remotely .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Screening for self-management attributes during the interview process is described as fairly easy .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-048",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "It is one of the Working Group status labels, along with `wg-status::Not Started`, `wg-status::Ready`, `wg-status::In Progress` and `wg-status::Complete` .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "If your effort is the Lighthouse Metric Definitions working group, also apply the `WorkingGroup::LighthouseMetric` label so the issue is tracked team-wide .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-049",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Christopher Lefelhocz, Senior Director of Development, is the Executive Stakeholder for the GitHost Migration Working Group, which handled migrating the key customer from GitHost.io to GitLab.com .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "Christopher Lefelhocz, Senior Director of Development, is the Executive Stakeholder for the GitHost Migration Working Group, which handled migrating the key customer from GitHost.io to GitLab.com .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-050",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Rails needs to remove keep-around references once no entity needs them anymore .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "This is one of the working group's exit criteria, alongside tracking the references it creates and the entities that depend on the Git objects, and preventing the references from being created in an unbounded way .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-051",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The task group explicitly decided not to bring any components or directives closer to `MODE: 3` compatibility, because it doesn't block adoption of @vue/compat .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-052",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You're expected to dedicate 2-3 hours a month, including the monthly meeting .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The minimum commitment is one year .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-053",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Use the principle emoji (⚡ Speed with Quality, 🎯 Ownership Mindset, 🤝 Customer Outcomes) when recognizing or referencing the principles, for example in `#thanks` posts and discretionary bonus nominations .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Culture of Excellence does not get one, because it is the baseline expected from everyone rather than something tagged .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-054",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's database load balancing sticks to the primary after a first write or when an explicit transaction is opened, so a read that follows a write or sits inside a transaction can't go to a replica .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "This is easy to miss, because it isn't obvious that an earlier write or transaction is what keeps the query on the primary .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Check the wider context to confirm the query can be sent to a replica .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-055",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Mentors and mentees meet every other week for 30 minutes, for a total of 5 months (with the option to extend) .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The sessions are led by the mentee and should focus on specific goals, and attendance is required .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Both mentors and mentees must be able to commit to meeting bi-weekly for at least 30 minutes for the whole program .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Both mentors and mentees must be able to commit to meeting bi-weekly for at least 30 minutes for the whole program .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-056",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Migrating to a new framework also added complexity that made maintenance and debugging harder than expected, and overcoming these roadblocks would take substantial time and resources away from other testing improvements .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The group then closed and recommended improving coverage and reducing flakiness within the existing Capybara/RSpec framework .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-057",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab encourages everyone to dedicate **a few hours a week** to social calls or coffee chats with anyone in the company .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "GitLab encourages everyone to dedicate **a few hours a week** to social calls or coffee chats with anyone in the company .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "GitLab encourages everyone to dedicate **a few hours a week** to social calls or coffee chats with anyone in the company .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The goal is to get to know the people you work with and build relationships .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-058",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Registration takes less than 5 minutes once you receive the emailed invitation .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-059",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Under the standard terms, fees must be paid without any withholding or deduction, and if withholding is required, the customer pays it themselves and cannot reduce the amount paid to GitLab .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Under the standard terms, fees must be paid without any withholding or deduction, and if withholding is required, the customer pays it themselves and cannot reduce the amount paid to GitLab .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The Billing FAQ says the same: all applicable fees are due per the terms of service, and the customer pays any required withholding itself .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-060",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-061",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "This lets team members quickly tell they're an External Consultant and allows the accounts to be audited .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-063",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Director of Sales Operations .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-064",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The suggested cadence is to meet every other week for 30-45 minutes, or to spend that time every other week communicating asynchronously .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Agree on this with your mentor up front, along with a timeframe of 3-6 months .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For example, the Finance Mentorship Program uses 30-minute sessions every other week .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-065",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Under the legacy vendor terms, payment is due net sixty (60) days from the date of the Invoice, unless a Transaction Document or similar agreement executed by GitLab says otherwise .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-066",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Under the standard terms, fees are paid without any withholding or deduction, and the customer pays any required withholding itself without reducing the amount owed to GitLab .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Under the standard terms, fees are paid without any withholding or deduction, and the customer pays any required withholding itself without reducing the amount owed to GitLab .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "GitLab's pricing assumes the customer absorbs withholding taxes, so if GitLab is asked to absorb it, a reasonable response is to raise the subscription price .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-067",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The column can only be nullable (`NULL`) or not-null with a default (`NOT NULL DEFAULT x`) .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You should also annotate it with a PostgreSQL comment marking it as JiHu-specific .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-068",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Finance team mentoring pairs meet every other week for 30 minutes, for up to 3 months with a possible extension, as long as both people stay engaged .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Note that the Finance Mentorship Program is not currently active .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-069",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Candidates must submit a GitLab username before the CES can schedule the technical interview .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Once the username is received, the CES should check that it is valid and in URL format, and only then proceed with scheduling in ModernLoop .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-070",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Panel interviews are conversations, not tests, so you should avoid difficult or \"trick\" questions .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If a candidate needs to prepare for, or will be put on the spot with, a question designed to test their knowledge, that belongs in a session with a smaller audience .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Instead, focus on questions about the candidate's experience, history, and opinions .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-071",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Complete your review by then and leave a note on the platform saying when you finished your asynchronous contributions .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If no work has been submitted on the MR 24 hours before the interview, the interviewer notifies the CES team, who will cancel the interview .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-072",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Reach out to your leader and your People Business Partner (PBP) .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Your PBP is there to help you talk through team challenges and work through different plans for success .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "As a new manager, you can also draw on the Learning and Development team and a peer network of experienced colleagues for support .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-073",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The manager should review the survey results first, and the anonymous results are then suggested to be shared with the team .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You can share them in a sync meeting, in a tracking issue (using the team tracking issue template), or both, to discuss trends and agree on action items from each question's data .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-074",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Your manager should work with you, your coworker, and your assigned People Business Partner (PBP) to help foster a resolution .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The first step is still for the two of you to try to address the situation yourselves .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-075",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "At minimum, two regularly scheduled synchronous 1-1s per month, barring any PTO or leave from work .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The handbook also advises scheduling 1-1s at least once a week, with the sync or async choice left to you and your manager .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-076",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Team members complete the online assessment in that time .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-077",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Complete the Invention Disclosure Form and email it to intellectualproperty@gitlab.com .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Yes, submit it even if you're unsure it's novel, because people tend to be too conservative about what counts as an invention, and the Legal and Corporate Affairs Team and external patent specialists decide whether to file .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Until an application is filed, keep all discussion and code related to the idea internal and closed source, and don't release the software .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-078",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The company aims to have 85% of its leadership community (manager level) graduate from Elevate, its Leadership Development course, by the end of FY24 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-079",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Missing that window means you forfeit the prize, and the sponsor may award it to an alternate winner .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "The conference sweepstakes rules also say you must accept the prize by email within 10 days of notification .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-080",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You can do this through the Software interface or by written notice to GitLab, at any time from the Subscription Start Date up to 30 days before expiration .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Otherwise the subscription automatically renews for a successive 12-month term .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-081",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Take a screenshot of the post, then message the company's VP of Legal, Corporate in the #safe Slack channel and include the screenshot .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "After taking the screenshot, remove the post immediately .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The VP of Legal, Corporate and the Vice President, Investor Relations will then review it and advise on any further action .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-082",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's total liability arising out of or related to the testing agreement is capped at USD $1,000.00 in the aggregate, whether the claim is in contract, tort (including negligence or strict liability), or otherwise .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "GitLab's total liability arising out of or related to the testing agreement is capped at USD $1,000.00 in the aggregate, whether the claim is in contract, tort (including negligence or strict liability), or otherwise .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "The cap is the same in v1 through v4 .",
+     "supported": false
+    },
+    {
+     "n": 4,
+     "claim": "The cap is the same in v1 through v4 .",
+     "supported": false
+    },
+    {
+     "n": 5,
+     "claim": "The cap is the same in v1 through v4 .",
+     "supported": false
+    },
+    {
+     "n": 6,
+     "claim": "The cap is the same in v1 through v4 .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "GitLab is also not liable for indirect, consequential or similar damages, such as lost revenue or lost data .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-083",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Under the current agreement, you can opt out of renewal through the Software interface or by written notice to GitLab, at any time from the Subscription Start Date until 30 days before the term ends .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-084",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "If GitLab's verification confirms that Plan Users are using Ultimate features beyond the Agile Planning Features, it can invoice the Upgrade Price multiplied by the number of those users, prorated through the rest of the Subscription Term .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The customer must pay this whether or not an Order Form has been signed .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The V1 terms say the same, but refer to an Amended Order Form not having been executed .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-085",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "According to the handbook, a banned account may be reinstated when :\n\n- The content in question has been removed.",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Requests are evaluated case by case, and a reinstated account that violates the Terms of Use again within 12 months may be permanently banned .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-086",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab anticipates donating up to 5,000 seats a year to Registered Nonprofit Organizations, and once that is met the application stays closed for the year .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "GitLab anticipates donating up to 5,000 seats a year to Registered Nonprofit Organizations, and once that is met the application stays closed for the year .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For calendar year 2026 the in-kind program is limited to 5,000 seats, with each organization eligible for up to 20 seats .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-087",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If GitLab learns or has reason to suspect that a user is under 13, it will close that account .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If GitLab learns or has reason to suspect that a user is under 13, it will close that account .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The exception is Educational Licenses, under which GitLab may knowingly collect information from children under 13 .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The exception is Educational Licenses, under which GitLab may knowingly collect information from children under 13 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-088",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "No, event data is not collected by default from air-gapped instances .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The same applies to instances on an offline license, or ones already approved by Sales or Customer Support for disabling Operational Service Ping Data .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "This FAQ covers event collection for GitLab Self-Managed and Dedicated .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-089",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The current Subscription Agreement says either party can give notice of non-renewal 30 days prior to expiration, and the Customer can also opt out through the Software interface or by written notice to GitLab, at any time from the Subscription Start Date until 30 days before the term ends .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-090",
+   "pairs": [
+    {
+     "n": 5,
+     "claim": "You have 10 days from the notification to accept the prize by email as the Sponsor directs .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you miss it, you forfeit the prize and the Sponsor may award it to an alternate winner .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-091",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Text should have a contrast ratio of at least 4.5:1 against its background, per WCAG 2.2 success criterion 1.4.3 Contrast (Minimum, Level AA) .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "This applies to text and images of text, unless an exception in the criterion applies .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "The handbook also suggests the WebAIM Contrast Checker to verify contrast in video content .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-092",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Otherwise it automatically renews for a successive 12-month term .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You can opt out through the Software interface or by written notice to GitLab, at any time from the Subscription Start Date until 30 days before expiration .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-093",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If you believe your immediate manager is involved, you can report to GitLab's Chief Legal Officer .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You can also go to the next level of management, a People Business Partner, or Team Member Relations, or report anonymously through Lighthouse Services .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Complaints can be raised verbally or in writing, and the report should be as detailed as possible, including the names of everyone involved and any witnesses .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-094",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Customers represent and warrant that they will not use AI Functionality to create, train, or improve, directly or indirectly, a similar or competing foundational or large language model or other generative AI service that competes with the provider of the applicable GitLab Model or Customer Model .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Customers represent and warrant that they will not use AI Functionality to create, train, or improve, directly or indirectly, a similar or competing foundational or large language model or other generative AI service that competes with the provider of the applicable GitLab Model or Customer Model .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "The Acceptable Use Policy also bars using AI-powered services to train an AI model without GitLab's prior written consent .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-095",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Then gather more context than you think they need .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Reach out early, say specifically what you're asking for, and include any deadlines so they can triage your request .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "If it's an individual employment query, request support through Compass .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-096",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "GitLab's total liability under the Testing Agreement is capped at USD $1,000.00 in the aggregate, whether the claim is based on contract, tort (including negligence), strict liability, or otherwise .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "GitLab's total liability under the Testing Agreement is capped at USD $1,000.00 in the aggregate, whether the claim is based on contract, tort (including negligence), strict liability, or otherwise .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "GitLab's total liability under the Testing Agreement is capped at USD $1,000.00 in the aggregate, whether the claim is based on contract, tort (including negligence), strict liability, or otherwise .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The cap is the same in the current agreement and in v4 and v5 .",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "The cap is the same in the current agreement and in v4 and v5 .",
+     "supported": false
+    },
+    {
+     "n": 4,
+     "claim": "The cap is the same in the current agreement and in v4 and v5 .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "GitLab also isn't liable for indirect, consequential, or similar damages, including loss of revenue or loss of data .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "GitLab also isn't liable for indirect, consequential, or similar damages, including loss of revenue or loss of data .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "GitLab also isn't liable for indirect, consequential, or similar damages, including loss of revenue or loss of data .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-097",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "government official, and the combined total for the same official can't exceed $50 USD per calendar year .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Note that the expense policy separately prohibits providing anything of value, including meals, to any government official or government customer , so a meal may not be allowed at all, regardless of the $20 cap.",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-098",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Submit the request at least 90 days before the event or purchase date, and no more than once per year .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You must first talk to your manager, and the request is only fully approved once all stakeholder checkboxes on the LACA Expenditure Request Issue Template are complete .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-099",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "states .",
+     "supported": false
+    },
+    {
+     "n": 5,
+     "claim": "Giveaways are one of the event types covered by the same legal approval process .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Individual prizes should also stay at or under US$1,999.00 .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-100",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "the following day .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "Over time your team will start taking smaller steps on their own, which frees you to focus on guidance and course correction .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-101",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Schedule at least two follow-up calls for the week after their start date, and at least one follow-up call for the rest of the first month .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Since it differs from person to person, you can also ask them whether they'd prefer more or fewer calls per week .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-102",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab encourages you to learn and develop skills without pressure to seek promotion, and team members won't be thought less of or penalized if they don't see promotion as a measure of success .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you feel you aren't being supported in this, you can reach out to People Operations or your People Business Partner .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-103",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Access to people data goes through an access request, and the VP, People Operations and Technology must approve it before it's provisioned .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you're an Analytics Engineer or Data Analyst, you also need a business reason and approval from the People Team, as the data owners .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-104",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab reimburses ground transport (Uber, Lyft, Taxify, Via, or another vendor of your choice) for all team members who need to get out of their location to a safe location .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Submit the reimbursement through Navan Expense .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-105",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The PTO days used are divided by the number of days the person actually worked, then multiplied by the total days in the period: (# PTO Days Used / # Days Worked) * # Days in Period .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "This normalizes usage for team members who did not work every day of the reporting period, so their figure reflects the days they would have used over the full period based on actual usage .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-106",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "File your request using the issue templates in the People Analytics project: https://gitlab.com/gitlab-com/people-group/people-analytics/general/ .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-107",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The general mentoring guidance suggests meeting every other week for 30-45 minutes, or spending that time communicating asynchronously, over a timeframe of 3-6 months .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Specific programs set the same biweekly rhythm with slightly different details: the Women TMRG program uses 30-minute sessions for 5 months , and the Finance program uses 30-minute sessions for up to 3 months .",
+     "supported": false
+    },
+    {
+     "n": 4,
+     "claim": "Specific programs set the same biweekly rhythm with slightly different details: the Women TMRG program uses 30-minute sessions for 5 months , and the Finance program uses 30-minute sessions for up to 3 months .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-108",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You need at least twice as many days of notice as the length of your absence, so for a 4-day absence that is at least 8 business days .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "You need at least twice as many days of notice as the length of your absence, so for a 4-day absence that is at least 8 business days .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "The handbook's own example is 6 business days of notice for 3 days off .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "Share your plans earlier if you can, since 2-3 weeks ahead is the suggested practice .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-109",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab recommends waiting until your start date, when you'll receive a virtual card with funds for equipment .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you buy before starting, email expenses@gitlab.com right away, because those purchases count against your onboarding funds .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-110",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Avoid \"significantly improved,\" because adjectives and adverbs are imprecise and make it hard for the reader to see your true impact and exact contribution .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Instead, state the measured change, such as \"reduced Time to First Byte (TTFB) by an average of 180ms for the 5 most visited Plan endpoints\" .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Make the numbers meaningful, for example \"increased monthly page views by 25% over a 3 month period, from 8 million to 10 million,\" so the reader doesn't need to investigate further .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-111",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The Program Manager from the DRI team leads the project end-to-end, while the other Program Managers partner with them from their own team's perspective .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-112",
+   "pairs": [
+    {
+     "n": 4,
+     "claim": "If you email the Team Member Relations team at teammemberrelations@gitlab.com about a private matter, they will respond within one business day .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-113",
+   "pairs": [
+    {
+     "n": 4,
+     "claim": "Time Off by Deel sets your Slack status and turns on \"Do Not Disturb\", but this requires individual permission setup .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "As a backup, you can remove Slack from your phone or at least turn off its notifications .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The Ireland, France and Australia policies also list these options for both Slack and Gmail on your phone: log out, remove the app, pause the app, or configure it to send no notifications .",
+     "supported": false
+    },
+    {
+     "n": 2,
+     "claim": "The Ireland, France and Australia policies also list these options for both Slack and Gmail on your phone: log out, remove the app, pause the app, or configure it to send no notifications .",
+     "supported": false
+    },
+    {
+     "n": 3,
+     "claim": "The Ireland, France and Australia policies also list these options for both Slack and Gmail on your phone: log out, remove the app, pause the app, or configure it to send no notifications .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-114",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "France-based team members receive a minimum of €57.20 per month toward home remote work expenses (wifi, heating, electricity, etc.), provided your actual monthly remote work expenses reach at least that amount, and up to the limits in the expenses policy .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Expenses must be backed by receipts and justification, and are handled through Navan .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Separately, you also receive a €50 gross monthly occupational allowance (indemnité de sujétion), which is part of your fixed remuneration .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-115",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Under GitLab India Private Limited's policy, the complaint must be made in writing within 3 months of the incident, or within 3 months of the last incident if there was a series .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The Internal Committee may, at its sole discretion, extend that by up to 3 more months if circumstances prevented you from filing in time .",
+     "supported": true
+    },
+    {
+     "n": 4,
+     "claim": "Other places have different deadlines, for example 300 days for a Maine Human Rights Commission complaint and 360 days for Vermont .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "Other places have different deadlines, for example 300 days for a Maine Human Rights Commission complaint and 360 days for Vermont .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-116",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The handbook says 12 GB is a good start, since RubyMine can peak at 10 GB or more during indexing on the GitLab project .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Set it under `Help menu -> Change Memory Settings` by changing `Maximum heap size` to `12000` MiB, or higher if you can spare it without hurting system performance .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-117",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "PyCharm is one of the commonly used JetBrains products that doesn't need an Access Request .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You can activate a license yourself using the license server URL `https://gitlab.fls.jetbrains.com` and logging in via Okta .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The exception is onboarding a larger set of users (5 or more), which does need an Access Request .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-118",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Passage  gives these tips for avoiding limits:\n\n- Set the thinking mode appropriately.",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Extended seems to support more uploaded context and generated content .",
+     "supported": false
+    },
+    {
+     "n": 1,
+     "claim": "- Set the response mode to Concise to shorten Claude's responses .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "- Before re-prompting, edit your previous prompt to include the new ask .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Ask Claude to make only the requested changes, iteratively, because 3.7 tends to build out more than you ask .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "You would miss the improvements in 3.7 .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-119",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "In Brazil you must submit your vacation request at least 30 days in advance, though the handbook recommends 45 days so statutory compliance reporting is accurate .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Under the Statutory Leave allowance, you also can't start your vacation on a Thursday or Friday .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-120",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You will automatically be enrolled in the Medical Waiver Allowance, which is a **$150** monthly benefit allowance .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "This happens if you don't choose a plan within your 30-day enrollment window, and you also won't have other optional coverage .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-121",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Log in to Workday through Okta, open your direct report's profile, go to the Documents tab, and expand the \"Annual Compensation Review Total Rewards Statements\" folder .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "From there you can open the document for a quick view or download it .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The summary covers managers of team members with equity grants on or before September 3, 2021, and it excludes RSU grants .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If the Documents tab isn't available, contact total-rewards@gitlab.com .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "d3-122",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "d3-123",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For questions about compensation, benefits or equity, you can contact People Operations through Compass, which will answer or route you to the right person or team .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "For pay specifically, you can reach out to Total Rewards .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "For questions on what stock grant should be offered to a new hire, email the Compensation and Benefits team at `total-rewards@gitlab.com` .",
+     "supported": false
+    }
+   ]
+  }
+ ]
+}

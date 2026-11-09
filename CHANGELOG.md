@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.2 (2026-11-09)
+
+Held-out citations, checked once on the frozen v0.3.1 answers (replayed, no new answer calls):
+56 of 61 support their sentence (0.918); 20 of 24 answers fully supported.
+
+- `eval-citations`: a second model (Haiku; Sonnet answers) checks that each cited passage
+  states its claim. dev2 0.821, dev 0.824, dev3 0.845, multi 0.88 of citations supported.
+- Answer reports record the chunk ids shown to the model.
+- Options measured and not adopted: `--answer-prompt precise` and `grounded`, and
+  `--prune-model`; each lost correct answers on dev (dev3 0.911 to 0.870 to 0.886).
+
 ## v0.3.1 (2026-11-09)
 
 Held-out answers, scored once: 21 of 24 cite the gold passage (0.875, from 12 of 24 in v0.2.0).

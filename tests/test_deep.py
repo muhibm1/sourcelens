@@ -62,3 +62,35 @@ def test_judge_cuts_long_passages():
     assert "[1] (finance/expenses.md > Receipts)" in p.user
     assert " ..." in p.user
     assert len(p.user) < 400
+
+
+def test_claims_pairs_each_citation_with_its_sentence():
+    """Each [n] is paired with the sentence it sits in, citation marks removed."""
+    from sourcelens.eval import citations
+
+    text = "Leave is 16 weeks [1]. It runs with statutory leave [1][3]. Ask HR."
+    assert citations.claims(text) == [
+        (1, "Leave is 16 weeks ."),
+        (1, "It runs with statutory leave ."),
+        (3, "It runs with statutory leave ."),
+    ]
+
+
+def test_check_reads_verdicts_and_marks_gaps():
+    """Booleans are kept in order; a missing or non-boolean verdict is None."""
+    from sourcelens.eval import citations
+
+    p = Scripted('{"supported": [true, "yes"]}')
+    out = citations.check(p, [(1, "a"), (2, "b"), (3, "c")], {1: "x", 2: "y", 3: "z"})
+    assert out == [True, None, None]
+
+
+def test_prune_drops_only_unsupported_marks():
+    """A citation judged unsupported loses its mark; the others and the text stay."""
+    from sourcelens.eval import citations
+
+    a = ans.Answer("Leave is 16 weeks [1][2]. Ask HR [3].", [1, 2, 3])
+    rows = [{"text": "x"}, {"text": "y"}, {"text": "z"}]
+    out = citations.prune(Scripted('{"supported": [true, false, true]}'), a, rows)
+    assert out.text == "Leave is 16 weeks [1]. Ask HR [3]."
+    assert out.citations == [1, 3]

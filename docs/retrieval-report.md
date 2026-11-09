@@ -610,6 +610,36 @@ asker may read, and the judge reads only the pool those arms return; the expansi
 question, never a passage. Measured: zero chunks leaked to a denied asker at any stage and zero
 of 36 gold passages surfaced, on dev and on dev2; authorized recall@5 0.978 and 0.935.
 
+## Citations: does each cited passage state its claim (v0.3.2)
+
+Raw: `citations-*.json`. The code-only citation precision counts only the gold anchor's passage,
+so it is capped near 0.5 for an answer that cites two passages, however true both are. With
+deep retrieval, Sonnet's answers cite about two passages each (2.5 on dev2). `eval-citations`
+checks each (passage, sentence) pair with `claude-haiku-5-5`, a different model from the one
+that answered, which sees only the sentence and the full passage.
+
+| set | code-only precision | citations supported | answers with every citation supported |
+| --- | --- | --- | --- |
+| held-out, frozen v0.3.1 answers, checked once | 0.458 | **0.918** (56 of 61) | 20 of 24 |
+| dev2 | 0.374 | 0.821 | 34 of 48 |
+| dev | 0.449 | 0.824 | 34 of 47 |
+| dev3 | 0.557 | 0.845 | 91 of 122 |
+| multi | 0.649 | 0.88 | 13 of 15 |
+
+Reading the dev2 rejects by hand: most are sentences carrying two facts with one citation that
+states only one of them, or a citation to a passage that names the topic but not the rule.
+Three fixes were measured on dev and rejected because each lost correct answers: a prompt that
+cites less (dev2 correct 0.935 to 0.870), a one-fact-per-sentence prompt (0.935 to 0.848, dev3
+0.911 to 0.878) and a second Sonnet call that prunes unsupported citations (0.935 to 0.913,
+dev3 0.911 to 0.870, supported share only 0.82 to 0.86). The two checkers also disagree on
+borderline pairs, so this measure has its own noise of a few points.
+
+Traps: the held-out trap answered (`h-trap-02`) is one of the two flagged as answerable when
+v0.2.0 was scored; on dev, the only trap answered is `trap-02`, the Brazil leave question the
+handbook does answer. On traps the handbook really cannot answer, every one was refused on dev
+and held-out; dev2's `trap-05` (a Japan meal allowance, answered with the global $120 daily
+cap) is arguable. The pinned split is not edited.
+
 ## What the gold set is, and what it is not
 
 Fifty-one questions written by one person in one sitting against pages he had just read. That
