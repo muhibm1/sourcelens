@@ -18,7 +18,9 @@ company-policy sections (624 pages, 8.9 MB of Markdown) at a pinned commit, and 
 hand-written set of questions whose answers are known.
 
 Everything runs locally. Embeddings and reranking use small open models on the CPU; nothing is
-sent to any service, and the whole evaluation reruns from a clean checkout in minutes.
+sent to any service. A clean checkout first builds the index, which takes about 45 minutes on a four-core
+machine (see "Run it"); with the index built, the answer-quality replay from the recorded model replies takes
+about 9 minutes.
 
 ## Results
 
