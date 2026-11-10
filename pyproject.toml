@@ -7,7 +7,7 @@ name = "sourcelens"
 version = "0.3.0"
 description = "Retrieval-augmented question answering over a public company handbook, with the evaluation as the headline."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
   "fastembed==0.9.1",          # Apache-2.0: ONNX embeddings and cross-encoder reranking, no torch
@@ -27,7 +27,7 @@ include = ["sourcelens*"]
 
 [tool.ruff]
 line-length = 110
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
