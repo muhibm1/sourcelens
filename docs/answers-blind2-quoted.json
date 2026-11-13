@@ -1,0 +1,4453 @@
+{
+ "gold": "gold/blind2.jsonl",
+ "gold_sha256": "7b13eab066886aa1426e487949841c3cb815fe9479975fc50bb2a77e7f234c91",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index",
+ "model": "claude-sonnet-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": false,
+ "combine": false,
+ "deep": true,
+ "prune_model": null,
+ "answer_prompt": "quoted",
+ "frozen": null,
+ "estimate": {
+  "model": "claude-sonnet-5-5",
+  "questions": 100,
+  "calls": 200,
+  "input_tokens": 402950,
+  "output_tokens": 19000,
+  "dollars": 0.9959,
+  "priced": true
+ },
+ "summary": {
+  "scored": 85,
+  "traps": 15,
+  "k": 10,
+  "recall_original": 0.988,
+  "recall_rewritten": null,
+  "answered_with_correct_citation": 0.953,
+  "citation_precision": 0.734,
+  "false_refusals": 1,
+  "trap_refusals": 13,
+  "ledger": {
+   "model": "claude-sonnet-5-5",
+   "calls": 66,
+   "cached": 34,
+   "input_tokens": 599984,
+   "output_tokens": 21448,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 0,
+  "answered_gold_missing": 1,
+  "per_question": [
+   {
+    "id": "b2-001",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Vendor payments are set up and released every Thursday [1]. To make the Thursday run, an invoice must be received and fully approved by end of day Wednesday [1]. Payment runs are on Thursdays except during month-end closing week and big holidays, and funds can take 1-5 business days to reach the vendor's bank [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Vendor payments are set up and released every Thursday.",
+       "passage": 1,
+       "quote": "Payments are set up each **Thursday** and the money is released to vendors through the respective payment systems.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "To make the Thursday run, an invoice must be received and fully approved by end of day Wednesday.",
+       "passage": 1,
+       "quote": "it must have been received and fully approved by Wednesday (EOD)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Payment runs are on Thursdays except during month-end closing week and big holidays, and funds can take 1-5 business days to reach the vendor's bank.",
+       "passage": 2,
+       "quote": "Payment Runs are completed on Thursdays with exception during month-end closing week and big holidays.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "d8b1373f244ec9c1",
+     "4088c4623afac623",
+     "32fe64c04e2c5727",
+     "9b5695f750ba9980",
+     "5a0abc803c020c35",
+     "16bd29b4d986a849",
+     "0b58c0e2949b8362",
+     "ff3cc44c9e5549ca",
+     "0873be9782631e25",
+     "44617c4dca06e5fc"
+    ]
+   },
+   {
+    "id": "b2-002",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Invoices are allowed a 10% tolerance over the PO amount [1]. Overages beyond the tolerance of up to $1,000 USD are reviewed by AP and routed to FP&A for approval [1]. Overages beyond the tolerance that exceed $1,000 USD are not processed and require a PO change request [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Invoices are allowed a 10% tolerance over the PO amount.",
+       "passage": 1,
+       "quote": "All invoices are subject to a 10% PO tolerance.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Overages beyond the tolerance of up to $1,000 USD are reviewed by AP and routed to FP&A for approval.",
+       "passage": 1,
+       "quote": "Amounts up to $1,000 USD (or local currency equivalent) will be reviewed by the AP Team and routed to FP&A for approval.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Overages beyond the tolerance that exceed $1,000 USD are not processed and require a PO change request.",
+       "passage": 1,
+       "quote": "Amounts exceeding $1,000 USD will not be processed and require a PO change request.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4088c4623afac623",
+     "60398a2d8a5c2851",
+     "ff3cc44c9e5549ca",
+     "1b211f6cd990dbde",
+     "f3f4e5f1baf34899",
+     "d8b1373f244ec9c1",
+     "48a78ab27952032d",
+     "8df22b471dbd2214",
+     "c7b37e07b840f447",
+     "14a745848593d3f1"
+    ]
+   },
+   {
+    "id": "b2-003",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The Business Travel Accident Policy pays up to $2,500 per trip for lost baggage, subject to $1,250 per item/set and a maximum of 2 bags [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The Business Travel Accident Policy pays up to $2,500 per trip for lost baggage, subject to $1,250 per item/set and a maximum of 2 bags.",
+       "passage": 1,
+       "quote": "lost baggage up to $2,500 per trip, subject to $1,250 per item/set and max 2 bags",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4655d42d070bfa84",
+     "5eea1c3a487a26b5",
+     "2bf6a99d03406264",
+     "dff8a1e3bd85292d",
+     "bfb6a81a9e74467c",
+     "74f39664cdce276b",
+     "834fcef1dae46362",
+     "0778983f6a21ff4f",
+     "38edc8863a88f55f",
+     "4f698139d2e49f75"
+    ]
+   },
+   {
+    "id": "b2-004",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Children are covered under the business travel accident policy's family coverage when traveling with you, but only if they are under 26 [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Children are covered under the business travel accident policy's family coverage when traveling with you, but only if they are under 26.",
+       "passage": 1,
+       "quote": "Includes spouse, domestic partners, and children under 26 when traveling with you",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5eea1c3a487a26b5",
+     "dff8a1e3bd85292d",
+     "2bf6a99d03406264",
+     "4655d42d070bfa84",
+     "bfb6a81a9e74467c",
+     "97efd19b50bad004",
+     "ab797f53abc7e888",
+     "74f39664cdce276b",
+     "cded8166d2a69b1f",
+     "c181335c419a471d"
+    ]
+   },
+   {
+    "id": "b2-005",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You have ten business days from the date you receive GitLab's notice to submit a DMCA counter notice to dmca@gitlab.com [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You have ten business days from the date you receive GitLab's notice to submit a DMCA counter notice to dmca@gitlab.com.",
+       "passage": 1,
+       "quote": "the content owner may submit a DMCA counter notice to dmca@gitlab.com within ten (10) business days of the date of receiving our notice",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "7c0bf2d65077b752",
+     "ab2e1fbb0541d459",
+     "66377140f1d8d816",
+     "9d406c3136df1468",
+     "cc340e447c4fbc62",
+     "7b93a07656bb41a7",
+     "70f974a780117810",
+     "5dd12230d06076bb",
+     "b571288f9ad28084",
+     "87bebe6dd1fe98b9"
+    ]
+   },
+   {
+    "id": "b2-006",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab will preserve the user's information for 90 days after receiving a formal law enforcement request, while a court order or other legal process is pending [1]. Law enforcement can request one extension of an additional 90 days [1]. If no extension is requested or legal process served before the period expires, the preserved information is deleted [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab will preserve the user's information for 90 days after receiving a formal law enforcement request, while a court order or other legal process is pending.",
+       "passage": 1,
+       "quote": "GitLab will preserve User Information for ninety (90) days upon receipt of a formal request from law enforcement in connection with an official criminal investigation",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Law enforcement can request one extension of an additional 90 days.",
+       "passage": 1,
+       "quote": "Law enforcement may request one (1) extension of the preservation request for an additional ninety (90) days.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If no extension is requested or legal process served before the period expires, the preserved information is deleted.",
+       "passage": 1,
+       "quote": "the preserved information will be deleted after the preservation period expires",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b5b2b0be9b6e2c88",
+     "f019491ba3f324f6",
+     "7b3e98edfe1162fa",
+     "79949566f889b504",
+     "9af26590c63442ce",
+     "83650347d5694383",
+     "4fee070b9aa96709",
+     "ec76bc94cc70c084",
+     "9fceb28f8f12e74a",
+     "73638d5bb4faedea"
+    ]
+   },
+   {
+    "id": "b2-007",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab covers 66% of the cost of family members you add to the UK AXA PPP private medical plan [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab covers 66% of the cost of family members you add to the UK AXA PPP private medical plan.",
+       "passage": 1,
+       "quote": "you can add family members with GitLab covering 66% of their costs.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b5fbbef49a99f95c",
+     "0516a1066a9856d9",
+     "45838f1f8a8df233",
+     "ab797f53abc7e888",
+     "5cf1718ae8b50790",
+     "2e0499fcec4734cf",
+     "54357395e48cc1f6",
+     "8136d01c541a6dc9",
+     "066c7a26fcc6a293",
+     "21e760ff91224c07"
+    ]
+   },
+   {
+    "id": "b2-008",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "On the UK AXA PPP private medical plan, dental coverage is £400 per year, with 80% reimbursement [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "On the UK AXA PPP private medical plan, dental coverage is £400 per year, with 80% reimbursement.",
+       "passage": 1,
+       "quote": "Dental coverage: £400 per year (80% reimbursement)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b5fbbef49a99f95c",
+     "2e0499fcec4734cf",
+     "8136d01c541a6dc9",
+     "4d9c08a1023a1582",
+     "363089c3ed766936",
+     "066c7a26fcc6a293",
+     "ab797f53abc7e888",
+     "897a90a44040d08c",
+     "5cf1718ae8b50790",
+     "53276688fded38c6"
+    ]
+   },
+   {
+    "id": "b2-009",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab contributes 12% of your total salary to your super, effective July 1, 2025, paid on top of your salary [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab contributes 12% of your total salary to your super, effective July 1, 2025, paid on top of your salary.",
+       "passage": 1,
+       "quote": "**Rate:** 12% of your total salary (effective July 1, 2025)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "19e204e09baf4ed4",
+     "3032c888f000c098",
+     "4ed16f16bc47f2b5",
+     "9d36d6b4a6dee540",
+     "69cd0f65fa86c512",
+     "e9043d8abdbbbde6",
+     "92904ede479bc8eb",
+     "62b503f99081cae9",
+     "5f634773f570b9ef",
+     "d6bbfd2785144453"
+    ]
+   },
+   {
+    "id": "b2-010",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true,
+     "claims": [
+      {
+       "text": "You can opt out of KiwiSaver within your first 56 days of employment.",
+       "passage": 1,
+       "quote": "follow the process on IRD website](https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/opting-out-of-kiwisaver/opt-out-of-kiwisaver) within your first 56 days of employment",
+       "verified": false,
+       "reason": "quote not in passage"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "3032c888f000c098",
+     "088cc46f729e3cb0",
+     "b47ed2674f362d20",
+     "4ed16f16bc47f2b5",
+     "7c19bf9b68b9458a",
+     "19e204e09baf4ed4",
+     "70bf25c21cf4c9c8",
+     "e9043d8abdbbbde6",
+     "ff68edb7f417de87",
+     "630072fbd76633d3"
+    ]
+   },
+   {
+    "id": "b2-011",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "As a new hire in New Zealand, you get 10 days of statutory sick leave once you have completed 6 months of continuous employment [1]. GitLab's own Sick Time policy gives up to 25 paid sick days from your first day of work, and it runs alongside the statutory leave [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "As a new hire in New Zealand, you get 10 days of statutory sick leave once you have completed 6 months of continuous employment.",
+       "passage": 1,
+       "quote": "10 days statutory sick leave after 6 months continuous employment",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "GitLab's own Sick Time policy gives up to 25 paid sick days from your first day of work, and it runs alongside the statutory leave.",
+       "passage": 2,
+       "quote": "Each GitLab team member may use up to 25 paid sick days, available from their first day of work.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "70bf25c21cf4c9c8",
+     "7b9fce1c54878bb7",
+     "05836775c505dbef",
+     "91754fea0f2806ec",
+     "426e4f61e07686a9",
+     "27d0a4cbdc10fa78",
+     "d674434d4c05942c",
+     "c46d8c4a4f003ce3",
+     "3ab59e0754ba4f8f",
+     "4afb92670f1c12a3"
+    ]
+   },
+   {
+    "id": "b2-012",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, GitLab Canada Corp matches your Group RRSP contributions up to 3% of base salary [1]. The match is capped at $2,500 CAD per year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, GitLab Canada Corp matches your Group RRSP contributions up to 3% of base salary.",
+       "passage": 1,
+       "quote": "Employer matching up to 3% of base salary (maximum $2,500 CAD annually).",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The match is capped at $2,500 CAD per year.",
+       "passage": 1,
+       "quote": "maximum $2,500 CAD annually",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "466afe494a61fe9f",
+     "1c6af79a4f41639e",
+     "2f20652ea482f606",
+     "fcb891be5c97a804",
+     "00c0737abe9a74ee",
+     "7f13f4cd33e5af34",
+     "14073fdfc765e880",
+     "3db15cad7eb19a71",
+     "3032c888f000c098",
+     "19e204e09baf4ed4"
+    ]
+   },
+   {
+    "id": "b2-013",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Canadian employees get life insurance and AD&D of 2x annual earnings, up to a maximum of $500,000 [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Canadian employees get life insurance and AD&D of 2x annual earnings, up to a maximum of $500,000.",
+       "passage": 1,
+       "quote": "**Benefit**: 2x annual earnings (max $500,000)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b2d60a7b85983eb8",
+     "00c0737abe9a74ee",
+     "17411224f2bb29b2",
+     "7b0dd994ac9c4a80",
+     "bd928290c72b40fb",
+     "e391a45ef1d301d3",
+     "8549ee019516438a",
+     "066c7a26fcc6a293",
+     "92904ede479bc8eb",
+     "c53b8d7f4692dc87"
+    ]
+   },
+   {
+    "id": "b2-014",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab Ireland reimburses up to €140 for computer glasses, provided they are medically required for VDU (screen) use only [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab Ireland reimburses up to €140 for computer glasses, provided they are medically required for VDU (screen) use only.",
+       "passage": 1,
+       "quote": "Up to €140 reimbursement for computer glasses (if medically required for VDU use only)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "ab048fef4dc0d824",
+     "8007869e8fb67dee",
+     "25134d93af6a252c",
+     "c9c64618f70645e7",
+     "4f77f1ba5ee49f77",
+     "3c8a2cf3d7997c90",
+     "63e172df64a8f5cb",
+     "d36b650ef77e8c3f",
+     "54357395e48cc1f6",
+     "083dc79add5cd4d6"
+    ]
+   },
+   {
+    "id": "b2-015",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, all Belgium-based team members are entitled to meal vouchers [1]. Each meal voucher has a daily value of €8.00 per worked day [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, all Belgium-based team members are entitled to meal vouchers.",
+       "passage": 1,
+       "quote": "all Belgium-based team members are entitled to meal vouchers",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Each meal voucher has a daily value of €8.00 per worked day.",
+       "passage": 1,
+       "quote": "Daily Value: €8.00 per worked day",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "48cf7417765519ef",
+     "517f4dcabdec7483",
+     "4a87c87be22cd075",
+     "4d2abf2924fdd91d",
+     "3b2a91c2998f289e",
+     "a48d82e8665e5fb1",
+     "0293777e8fe9bc0a",
+     "4434b1bb61ff6966",
+     "2b8f92c56f8517ab",
+     "10918219aad0ba5d"
+    ]
+   },
+   {
+    "id": "b2-016",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a first child, maternity leave in France is 16 weeks: 6 weeks before the birth and 10 weeks after [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a first child, maternity leave in France is 16 weeks: 6 weeks before the birth and 10 weeks after.",
+       "passage": 1,
+       "quote": "First or second child: 16 weeks (6 weeks before birth, 10 weeks after)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b0793f053d8a01ee",
+     "b1bdb3bd47a23b1b",
+     "973fc37712a94cb9",
+     "a8a1d1f1f0d1b82e",
+     "c46d8c4a4f003ce3",
+     "98dce9f9fc713418",
+     "79084afe58660e91",
+     "1fc3b01f71fac4b9",
+     "d4990706d70bfcd1",
+     "a7363bf9379f8381"
+    ]
+   },
+   {
+    "id": "b2-017",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, the deadline is December 31 of the calendar year, so you need to complete your checkup by then [1]. Book as early as you can, since appointments and preferred locations fill up toward year-end [1]. After booking, email Total Rewards with your appointment date and location [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, the deadline is December 31 of the calendar year, so you need to complete your checkup by then.",
+       "passage": 1,
+       "quote": "Complete your checkup by December 31** of the calendar year.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Book as early as you can, since appointments and preferred locations fill up toward year-end.",
+       "passage": 1,
+       "quote": "Book your checkup** as early as you can. Appointments and preferred locations fill up toward year-end.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "After booking, email Total Rewards with your appointment date and location.",
+       "passage": 1,
+       "quote": "Email [total-rewards@gitlab.com](mailto:total-rewards@gitlab.com) with your appointment date and location** once you've booked.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "be1479d61b14401e",
+     "032b5a4f1c11c700",
+     "10fe47b929ef6ca9",
+     "4d76604ac8ca7dd5",
+     "2f640ede75962a48",
+     "45838f1f8a8df233",
+     "859fdad784f29bb4",
+     "a4c46bc753eac0ae",
+     "d86236f97125d29c",
+     "f26a76f23731aa30"
+    ]
+   },
+   {
+    "id": "b2-018",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, not yet: federally protected unpaid medical leave (FMLA) requires 12 months of continuous service, and at about eight months you have not reached that [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No, not yet: federally protected unpaid medical leave (FMLA) requires 12 months of continuous service, and at about eight months you have not reached that.",
+       "passage": 1,
+       "quote": "Team members must have 12 months of continuous service and 1250 hours worked in the year immediately before the start of their leave to be eligible for FMLA leave.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "6ed83ad07f158c51",
+     "8b08d3a5c246f9f3",
+     "5fca7b282bcc1c80",
+     "921a72c713a4bf69",
+     "29df1a61f61e9684",
+     "5c4488f6290d6965",
+     "d0f313d9d88bffcb",
+     "d4424c634cad4f4e",
+     "39573376fed70307",
+     "9fdab5c4972f0d9f"
+    ]
+   },
+   {
+    "id": "b2-019",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "On unpaid military leave, you are paid 100% of your salary for the first 31 calendar days, so a few weeks of duty should be covered [1]. If the military or government also pays you during leave, GitLab adds top-up pay equal to 100% of your total weekly wages for the first 31 calendar days [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "On unpaid military leave, you are paid 100% of your salary for the first 31 calendar days, so a few weeks of duty should be covered.",
+       "passage": 1,
+       "quote": "Team members on **unpaid** military leave will be paid at 100% of their salary for the first 31 calendar days of leave.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If the military or government also pays you during leave, GitLab adds top-up pay equal to 100% of your total weekly wages for the first 31 calendar days.",
+       "passage": 1,
+       "quote": "will receive supplemental top-up pay equal to 100% of your total weekly wages for the first 31 calendar days of leave.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "972292cd841d07e4",
+     "36f8eeb8cce5511f",
+     "c22121f7a97e985d",
+     "8b08d3a5c246f9f3",
+     "95d2c3d68857565a",
+     "d0b2a0c9dd5eec23",
+     "24e92c61b3c27dca",
+     "16a2f281aac00122",
+     "5fca7b282bcc1c80",
+     "9855740a63cec0f0"
+    ]
+   },
+   {
+    "id": "b2-020",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Contact Tilt, the third-party administrator that handles all US leave requests, to set up your leave [1]. You can reach Tilt through your Okta account, or directly by email at LeaveSupport@ourtilt.com, the contact form, or text [1]. A medical absence of more than 5 days, such as a surgery lasting a couple of weeks, must be reported to Tilt [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Contact Tilt, the third-party administrator that handles all US leave requests, to set up your leave.",
+       "passage": 1,
+       "quote": "All US leave requests are administered through Tilt, our Third Party Administrator.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You can reach Tilt through your Okta account, or directly by email at LeaveSupport@ourtilt.com, the contact form, or text.",
+       "passage": 1,
+       "quote": "Contact Tilt directly at LeaveSupport@ourtilt.com, through the contact form, or text via (970) 449-0178.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "A medical absence of more than 5 days, such as a surgery lasting a couple of weeks, must be reported to Tilt.",
+       "passage": 4,
+       "quote": "away from work for more than 5 days (either continuously or non-continuous but related to the same condition) must be reported to Tilt",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4
+    ],
+    "shown": [
+     "1ecfe3fd0fa5818e",
+     "7b2eb97ec590b0ce",
+     "426e4f61e07686a9",
+     "921a72c713a4bf69",
+     "8b08d3a5c246f9f3",
+     "6ed83ad07f158c51",
+     "5c4488f6290d6965",
+     "c22121f7a97e985d",
+     "31c9c84286c4441a",
+     "7d4b1e0ccef2c058"
+    ]
+   },
+   {
+    "id": "b2-021",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "All offboarding tasks by all departments must be completed within 5 days of the offboarding date [2]. More critical and time-sensitive systems, such as 1Password and Slack, are to be completed within the first 24 hours by the relevant departments [2]. Laptop returns are an exception to the 5 working day timeline and can take 2-4 weeks [3].",
+     "citations": [
+      2,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "All offboarding tasks by all departments must be completed within 5 days of the offboarding date.",
+       "passage": 2,
+       "quote": "All offboarding tasks by all Departments need to be completed within 5 days of the offboarding date.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "More critical and time-sensitive systems, such as 1Password and Slack, are to be completed within the first 24 hours by the relevant departments.",
+       "passage": 2,
+       "quote": "For systems that are more critical and time sensitive, these will be completed within the first 24 hours (example 1Password, Slack) by the relevant Departments.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Laptop returns are an exception to the 5 working day timeline and can take 2-4 weeks.",
+       "passage": 3,
+       "quote": "with the exception of [laptop returns](/handbook/eta/corporate-it/end-user-services/laptop-management/), which can take 2-4 weeks.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "aaf0314e00022c77",
+     "d013c349c8dd788a",
+     "e606b16925016d74",
+     "95161230602d89be",
+     "bb8f9f26f0c7bce1",
+     "b004b26ee67f6127",
+     "8a89a100e9a90577",
+     "c0d20edca30433c1",
+     "02d239c66e910a65",
+     "b689fc48a2b0803a"
+    ]
+   },
+   {
+    "id": "b2-022",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. A contractor who returns within 90 days of finishing their contract does not need another background screening, so someone who left two months ago would not need one [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. A contractor who returns within 90 days of finishing their contract does not need another background screening, so someone who left two months ago would not need one.",
+       "passage": 1,
+       "quote": "Contingent worker's returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 1"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "f32c4d688c72bd6d",
+     "0c377a0b4ad43052",
+     "ae68fa7a2ce9bc4f",
+     "d044fc80e3dd59aa",
+     "b4de4a8477197c3e",
+     "bfa9a1e4c85742ba",
+     "6e1af3e4a897b259",
+     "3d675e436d3f8a02",
+     "c6a1434640e1508d",
+     "dbab0ec9c5de56e2"
+    ]
+   },
+   {
+    "id": "b2-023",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A deal with a related party counts as a Related Party Transaction, which gets the policy's formal review, when the amount is expected to exceed $120,000 in a fiscal year [1]. A brother-in-law counts as a related party only if he is an in-law of a director, director nominee, executive officer or significant stockholder, so the policy depends on your own role [2]. Any planned deal with a Related Party must go to the Chief Legal Officer in advance whatever the amount, and the CLO decides what approvals are needed [3].",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A deal with a related party counts as a Related Party Transaction, which gets the policy's formal review, when the amount is expected to exceed $120,000 in a fiscal year.",
+       "passage": 1,
+       "quote": "the aggregate amount involved will or may be expected to exceed $120,000 in any fiscal year",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "A brother-in-law counts as a related party only if he is an in-law of a director, director nominee, executive officer or significant stockholder, so the policy depends on your own role.",
+       "passage": 2,
+       "quote": "spouse, sibling, in-law (mother, father, son, daughter, brother, sister) of such person",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Any planned deal with a Related Party must go to the Chief Legal Officer in advance whatever the amount, and the CLO decides what approvals are needed.",
+       "passage": 3,
+       "quote": "Any transaction the Company intends to undertake with a Related Party, irrespective of the amounts involved",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     3
+    ],
+    "shown": [
+     "d89df87491683f24",
+     "cb1c6ae49b747fc9",
+     "0a61b8be7b10c27b",
+     "12141a868131b642",
+     "bcf14db24ab8c6d9",
+     "315de5bb3a67f345",
+     "0f9e74e9a9d8b494",
+     "48822f1a1432b99e",
+     "f3f060b6aa5a3a43",
+     "c248b4831e1948dd"
+    ]
+   },
+   {
+    "id": "b2-024",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The Navan Physical Card limit is $10,000 USD, provided upon request of an approved issue [1]. A higher limit than the monthly $10K USD (or local currency) limit can be granted with an approved issue [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The Navan Physical Card limit is $10,000 USD, provided upon request of an approved issue.",
+       "passage": 1,
+       "quote": "Limit is set to $10,000 USD and provided upon request of an approved issue.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "A higher limit than the monthly $10K USD (or local currency) limit can be granted with an approved issue.",
+       "passage": 2,
+       "quote": "Card members can be granted a higher limit than the allotted monthly $10K USD (or local currency) limit with an approved issue.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "c6f73783eaed222d",
+     "f383a72c2c2f0126",
+     "7e6a7cfbf3a7da7d",
+     "262bdfe2ed30c491",
+     "fda7f77e2b990893",
+     "55ab0368369f1138",
+     "12890ffdd39549cd",
+     "bb0102fd55b7460e",
+     "6ef703ec50524bea",
+     "05d1e2dc0039ffb4"
+    ]
+   },
+   {
+    "id": "b2-025",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, it's on purpose: every 90 days all Slack users are logged out and must re-authenticate on each of their devices via Okta [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, it's on purpose: every 90 days all Slack users are logged out and must re-authenticate on each of their devices via Okta.",
+       "passage": 1,
+       "quote": "Every 90 days, all users will be logged out of Slack and will need to re-authenticate on each of their devices via Okta.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "74dc47ce3f1e3e4a",
+     "dfe6c94b01c03f64",
+     "5c74d60ab3786434",
+     "0e6468a784eac48e",
+     "3f106d699bd7a216",
+     "e230d95e24f3cf91",
+     "96ccf4aa64cf43c9",
+     "c965c4d5608a6ec8",
+     "d06415a47201e5a9",
+     "7147f2b4450ce820"
+    ]
+   },
+   {
+    "id": "b2-026",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not yet by default: the standard rule is that you need 6 months in your current role before applying for another one, and you have four [1]. The 6-month rule has exceptions, including business impact situations such as revenue dependencies or an interim role becoming permanent [1]. Another exception is a business-driven transfer, such as a realignment, so you could apply early only if your move falls into one of the exception categories [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Not yet by default: the standard rule is that you need 6 months in your current role before applying for another one, and you have four.",
+       "passage": 1,
+       "quote": "Time in role eligibility will be 6 months in current role.",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 1"
+      },
+      {
+       "text": "The 6-month rule has exceptions, including business impact situations such as revenue dependencies or an interim role becoming permanent.",
+       "passage": 1,
+       "quote": "Business Impact (revenue-dependencies, interim role to perm)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Another exception is a business-driven transfer, such as a realignment, so you could apply early only if your move falls into one of the exception categories.",
+       "passage": 2,
+       "quote": "Business driven transfers (example of realignments)",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 1"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "9196b630615496e9",
+     "0dde0b4fefe5cab6",
+     "f87aeedd42415ca1",
+     "0f01853999859175",
+     "7f73320af1cd2acc",
+     "c16f1eede1ceda07",
+     "a038d2997142b831",
+     "cb6d8d8349751cd4",
+     "f3279966952bad34",
+     "cd17fd32c154e3b8"
+    ]
+   },
+   {
+    "id": "b2-027",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "In the US, if GitLab pays over $5,250 for educational benefits for you during the year, you must generally pay tax on the amount over $5,250, and academic study falls under this rule [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "In the US, if GitLab pays over $5,250 for educational benefits for you during the year, you must generally pay tax on the amount over $5,250, and academic study falls under this rule.",
+       "passage": 1,
+       "quote": "If GitLab pays over $5,250 for educational benefits for you during the year, you must generally pay tax on the amount over $5,250",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "6035365d2ff717fc",
+     "69f822d197ee0244",
+     "2141044131434621",
+     "5f8d0fdb1056fc4b",
+     "f6a27ff62ae75898",
+     "cd73506c7b61f263",
+     "355c992dc83d7775",
+     "1b19345b84a7f89c",
+     "5547d3f26748743d",
+     "8416a64ff1521acc"
+    ]
+   },
+   {
+    "id": "b2-028",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "New team members must complete their assigned compliance courses within 30 days of starting at GitLab [2].",
+     "citations": [
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "New team members must complete their assigned compliance courses within 30 days of starting at GitLab.",
+       "passage": 2,
+       "quote": "New team members have a task in their onboarding issue to complete assigned compliance courses within 30 days of starting.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "771966b3a53cf453",
+     "fc170eb3cc782173",
+     "231a83a778ed04c9",
+     "2408d3887eb14666",
+     "890bb7bbafb12b27",
+     "b382bd071eaad8a9",
+     "5dc2029d0223c56a",
+     "b913db1ad4943878",
+     "7a07db7208677cc0",
+     "aa4114558d3e7ce4"
+    ]
+   },
+   {
+    "id": "b2-029",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, team members can report misconduct anonymously or non-anonymously using Ethico [1]. Ethico reports can be made online or through a hotline available 24 hours a day, 365 days a year [1]. Ethico is described as a confidential reporting tool and anonymous ethics hotline so team members can report without fear of retaliation [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, team members can report misconduct anonymously or non-anonymously using Ethico.",
+       "passage": 1,
+       "quote": "Team members should use [Ethico](https://www.mycompliancereport.com/report?cid=GTLB) to report unethical and unlawful behavior",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Ethico reports can be made online or through a hotline available 24 hours a day, 365 days a year.",
+       "passage": 1,
+       "quote": "Reports can be **anonymous** or **non-anonymous**. Reports can be made using the platform [online]",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Ethico is described as a confidential reporting tool and anonymous ethics hotline so team members can report without fear of retaliation.",
+       "passage": 2,
+       "quote": "a comprehensive and confidential reporting tool, an anonymous ethics hotline for all team members",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "b5394ccf21cb61a6",
+     "25e01b92d222bf6d",
+     "452230a1e41f8a37",
+     "95ae261d33d5cf2c",
+     "4535e9f77d548372",
+     "c2329ef93213a12f",
+     "a57c3096a9b0ab71",
+     "353bfef2e63733ef",
+     "600068e54546ed05",
+     "77ea36fd0ee08b68"
+    ]
+   },
+   {
+    "id": "b2-030",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. Because you started within 3 months of the cycle kicking off, you would be designated Too New to Rate rather than being rated [2]. Too New to Rate team members do not receive a formal 9-box rating [1]. Your manager should still hold a check-in conversation with you instead of a formal assessment [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. Because you started within 3 months of the cycle kicking off, you would be designated Too New to Rate rather than being rated.",
+       "passage": 2,
+       "quote": "This designation will be applied to individuals with a start date within 3 months of the kick off of Talent Assessment",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Too New to Rate team members do not receive a formal 9-box rating.",
+       "passage": 1,
+       "quote": "nor receive a formal 9-box rating",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Your manager should still hold a check-in conversation with you instead of a formal assessment.",
+       "passage": 1,
+       "quote": "While they do not complete a formal talent assessment, managers should still conduct a check-in conversation.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "47bc1eb9ed42ebf8",
+     "b3c29b356059a638",
+     "d848abb6ae9716e5",
+     "b1202f3fb86f77ed",
+     "8ddc63dd4e37d1a5",
+     "f6e381050b389dc0",
+     "83347d42d01cba0f",
+     "40539a91f7442005",
+     "b6508f08f2a30002",
+     "855cee2d0025e5a5"
+    ]
+   },
+   {
+    "id": "b2-031",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. GitLab has discussed a '20% time' policy for open source or other self-directed work several times, but intentionally does not implement it [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. GitLab has discussed a '20% time' policy for open source or other self-directed work several times, but intentionally does not implement it.",
+       "passage": 1,
+       "quote": "While this has been discussed several times within GitLab, we intentionally do not implement something like this for the following reasons",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "cb4c72a93d5fc7e9",
+     "232434c1d772bd86",
+     "b609af0d97d1e257",
+     "fc9ed667f5662910",
+     "6353be5f7133aa31",
+     "7878e9dae056fd4f",
+     "38a92ebfcb85f784",
+     "3d7f0708f0925a6c",
+     "9a18876155407e4f",
+     "ce4634aa3e5adf00"
+    ]
+   },
+   {
+    "id": "b2-032",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. GitLab does not allow team members to travel to in-person volunteer events; all in-person volunteering must be local to the team member [3]. Airfare is specifically listed as not reimbursable for GiveLab volunteering [2].",
+     "citations": [
+      3,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. GitLab does not allow team members to travel to in-person volunteer events; all in-person volunteering must be local to the team member.",
+       "passage": 3,
+       "quote": "GitLab does not allow team members to travel to in-person volunteer events. All in-person volunteering should be local to the team member.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Airfare is specifically listed as not reimbursable for GiveLab volunteering.",
+       "passage": 2,
+       "quote": "Any airfare, lodging, rental cars, coworking space, internet expenses are not allowed",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     3,
+     2
+    ],
+    "shown": [
+     "086bee04160482dc",
+     "0241961d8ba20b89",
+     "706aec6a37e73ea0",
+     "ba2b7f9b0934cb73",
+     "b2907918a2fda356",
+     "5e4e698d7176d6a0",
+     "482800ac52880ba1",
+     "3b2a91c2998f289e",
+     "4cef9f7ce44512e3",
+     "863c64e6a079ff55"
+    ]
+   },
+   {
+    "id": "b2-033",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Expense claims made more than 90 days after the purchase date, which includes a four-month-old receipt, will not be reimbursed unless your Manager approves it [1]. If you no longer have the receipt, you must complete a Missing Receipt Affidavit and attach it to the expense as a PDF [4].",
+     "citations": [
+      1,
+      4
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Expense claims made more than 90 days after the purchase date, which includes a four-month-old receipt, will not be reimbursed unless your Manager approves it.",
+       "passage": 1,
+       "quote": "Expense claims over 90 days from purchase date will not be reimbursed unless approved by the Manager.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If you no longer have the receipt, you must complete a Missing Receipt Affidavit and attach it to the expense as a PDF.",
+       "passage": 4,
+       "quote": "If a Team Member is missing a receipt, a Missing Receipt Affidavit will need to be completed and attached to the expense when submitted.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     4
+    ],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "c82b0ff13b4b5c8a",
+     "88a098380f262aa9",
+     "d357933ff11b34de",
+     "7e6a7cfbf3a7da7d",
+     "d2d4dacc188e501c",
+     "d36b650ef77e8c3f",
+     "c4d3d7790c6a5cd8",
+     "3a1657394992b583",
+     "ea462b3d8269dcb8"
+    ]
+   },
+   {
+    "id": "b2-034",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, an individual's annual spending on Individual Use software should not exceed $5,000; above that, or if multiple team members need access, you must follow the Procurement process [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, an individual's annual spending on Individual Use software should not exceed $5,000; above that, or if multiple team members need access, you must follow the Procurement process.",
+       "passage": 1,
+       "quote": "An individual's annual expenditure on Individual Use software should not surpass $5,000.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "2db490df1138529f",
+     "53d7e4bba7b21f0a",
+     "7e231349e73f1099",
+     "42bcfe10f8e180f5",
+     "4cef9f7ce44512e3",
+     "189cfae204ffc08e",
+     "262bdfe2ed30c491",
+     "6bb23e3c23e6fd45",
+     "d36b650ef77e8c3f",
+     "c124316527f3af75"
+    ]
+   },
+   {
+    "id": "b2-035",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Under the conference sweepstakes process, each individual prize must be worth less than $600 USD, with exceptions noted in the process [1]. The total value of all prizes combined must generally be under $1,000 USD, also subject to exceptions [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Under the conference sweepstakes process, each individual prize must be worth less than $600 USD, with exceptions noted in the process.",
+       "passage": 1,
+       "quote": "The value of each individual prize must be less than $600 USD.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The total value of all prizes combined must generally be under $1,000 USD, also subject to exceptions.",
+       "passage": 1,
+       "quote": "The total aggregate value of all prizes must be less than $1,000 USD.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "1ac503b9f5261795",
+     "fe6c2f58e86a9880",
+     "f2e3d261d1cc5d9c",
+     "8262ea4f5c165836",
+     "e920abc3a3638f77",
+     "76eb4cf49f9f244e",
+     "2b74fb7968a6cd30",
+     "52b2e594d08be1ea",
+     "15c18dbd384931fd",
+     "49d520ddfebbb70c"
+    ]
+   },
+   {
+    "id": "b2-036",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The Legal & Corporate Affairs Team aims to review a single material, such as a blog post, within two business days of submission [2]. That two-day timing depends on the submission being complete and on the volume of material submitted for review [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The Legal & Corporate Affairs Team aims to review a single material, such as a blog post, within two business days of submission.",
+       "passage": 2,
+       "quote": "The Legal & Corporate Affairs Team aims to complete single material reviews within two business days of submission",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "That two-day timing depends on the submission being complete and on the volume of material submitted for review.",
+       "passage": 1,
+       "quote": "The time to complete a review is subject to (i) the submission being complete (i.e., no missing materials and all other approvals are in place before legal review), and (ii) the volume of the material submitted for review.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2,
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "c0139ed219d0509c",
+     "04c670b2493938e2",
+     "ca5ae35a1fbedeb3",
+     "8f6e62de3958d267",
+     "f699cf4c7be9494d",
+     "4144224e276601c0",
+     "a6f66ed6cd5c901a",
+     "44230a6a2fda7226",
+     "7a8ba620d55bb37e",
+     "146c952eed6386bb"
+    ]
+   },
+   {
+    "id": "b2-037",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Agency-provided staff augmentation workers can stay for a maximum of 24 months [2]. The 24-month limit still applies if the worker changes vendors or changes to the consultant classification [1]. After 24 months the contractor must take a minimum 3-month unpaid break in service [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Agency-provided staff augmentation workers can stay for a maximum of 24 months.",
+       "passage": 2,
+       "quote": "Max duration for this worker type is 24 months.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The 24-month limit still applies if the worker changes vendors or changes to the consultant classification.",
+       "passage": 1,
+       "quote": "This duration limit applies even if the contingent worker changes vendors or changes to “consultant” classification.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "After 24 months the contractor must take a minimum 3-month unpaid break in service.",
+       "passage": 1,
+       "quote": "After 24 months, contractors must have a minimum 3-month unpaid break in service.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "727bcd6bb7160946",
+     "2b9815831c01a908",
+     "f5a3336da6a2d7f0",
+     "71ebd4887c65a1dc",
+     "4d238734010504a4",
+     "5a34294a5f7a0a4c",
+     "6e1af3e4a897b259",
+     "3d675e436d3f8a02",
+     "f32c4d688c72bd6d",
+     "ab84ab7757600029"
+    ]
+   },
+   {
+    "id": "b2-038",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, you can't search a conversation from last year, because GitLab only retains 90 days of Slack activity and anything older is gone [1]. The 90-day limit also applies to direct messages, so messages older than 90 days cannot be exported by the Workspace Owner or any other team member [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No, you can't search a conversation from last year, because GitLab only retains 90 days of Slack activity and anything older is gone.",
+       "passage": 1,
+       "quote": "only [90 days of Slack activity is retained](/handbook/communication/#slack). After that, it's gone.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The 90-day limit also applies to direct messages, so messages older than 90 days cannot be exported by the Workspace Owner or any other team member.",
+       "passage": 3,
+       "quote": "All messages that are older than 90-days cannot be exported by the Workspace Owner or any other Team Member at GitLab.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "c134398e04dae618",
+     "c84b8d333306ed89",
+     "c965c4d5608a6ec8",
+     "cd40ac03ab412239",
+     "592c1b0fbfefcd69",
+     "ae19c6802911226e",
+     "64a7537dce055fb9",
+     "06a2ea2334732fad",
+     "06c728a5ce5e7fa7",
+     "988b3a81f9830f0e"
+    ]
+   },
+   {
+    "id": "b2-039",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Send the invite 72 hours ahead, and no less than 24 hours, so people across time zones have time to respond [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Send the invite 72 hours ahead, and no less than 24 hours, so people across time zones have time to respond.",
+       "passage": 1,
+       "quote": "We recommend you send meeting invites 72 hours (minimum 24 hours) in advance of the meeting to give people time to respond to the invite.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "906085e2dbba2361",
+     "c5a0291e9f76745b",
+     "da44df61104d4692",
+     "047583b5b2d4b58a",
+     "fd964f150e0bdafd",
+     "5884e0cb8b8e53a4",
+     "7d5cb1eac4b41007",
+     "f5532f8f113b7050",
+     "5d324b034a29adf8",
+     "345d989678ae6f38"
+    ]
+   },
+   {
+    "id": "b2-040",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The recording link and password should be added to the agenda within 12 hours after the meeting [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The recording link and password should be added to the agenda within 12 hours after the meeting.",
+       "passage": 1,
+       "quote": "add the recording link and password in the agenda with in 12 hours after the meeting to allow for async consumption for people in different time zones",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5d6cac8ad72b85d1",
+     "b4a5c6675c722dbc",
+     "8d0d67002e3403bf",
+     "f7ce8c5f46bbd1c8",
+     "c1c7582bb509adc2",
+     "b19c9e6707f0ba73",
+     "c5a0291e9f76745b",
+     "40e140200065d45b",
+     "24eba7f6da5a1ea9",
+     "2181463ab41e1b6d"
+    ]
+   },
+   {
+    "id": "b2-041",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Every new GitLab hire has to schedule at least 5 coffee chats during onboarding [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Every new GitLab hire has to schedule at least 5 coffee chats during onboarding.",
+       "passage": 1,
+       "quote": "every person who joins GitLab has to schedule at least 5 [coffee chats](/handbook/company/culture/all-remote/informal-communication/#coffee-chats) during their onboarding",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "84b46cbc81ef6cf6",
+     "9f6f4da255693019",
+     "ddfc5840d143249a",
+     "b7de8c7321149e14",
+     "8dcac391d07ca716",
+     "1c59908cbfaad692",
+     "f938b5584a0f0e77",
+     "baf7d87fd89a21eb",
+     "3dd6b5555dd9938a",
+     "ae9b2f52d5be0b7c"
+    ]
+   },
+   {
+    "id": "b2-042",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not simply: while in underperformance remediation, team members are generally not eligible to transfer to other roles [1]. If the underperformance is solely due to a skills mismatch, other roles may be considered, at the discretion of your manager and People Business Partner [1]. Team members actively undergoing written performance management may not be eligible, and need manager and/or PBP approval to proceed [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Not simply: while in underperformance remediation, team members are generally not eligible to transfer to other roles.",
+       "passage": 1,
+       "quote": "When in the process of underperformance remediation team members are generally not eligible for transfer to other roles within GitLab.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If the underperformance is solely due to a skills mismatch, other roles may be considered, at the discretion of your manager and People Business Partner.",
+       "passage": 1,
+       "quote": "If the underperformance is exclusively a result of a skills mismatch (not of lack of motivation, commitment, delivery etc. or misalignment to our values) other roles within GitLab may be considered.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Team members actively undergoing written performance management may not be eligible, and need manager and/or PBP approval to proceed.",
+       "passage": 2,
+       "quote": "actively undergoing written performance management, may not be eligible. These situations require manager and/or PBP approval to proceed.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "0f01853999859175",
+     "9196b630615496e9",
+     "f87aeedd42415ca1",
+     "0dde0b4fefe5cab6",
+     "7f73320af1cd2acc",
+     "ac2c3da73ce7f8b9",
+     "f5a13c9d4ce2dde5",
+     "f10ccd342f8d6f2b",
+     "55a07bfc1dbd7230",
+     "4e489525e29e2234"
+    ]
+   },
+   {
+    "id": "b2-043",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, tenure may well be the reason: eligibility for the annual refresh grant review requires having completed six months of service, and you have about five months [1]. The handbook says team members with less than six months of tenure were not eligible for a refresh because of the eligibility cut-off date [3]. Even eligible team members don't all receive a refresh grant, so if you were eligible, the decision would have rested on other factors; your manager can tell you which applied [1].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, tenure may well be the reason: eligibility for the annual refresh grant review requires having completed six months of service, and you have about five months.",
+       "passage": 1,
+       "quote": "if they have completed six months of service with the company",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The handbook says team members with less than six months of tenure were not eligible for a refresh because of the eligibility cut-off date.",
+       "passage": 3,
+       "quote": "Team members with less than 6 months tenure were not eligible for a refresh based on our eligibility cut off date.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Even eligible team members don't all receive a refresh grant, so if you were eligible, the decision would have rested on other factors; your manager can tell you which applied.",
+       "passage": 1,
+       "quote": "not all team members will receive a refresh grant in the annual review cycle",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "361b3e7e0bfba430",
+     "83347d42d01cba0f",
+     "f95178808878f937",
+     "b33466a8307af30c",
+     "ab6fb9ad17f97b62",
+     "496df73d68ff1e3f",
+     "c6a41242f2165b01",
+     "832da402806f277f",
+     "55a07bfc1dbd7230",
+     "71669565e6115ba9"
+    ]
+   },
+   {
+    "id": "b2-044",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a Support Engineer role, you can expect to hear back by email within three business days of the screening call [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a Support Engineer role, you can expect to hear back by email within three business days of the screening call.",
+       "passage": 1,
+       "quote": "You might expect to hear back from us via email within three business days from the Screening call.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "f53c20f3e7af736e",
+     "2ed84c89de4a7cca",
+     "658404dd2eee42e8",
+     "60b3b38b7a30d9dc",
+     "f73dad5c76631d04",
+     "7bafd7325e9bae4b",
+     "d151ea483d4561b3",
+     "09efba163fb005c1",
+     "5224f1cf940eb0fa",
+     "3e38e9024f66ee20"
+    ]
+   },
+   {
+    "id": "b2-045",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For non-US contractors paid through iiPay, a new contractor should enter their bank information in Workday (Bank Information tab) within 3 business days of their start date [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For non-US contractors paid through iiPay, a new contractor should enter their bank information in Workday (Bank Information tab) within 3 business days of their start date.",
+       "passage": 1,
+       "quote": "new contractor should enter their bank information within 3 business days from their start date",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5a0abc803c020c35",
+     "7be5f4d516ce8ba7",
+     "44bf6416ade76b28",
+     "6bd00f7d939f1757",
+     "992f0ade5fa8413f",
+     "013be3ef7e7f27ae",
+     "16bd29b4d986a849",
+     "44617c4dca06e5fc",
+     "f8607a5a97301033",
+     "0b58c0e2949b8362"
+    ]
+   },
+   {
+    "id": "b2-046",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You can simply power the instance back on when you want to work again [1]. You get a Slack bot notification 24 hours beforehand with instructions for adding a label to prevent the power off [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GCP compute engine instances in an individual sandbox account are automatically powered down every Friday at 23:59 UTC, which is why your VM was off over the weekend.",
+       "passage": 1,
+       "quote": "any GCP compute instances in an individual account (ex. `dmurphy-a1b2c3d4`) are powered down every Friday at 23:59 UTC",
+       "verified": false,
+       "reason": "quote not in passage"
+      },
+      {
+       "text": "You can simply power the instance back on when you want to work again.",
+       "passage": 1,
+       "quote": "If an instance is powered off, you can simply power the instance back on when you're ready to work again.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You get a Slack bot notification 24 hours beforehand with instructions for adding a label to prevent the power off.",
+       "passage": 1,
+       "quote": "You will receive a Slack bot notification 24 hours in advance for any instances that are affected with instructions for adding a label to the instance if you need to prevent power off.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "bc5212db6a13771b",
+     "68e55d25b1383720",
+     "1cbea7bdfb954ccd",
+     "64ca5ace923d9818",
+     "c4f87ae6e3991b3d",
+     "5b0e0608a5728a89",
+     "d81664b58e93b6c6",
+     "15b79d488625f0c1",
+     "150e40aa3b214fb4",
+     "07edddb4b35257da"
+    ]
+   },
+   {
+    "id": "b2-047",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. Sandbox and test infrastructure is defined as infrastructure that does not contain real customer data, so real customer production data should not be loaded into your sandbox account; use fake data for testing instead [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. Sandbox and test infrastructure is defined as infrastructure that does not contain real customer data, so real customer production data should not be loaded into your sandbox account; use fake data for testing instead.",
+       "passage": 1,
+       "quote": "does not contain real customer or team member data/information or RED/ORANGE data. In other words, it's real infrastructure but uses fake data for testing.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "4c5269bfdcad07f8",
+     "6f59b914a2657dbb",
+     "8f50b0efa25dddc2",
+     "07edddb4b35257da",
+     "06ed28aceb614a5d",
+     "d81664b58e93b6c6",
+     "c9368602750b0763",
+     "5555931f2eadf584",
+     "fb596f5c52801686",
+     "eb5636a0c1cbb840"
+    ]
+   },
+   {
+    "id": "b2-048",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "It is not gone forever: after you delete an individual AWS account it enters a 90-day grace period before permanent deletion [1]. During that grace period you can restore the account by contacting #sandbox-cloud-questions [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "It is not gone forever: after you delete an individual AWS account it enters a 90-day grace period before permanent deletion.",
+       "passage": 1,
+       "quote": "The account enters a grace period before permanent deletion (90 days for AWS, 30 days for GCP).",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "During that grace period you can restore the account by contacting #sandbox-cloud-questions.",
+       "passage": 1,
+       "quote": "During this period, the account can be restored by contacting `#sandbox-cloud-questions`.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5e343b76c22b8365",
+     "020101b4ed1053db",
+     "4774f9ce5a3ebdc8",
+     "06ed28aceb614a5d",
+     "14471527ada20cfe",
+     "c9368602750b0763",
+     "07edddb4b35257da",
+     "d81664b58e93b6c6",
+     "36a3cc5f8bd8c503",
+     "150e40aa3b214fb4"
+    ]
+   },
+   {
+    "id": "b2-049",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Modern Health gives you 6 complimentary therapy sessions per year with licensed mental health professionals [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Modern Health gives you 6 complimentary therapy sessions per year with licensed mental health professionals.",
+       "passage": 1,
+       "quote": "6 complimentary therapy sessions per year with licensed mental health professionals",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "6deaba23dee34fff",
+     "8a0b8ba518b20fd6",
+     "4d76604ac8ca7dd5",
+     "5c006ce14b955aaa",
+     "a30983e45db827d5",
+     "b339b98247ae75d7",
+     "c3678a02bfa915e2",
+     "4eb64796d9d12a76",
+     "4f05e80199d2a085",
+     "626fa63a019cd02a"
+    ]
+   },
+   {
+    "id": "b2-050",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, Modern Health covers eligible family members, including children up to age 27, so a 25-year-old son qualifies [1]. As an adult family member (18+), he gets his own full access with 6 coaching and 6 therapy sessions [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, Modern Health covers eligible family members, including children up to age 27, so a 25-year-old son qualifies.",
+       "passage": 1,
+       "quote": "Children up to age 27",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "As an adult family member (18+), he gets his own full access with 6 coaching and 6 therapy sessions.",
+       "passage": 2,
+       "quote": "Adult family members (18+) get their own full access with 6 coaching and 6 therapy sessions",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "c181335c419a471d",
+     "8a0b8ba518b20fd6",
+     "b339b98247ae75d7",
+     "4d76604ac8ca7dd5",
+     "626fa63a019cd02a",
+     "9fdab5c4972f0d9f",
+     "a9c543b67ae6d493",
+     "5d9f1c6bbd02f9d8",
+     "01fd96e13a8b2d0d",
+     "30641a97eb5fa03e"
+    ]
+   },
+   {
+    "id": "b2-051",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab asks all team members to complete the engagement survey, which is hosted with CultureAmp, at least once a year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab asks all team members to complete the engagement survey, which is hosted with CultureAmp, at least once a year.",
+       "passage": 1,
+       "quote": "We ask all team members to complete this survey at least once a year to understand how engagement is tracking over time.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5c9c821798a03571",
+     "012283fb6190e4c5",
+     "e08e0d259869b838",
+     "3176608b9d3e9ecb",
+     "36fe79f436c5329c",
+     "5dcef66b67b3499f",
+     "e444d68798968953",
+     "fa3ed2dd73f050cf",
+     "f3c60b15d3fe738a",
+     "9a063757a4688ddf"
+    ]
+   },
+   {
+    "id": "b2-052",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, the annual Code of Business Conduct and Ethics recertification is delivered through the Code of Conduct training course in Level Up [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, the annual Code of Business Conduct and Ethics recertification is delivered through the Code of Conduct training course in Level Up.",
+       "passage": 1,
+       "quote": "This certification is delivered through our dedicated Code of Conduct training course in Level Up.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b913db1ad4943878",
+     "9d87602a4032ce39",
+     "2408d3887eb14666",
+     "cd6c5d2548ab0cd5",
+     "771966b3a53cf453",
+     "7a07db7208677cc0",
+     "44fc1d2535c3df15",
+     "f3a40a9346c5e4f3",
+     "9bffa3a45eec59eb",
+     "231a83a778ed04c9"
+    ]
+   },
+   {
+    "id": "b2-053",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab reimburses up to £30 for eye examinations for UK team members who work with display screens [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab reimburses up to £30 for eye examinations for UK team members who work with display screens.",
+       "passage": 1,
+       "quote": "Up to £30 for eye examinations",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "c9c64618f70645e7",
+     "b5fbbef49a99f95c",
+     "25134d93af6a252c",
+     "ab048fef4dc0d824",
+     "54357395e48cc1f6",
+     "4f77f1ba5ee49f77",
+     "55cbbad8b45c8e8c",
+     "53276688fded38c6",
+     "3c8a2cf3d7997c90",
+     "63e172df64a8f5cb"
+    ]
+   },
+   {
+    "id": "b2-054",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab contributes up to $500 AUD per month toward your private health insurance premium [1]. The subsidy applies to both individual and family plans, and you pay any premium above the subsidy [1]. GitLab also covers the fringe benefit tax associated with the subsidy [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab contributes up to $500 AUD per month toward your private health insurance premium.",
+       "passage": 1,
+       "quote": "Monthly premium support:** Up to $500 AUD per month",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The subsidy applies to both individual and family plans, and you pay any premium above the subsidy.",
+       "passage": 1,
+       "quote": "Subsidy applies to both individual and family plans",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "GitLab also covers the fringe benefit tax associated with the subsidy.",
+       "passage": 1,
+       "quote": "GitLab covers fringe benefit tax associated",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "5cf1718ae8b50790",
+     "d165d0bc55b0cff1",
+     "ab797f53abc7e888",
+     "0516a1066a9856d9",
+     "2e0499fcec4734cf",
+     "54357395e48cc1f6",
+     "b5fbbef49a99f95c",
+     "8136d01c541a6dc9",
+     "45838f1f8a8df233",
+     "31e61c5a5c082a7e"
+    ]
+   },
+   {
+    "id": "b2-055",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a first birth, Singapore maternity leave is 16 weeks: 8 weeks paid by the employer and 8 weeks paid by the government, for team members employed at least 3 months before the birth [1]. Maternity leave applies to the team member giving birth, so as the father you would instead get 4 weeks of government-paid paternity leave [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a first birth, Singapore maternity leave is 16 weeks: 8 weeks paid by the employer and 8 weeks paid by the government, for team members employed at least 3 months before the birth.",
+       "passage": 1,
+       "quote": "8 weeks employer-paid + 8 weeks government-paid",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Maternity leave applies to the team member giving birth, so as the father you would instead get 4 weeks of government-paid paternity leave.",
+       "passage": 5,
+       "quote": "4 weeks government-paid paternity leave",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     5
+    ],
+    "shown": [
+     "bf603b94b61a0c28",
+     "a8a1d1f1f0d1b82e",
+     "11c2c05b1d4fbcf0",
+     "a6184f2138f0b3a6",
+     "efac131630b498ff",
+     "04a23971dd85365a",
+     "1fc3b01f71fac4b9",
+     "592939a63fa1f79f",
+     "ffc254b12c635727",
+     "c9f29bf3981e9670"
+    ]
+   },
+   {
+    "id": "b2-056",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, Belgium-based team members can get Ecocheques, annual electronic vouchers for ecological products and services [1]. The maximum is €250 per year, prorated by start date [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, Belgium-based team members can get Ecocheques, annual electronic vouchers for ecological products and services.",
+       "passage": 1,
+       "quote": "Annual electronic vouchers up to €250 for ecological products and services.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The maximum is €250 per year, prorated by start date.",
+       "passage": 1,
+       "quote": "Maximum €250 annually (prorated by start date)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4a87c87be22cd075",
+     "48cf7417765519ef",
+     "c6289c526f7ac9f4",
+     "a48d82e8665e5fb1",
+     "f19b9f0c64b99e5f",
+     "31b4629f9749ba84",
+     "df31924c056971c6",
+     "f26a76f23731aa30",
+     "77d1f46e47d979c9",
+     "30800039e8949b14"
+    ]
+   },
+   {
+    "id": "b2-057",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, you do not need to be enrolled in the Vhi medical plan to join the Irish dental plan [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No, you do not need to be enrolled in the Vhi medical plan to join the Irish dental plan.",
+       "passage": 1,
+       "quote": "You do not need to be enrolled in the Vhi medical plan to join the dental plan.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "2e0499fcec4734cf",
+     "8136d01c541a6dc9",
+     "ab797f53abc7e888",
+     "b5fbbef49a99f95c",
+     "01fd96e13a8b2d0d",
+     "1d56bbb6ca340232",
+     "a2e9fe350b1f5e4a",
+     "4d9c08a1023a1582",
+     "ab048fef4dc0d824",
+     "363089c3ed766936"
+    ]
+   },
+   {
+    "id": "b2-058",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Eligible team members receive 100% of their weekly wages for up to 25 working days under the GitLab Sick Time policy, together with any applicable statutory sick pay [1]. If the leave goes beyond 25 working days, GitLab no longer pays it, subject to local requirements [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Eligible team members receive 100% of their weekly wages for up to 25 working days under the GitLab Sick Time policy, together with any applicable statutory sick pay.",
+       "passage": 1,
+       "quote": "100% of their weekly wages for up to 25 working days through the GitLab Sick Time policy and any applicable statutory pay",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If the leave goes beyond 25 working days, GitLab no longer pays it, subject to local requirements.",
+       "passage": 1,
+       "quote": "If your leave extends beyond 25 working days, it will be unpaid by GitLab (subject to local requirements).",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "d674434d4c05942c",
+     "426e4f61e07686a9",
+     "baf82a3b16b60a74",
+     "f10746df96e14ffb",
+     "7517e388462c9112",
+     "35d06067326eb930",
+     "a80d4c2e6d08a3bc",
+     "2412f482c0c179b8",
+     "53276688fded38c6",
+     "5c4488f6290d6965"
+    ]
+   },
+   {
+    "id": "b2-059",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. Under GitLab Inc's (USA) EEO policy, team members are required to report apparent discrimination or harassment to management, HR or the Director of Legal - Employment, and the report should be made within 48 hours of the incident [1]. Separately, a complaint filed with the EEOC must be filed within 300 days of the adverse action [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes. Under GitLab Inc's (USA) EEO policy, team members are required to report apparent discrimination or harassment to management, HR or the Director of Legal - Employment, and the report should be made within 48 hours of the incident.",
+       "passage": 1,
+       "quote": "The report should be made within 48 hours of the incident.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Separately, a complaint filed with the EEOC must be filed within 300 days of the adverse action.",
+       "passage": 2,
+       "quote": "Complaints must be filed within 300 days of the adverse action.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "94691c7c3f068a31",
+     "43050dff1f1fe681",
+     "661b5653fea07f66",
+     "187911b6de5b13cb",
+     "e4ec1899e627c52b",
+     "24c83cfacf071f39",
+     "5e7bff2319bfda8c",
+     "77ea36fd0ee08b68",
+     "815067c6e67fdc3d",
+     "a02831d53391648e"
+    ]
+   },
+   {
+    "id": "b2-060",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes, GitLab's policy is to notify users of any pending request for their account or repository information, unless prohibited by law or a court order [1]. Notice is sent to your verified email address, with a copy of the subpoena, court order or warrant, at least seven calendar days before production, though GitLab may shorten or skip this in emergencies [1]. If a non-disclosure order applies, GitLab notifies affected users after the order expires that a request for their data was processed [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes, GitLab's policy is to notify users of any pending request for their account or repository information, unless prohibited by law or a court order.",
+       "passage": 1,
+       "quote": "GitLab's policy is to notify users of any pending request for their account or repository information unless prohibited by law or a court order.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Notice is sent to your verified email address, with a copy of the subpoena, court order or warrant, at least seven calendar days before production, though GitLab may shorten or skip this in emergencies.",
+       "passage": 1,
+       "quote": "This notice will be delivered no less than seven (7) calendar days prior to production. GitLab may, in its sole discretion, shorten or forgo the notice period for emergency situations.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If a non-disclosure order applies, GitLab notifies affected users after the order expires that a request for their data was processed.",
+       "passage": 2,
+       "quote": "upon expiration of those orders GitLab notifies affected Users that a request for User Data was processed.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "87bebe6dd1fe98b9",
+     "9af26590c63442ce",
+     "ec76bc94cc70c084",
+     "9fceb28f8f12e74a",
+     "da432e0b4d6286b6",
+     "f3269911b5503704",
+     "5b65beb78e2b59f4",
+     "1a1108c16676b6d4",
+     "a9e56d6e73465eb0",
+     "7b3e98edfe1162fa"
+    ]
+   },
+   {
+    "id": "b2-061",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab prefers that you use a third-party agency rather than hire an independent contractor directly, because this reduces misclassification risk [1]. Managers are expected to engage contingent workers through a preferred agency whenever possible, unless there is truly an independent consulting relationship [1]. Hiring a freelancer directly (an independent contractor) is allowed only by exception [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab prefers that you use a third-party agency rather than hire an independent contractor directly, because this reduces misclassification risk.",
+       "passage": 1,
+       "quote": "It is GitLab's preference to use contract workers through a third party agency rather than independent contractors to mitigate misclassification risks.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Managers are expected to engage contingent workers through a preferred agency whenever possible, unless there is truly an independent consulting relationship.",
+       "passage": 1,
+       "quote": "engage contingent workers through one of GitLab’s preferred third party agencies whenever possible, rather than use independent contract agreements, unless there is truly an independent consulting relationship",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Hiring a freelancer directly (an independent contractor) is allowed only by exception.",
+       "passage": 2,
+       "quote": "its use is by exception only",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "3d675e436d3f8a02",
+     "ab84ab7757600029",
+     "2b9815831c01a908",
+     "6e1af3e4a897b259",
+     "5d33158d4321052c",
+     "fd55b61a10990a6e",
+     "727bcd6bb7160946",
+     "4d238734010504a4",
+     "5a34294a5f7a0a4c",
+     "6e0016985f7a3f55"
+    ]
+   },
+   {
+    "id": "b2-062",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes: if your leave lasts longer than five days and the injury is covered by ACC, GitLab tops up the ACC payment from 80 to 100% for the first 25 days [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes: if your leave lasts longer than five days and the injury is covered by ACC, GitLab tops up the ACC payment from 80 to 100% for the first 25 days.",
+       "passage": 1,
+       "quote": "If the leave will last longer than five days and is [covered by the Accident Compensation Corporation (ACC) scheme](https://www.acc.co.nz/im-injured/what-we-cover), GitLab will top up the ACC payment from 80 to 100% for the first 25 days.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "27d0a4cbdc10fa78",
+     "f5d6fc9db76748ee",
+     "088cc46f729e3cb0",
+     "f9f82db2e3c47b38",
+     "9398ee803126fb6a",
+     "9236f459a9dc4a68",
+     "d9b2ea78eb60af07",
+     "ca3623109bb9d229",
+     "53276688fded38c6",
+     "d6bbfd2785144453"
+    ]
+   },
+   {
+    "id": "b2-063",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For GitLab France S.A.S., you must submit your maternity leave request at least 30 days before the leave starts [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For GitLab France S.A.S., you must submit your maternity leave request at least 30 days before the leave starts.",
+       "passage": 1,
+       "quote": "Must submit leave request 30 days in advance",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b0793f053d8a01ee",
+     "603f65c676563a33",
+     "d4990706d70bfcd1",
+     "b1bdb3bd47a23b1b",
+     "79084afe58660e91",
+     "ffc254b12c635727",
+     "cd3ad002b7916c05",
+     "f9098b92edd64393",
+     "1fc3b01f71fac4b9",
+     "a7363bf9379f8381"
+    ]
+   },
+   {
+    "id": "b2-064",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Under the GitLab BUPA plan, the 2 and 6 month waiting periods for standard extras are waived for GitLab employees, so you generally won't have to sit them out [1]. Most extras services have no waiting period for GitLab employees [2]. Major dental and orthodontics are the exception, with a 12 month waiting period [1].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Under the GitLab BUPA plan, the 2 and 6 month waiting periods for standard extras are waived for GitLab employees, so you generally won't have to sit them out.",
+       "passage": 1,
+       "quote": "All 2 & 6 month waiting periods waived for GitLab employees",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Most extras services have no waiting period for GitLab employees.",
+       "passage": 2,
+       "quote": "No waiting periods** for most extras services (GitLab employees benefit)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Major dental and orthodontics are the exception, with a 12 month waiting period.",
+       "passage": 1,
+       "quote": "Major dental, orthodontics:** 12 months",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "d165d0bc55b0cff1",
+     "5cf1718ae8b50790",
+     "0260ba3c5e0b351b",
+     "8136d01c541a6dc9",
+     "24e92c61b3c27dca",
+     "0516a1066a9856d9",
+     "9d36d6b4a6dee540",
+     "f21fdff209b8cdfa",
+     "1ddbd19fc27ac9c6",
+     "eb805978fad23f17"
+    ]
+   },
+   {
+    "id": "b2-065",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The Canada RRSP is open to full-time team members working 30 or more hours per week, so at 25 hours a week you would not meet the eligibility requirement [1]. The RRSP is the plan with the employer match, up to 3% of base salary (maximum $2,500 CAD annually) [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The Canada RRSP is open to full-time team members working 30 or more hours per week, so at 25 hours a week you would not meet the eligibility requirement.",
+       "passage": 1,
+       "quote": "All full-time team members (30+ hours per week)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The RRSP is the plan with the employer match, up to 3% of base salary (maximum $2,500 CAD annually).",
+       "passage": 2,
+       "quote": "Employer matching up to 3% of base salary (maximum $2,500 CAD annually).",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "1c6af79a4f41639e",
+     "466afe494a61fe9f",
+     "fcb891be5c97a804",
+     "2f20652ea482f606",
+     "7f13f4cd33e5af34",
+     "15bf0ec02fb7d15f",
+     "3db15cad7eb19a71",
+     "49431a2e15483df1",
+     "60958948f0b4c547",
+     "cd842cf797bcb787"
+    ]
+   },
+   {
+    "id": "b2-066",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For Korea team members, dependents such as a new spouse must be added within 30 days of a qualifying event like marriage [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For Korea team members, dependents such as a new spouse must be added within 30 days of a qualifying event like marriage.",
+       "passage": 1,
+       "quote": "Add dependents within 30 days of qualifying events (birth, marriage)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "10fe47b929ef6ca9",
+     "2f640ede75962a48",
+     "b64b97906b583598",
+     "c2bacb36b889fa5c",
+     "b2d6624ccb0b434c",
+     "0516a1066a9856d9",
+     "21e760ff91224c07",
+     "17411224f2bb29b2",
+     "eb805978fad23f17",
+     "a7a21717103eb160"
+    ]
+   },
+   {
+    "id": "b2-067",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The procurement process lists the Privacy Review as taking 4-14 days, and the clock starts only after the supplier completes the required forms [1]. If a DPIA is required, the DPIA SLA is 4 weeks [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The Privacy Review SLA is 2 weeks.",
+       "passage": 2,
+       "quote": "Privacy Review SLA is 2 weeks",
+       "verified": false,
+       "reason": "quote not in passage"
+      },
+      {
+       "text": "The procurement process lists the Privacy Review as taking 4-14 days, and the clock starts only after the supplier completes the required forms.",
+       "passage": 1,
+       "quote": "The SLA begins once that is completed.",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 4, 14"
+      },
+      {
+       "text": "If a DPIA is required, the DPIA SLA is 4 weeks.",
+       "passage": 2,
+       "quote": "If DPIA required<br> SLA for DPIA<br> is 4 weeks",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "e11766f61208bf3c",
+     "8fe9065beb0315e7",
+     "f039c01502617a2e",
+     "9e8ca8f5382ceec2",
+     "943ab66e64c5c830",
+     "a857eec27f4836e1",
+     "89dd5de6ae23a3af",
+     "5addc4aa4eec3eef",
+     "bbb883440987ec62",
+     "044a885d64fdf3c9"
+    ]
+   },
+   {
+    "id": "b2-068",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. A week of military service is more than 3 consecutive business days away, so you need to provide a copy of your orders as soon as you receive them [1]. You submit the copy of your orders to Tilt [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes. A week of military service is more than 3 consecutive business days away, so you need to provide a copy of your orders as soon as you receive them.",
+       "passage": 1,
+       "quote": "team members will need to provide a copy of your orders as soon as you receive them",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You submit the copy of your orders to Tilt.",
+       "passage": 1,
+       "quote": "Please submit this to Tilt.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "d0b2a0c9dd5eec23",
+     "95d2c3d68857565a",
+     "972292cd841d07e4",
+     "36f8eeb8cce5511f",
+     "16a2f281aac00122",
+     "50637a4b7e19497c",
+     "9855740a63cec0f0",
+     "8b08d3a5c246f9f3",
+     "4da8d1316ab74bdd",
+     "94dfc6d0a56c5556"
+    ]
+   },
+   {
+    "id": "b2-069",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab does not currently offer a matching gifts program, so the company will not match your donation [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab does not currently offer a matching gifts program, so the company will not match your donation.",
+       "passage": 1,
+       "quote": "At this time, GitLab does not offer a matching gifts program.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "62bfc764e7a7e742",
+     "058e6c4fb015253e",
+     "f9beac490b42c663",
+     "92466c23028ef7fa",
+     "e08c455a981202fa",
+     "48ca4307e6fb42bf",
+     "3c2e66254f9f86b5",
+     "829bee8e0deca191",
+     "9d990f519ad861db",
+     "de38da2effb09b1e"
+    ]
+   },
+   {
+    "id": "b2-070",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The E-Group offsite happens every quarter [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The E-Group offsite happens every quarter.",
+       "passage": 1,
+       "quote": "The E-Group offsite happens every quarter.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "30000048df68480d",
+     "3bcc56f7bb255aaa",
+     "fbdaffe7f927178b",
+     "b52735a66e994535",
+     "f03710b1a4e173db",
+     "2fe6ada45b8e71f4",
+     "34e43a3e5c5b7c8e",
+     "49ecbde0bbf9db9a",
+     "429c15ff07eeabac",
+     "e70727e457f2b09e"
+    ]
+   },
+   {
+    "id": "b2-071",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Surgery for your own condition falls under FMLA, which gives up to 12 weeks of job-protected leave, except in certain circumstances [1]. Your two years of service meets the 12-month requirement, but you also need 1250 hours worked in the year before your leave starts to be eligible [2]. For FMLA for your own condition, each week you are paid 66.67% through short-term disability plus 33.3% paid by GitLab [3].",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Surgery for your own condition falls under FMLA, which gives up to 12 weeks of job-protected leave, except in certain circumstances.",
+       "passage": 1,
+       "quote": "(FMLA- Own Condition)](#the-family-medical-leave-act-fmla) | Up to 12 weeks | Yes* |",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Your two years of service meets the 12-month requirement, but you also need 1250 hours worked in the year before your leave starts to be eligible.",
+       "passage": 2,
+       "quote": "Team members must have 12 months of continuous service and 1250 hours worked in the year immediately before the start of their leave to be eligible for FMLA leave.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "For FMLA for your own condition, each week you are paid 66.67% through short-term disability plus 33.3% paid by GitLab.",
+       "passage": 3,
+       "quote": "66.67% (STD) + 33.3% paid by GitLab per week",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2,
+     3
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "5fca7b282bcc1c80",
+     "6ed83ad07f158c51",
+     "c22121f7a97e985d",
+     "8b08d3a5c246f9f3",
+     "5c4488f6290d6965",
+     "921a72c713a4bf69",
+     "adf8fd585fe76fe4",
+     "ceb216df01de7e21",
+     "d0f313d9d88bffcb",
+     "992dc33c759d2635"
+    ]
+   },
+   {
+    "id": "b2-072",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Staff augmentation workers (agency-provided) are limited to 24 months in total, and this limit applies even if the worker changes vendors or moves to a consultant classification [1]. To extend, first request budget approval from your FP&A Business Partner and give a justification including the project or task the worker will complete [2]. Once approved, submit a Change Request in Zip to the existing Agreement/PO, which is when Procurement is notified to review [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Staff augmentation workers (agency-provided) are limited to 24 months in total, and this limit applies even if the worker changes vendors or moves to a consultant classification.",
+       "passage": 1,
+       "quote": "The duration limit for contingent workers who are considered \"staff augmentation workers\" is 24 months. This duration limit applies even if the contingent worker changes vendors",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "To extend, first request budget approval from your FP&A Business Partner and give a justification including the project or task the worker will complete.",
+       "passage": 2,
+       "quote": "Request budget approval for extension to your FP&A Business Partner",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Once approved, submit a Change Request in Zip to the existing Agreement/PO, which is when Procurement is notified to review.",
+       "passage": 2,
+       "quote": "Once approval is obtained, then submit a Change Request in Zip to the existing Agreement/PO which is when Procurement would be notified to review.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "727bcd6bb7160946",
+     "71ebd4887c65a1dc",
+     "2b9815831c01a908",
+     "f5a3336da6a2d7f0",
+     "ce41cdaf9e5f3eac",
+     "5a383dd028e3357e",
+     "6e1af3e4a897b259",
+     "1a693c127ab87360",
+     "4cf1025060c16fef",
+     "566ee731a0f4ce7c"
+    ]
+   },
+   {
+    "id": "b2-073",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Because you are in formal underperformance remediation, you are generally not eligible to transfer to another role at GitLab [1]. An exception may be considered if the underperformance is purely a skills mismatch, but whether you are eligible is up to your manager and People Business Partner [1]. Team members under written performance management may not be eligible to apply, and they need manager and/or People Business Partner approval to proceed [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Because you are in formal underperformance remediation, you are generally not eligible to transfer to another role at GitLab.",
+       "passage": 1,
+       "quote": "When in the process of underperformance remediation team members are generally not eligible for transfer to other roles within GitLab.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "An exception may be considered if the underperformance is purely a skills mismatch, but whether you are eligible is up to your manager and People Business Partner.",
+       "passage": 1,
+       "quote": "a determination regarding your eligibility for such roles is at the discretion of your manager and People Business Partner.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Team members under written performance management may not be eligible to apply, and they need manager and/or People Business Partner approval to proceed.",
+       "passage": 2,
+       "quote": "are actively undergoing written performance management, may not be eligible. These situations require manager and/or PBP approval to proceed.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "0f01853999859175",
+     "9196b630615496e9",
+     "f87aeedd42415ca1",
+     "0dde0b4fefe5cab6",
+     "7f73320af1cd2acc",
+     "c16f1eede1ceda07",
+     "ac2c3da73ce7f8b9",
+     "15cf9094c88a0dc6",
+     "55a07bfc1dbd7230",
+     "a038d2997142b831"
+    ]
+   },
+   {
+    "id": "b2-074",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Access is deactivated on the team member's last day at 4pm local time, Monday to Friday [2]. Deprovisioning tasks are urgent and are expected to be completed within 5 working days [1]. Getting the laptop back can take 2-4 weeks [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Access is deactivated on the team member's last day at 4pm local time, Monday to Friday.",
+       "passage": 2,
+       "quote": "Your access will be deactivated on your last day at 4pm (local time) on Monday-Friday",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Deprovisioning tasks are urgent and are expected to be completed within 5 working days.",
+       "passage": 1,
+       "quote": "all tasks expected to be completed within 5 working days",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Getting the laptop back can take 2-4 weeks.",
+       "passage": 1,
+       "quote": "which can take 2-4 weeks",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "e606b16925016d74",
+     "bb8f9f26f0c7bce1",
+     "95161230602d89be",
+     "b004b26ee67f6127",
+     "8a89a100e9a90577",
+     "513cbaf0d1ce27ec",
+     "20ccf282e2b5ce7e",
+     "b8356245c34ca0f9",
+     "471e76f9eb4e9e70",
+     "5efd27cc539164e3"
+    ]
+   },
+   {
+    "id": "b2-075",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You would pay 34% of your husband's premium as a dependent [1]. To be covered next month, you must enroll him by the 24th of the current month [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You would pay 34% of your husband's premium as a dependent.",
+       "passage": 1,
+       "quote": "34% of Dependent Cost",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "To be covered next month, you must enroll him by the 24th of the current month.",
+       "passage": 1,
+       "quote": "24th of each month for coverage starting the following month",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "0516a1066a9856d9",
+     "b5fbbef49a99f95c",
+     "ab797f53abc7e888",
+     "10fe47b929ef6ca9",
+     "21e760ff91224c07",
+     "2e0499fcec4734cf",
+     "54357395e48cc1f6",
+     "5cf1718ae8b50790",
+     "01fd96e13a8b2d0d",
+     "b64b97906b583598"
+    ]
+   },
+   {
+    "id": "b2-076",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab contributes 12% of your total salary to super, paid on top of your salary [1]. The combined total of GitLab's contribution and your own salary sacrifice contributions must not exceed $32,500 per financial year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab contributes 12% of your total salary to super, paid on top of your salary.",
+       "passage": 1,
+       "quote": "**Rate:** 12% of your total salary (effective July 1, 2025)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The combined total of GitLab's contribution and your own salary sacrifice contributions must not exceed $32,500 per financial year.",
+       "passage": 1,
+       "quote": "Combined total (GitLab + your contributions) must not exceed $32,500 per financial year",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "19e204e09baf4ed4",
+     "3032c888f000c098",
+     "62b503f99081cae9",
+     "e9043d8abdbbbde6",
+     "9d36d6b4a6dee540",
+     "4ed16f16bc47f2b5",
+     "9dfed6c086a14b7a",
+     "92904ede479bc8eb",
+     "898f8837b5f167c0",
+     "5cf1718ae8b50790"
+    ]
+   },
+   {
+    "id": "b2-077",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab contributes 3% of your base salary to KiwiSaver, paid on top of your salary [1]. You can choose to contribute 3%, 4%, 6%, 8%, or 10% of your before-tax pay [1]. If you don't select a rate, your contribution defaults to 3% [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab contributes 3% of your base salary to KiwiSaver, paid on top of your salary.",
+       "passage": 1,
+       "quote": "**Rate:** 3% of your base salary (paid on top of your salary)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You can choose to contribute 3%, 4%, 6%, 8%, or 10% of your before-tax pay.",
+       "passage": 1,
+       "quote": "**Rates:** Choose 3%, 4%, 6%, 8%, or 10% of before-tax pay",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If you don't select a rate, your contribution defaults to 3%.",
+       "passage": 1,
+       "quote": "**Default:** 3% if no rate selected",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "3032c888f000c098",
+     "088cc46f729e3cb0",
+     "9dfed6c086a14b7a",
+     "4ed16f16bc47f2b5",
+     "e9043d8abdbbbde6",
+     "92904ede479bc8eb",
+     "60958948f0b4c547",
+     "19e204e09baf4ed4",
+     "62b503f99081cae9",
+     "9d36d6b4a6dee540"
+    ]
+   },
+   {
+    "id": "b2-078",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a two-month deployment on unpaid military leave, you would be paid at 100% of your salary for only the first 31 calendar days [1]. Because the deployment is longer than 31 days, the leave beyond that period is unpaid [2]. You can elect to keep your health coverage during the leave, but you must arrange and pay the full cost yourself [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a two-month deployment on unpaid military leave, you would be paid at 100% of your salary for only the first 31 calendar days.",
+       "passage": 1,
+       "quote": "will be paid at 100% of their salary for the first 31 calendar days of leave.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Because the deployment is longer than 31 days, the leave beyond that period is unpaid.",
+       "passage": 2,
+       "quote": "Team members reporting for active duty of more than 31 days may be eligible for up to 6 months of unpaid leave.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You can elect to keep your health coverage during the leave, but you must arrange and pay the full cost yourself.",
+       "passage": 2,
+       "quote": "responsible for making arrangements to pay the full cost of their benefits",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "972292cd841d07e4",
+     "24e92c61b3c27dca",
+     "d0b2a0c9dd5eec23",
+     "95d2c3d68857565a",
+     "36f8eeb8cce5511f",
+     "8b08d3a5c246f9f3",
+     "c22121f7a97e985d",
+     "16a2f281aac00122",
+     "e03b8a66bd07a91f",
+     "5fca7b282bcc1c80"
+    ]
+   },
+   {
+    "id": "b2-079",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "As a new starter, you need to complete your assigned compliance courses within 30 days of starting [1]. In future years, you must recertify annually that you have read the Code of Business Conduct and Ethics [5]. You must also complete annual privacy training each year [8].",
+     "citations": [
+      1,
+      5,
+      8
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "As a new starter, you need to complete your assigned compliance courses within 30 days of starting.",
+       "passage": 1,
+       "quote": "complete assigned compliance courses within 30 days of starting",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "In future years, you must recertify annually that you have read the Code of Business Conduct and Ethics.",
+       "passage": 5,
+       "quote": "All team members must annually recertify that they have read our Code of Business Conduct and Ethics",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You must also complete annual privacy training each year.",
+       "passage": 8,
+       "quote": "GitLab Team Members are required to complete annual training which covers general privacy practices worldwide.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     5
+    ],
+    "cited_wrong": [
+     8
+    ],
+    "shown": [
+     "fc170eb3cc782173",
+     "231a83a778ed04c9",
+     "771966b3a53cf453",
+     "9d87602a4032ce39",
+     "b913db1ad4943878",
+     "f3a40a9346c5e4f3",
+     "cd6c5d2548ab0cd5",
+     "29a282f3faea10eb",
+     "356055022bf30a60",
+     "890bb7bbafb12b27"
+    ]
+   },
+   {
+    "id": "b2-080",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a conference sweepstakes (booth giveaway), the total aggregate value of all prizes must be less than $1,000 USD [1]. For a UX research prize draw, the total value of all prizes must be under $2,100 USD [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a conference sweepstakes (booth giveaway), the total aggregate value of all prizes must be less than $1,000 USD.",
+       "passage": 1,
+       "quote": "The total aggregate value of all prizes must be less than $1,000 USD.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "For a UX research prize draw, the total value of all prizes must be under $2,100 USD.",
+       "passage": 2,
+       "quote": "The total value of all prizes must be under $2,100 USD.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "1ac503b9f5261795",
+     "fb33396107101786",
+     "f2e3d261d1cc5d9c",
+     "c5ead2fe6bdb3aaf",
+     "233067684f2b56d6",
+     "152a903c3fc87be1",
+     "b0172d760b117c26",
+     "8262ea4f5c165836",
+     "fe6c2f58e86a9880",
+     "b5c876052054b175"
+    ]
+   },
+   {
+    "id": "b2-081",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You had ten (10) business days from the date you received GitLab's notice to submit the counter notice to dmca@gitlab.com [1]. If your counter notice is complete and valid, the challenged content will be reinstated within 10-14 business days, unless the copyright owner notifies GitLab that they are seeking a court order [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You had ten (10) business days from the date you received GitLab's notice to submit the counter notice to dmca@gitlab.com.",
+       "passage": 1,
+       "quote": "within ten (10) business days of the date of receiving our notice",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If your counter notice is complete and valid, the challenged content will be reinstated within 10-14 business days, unless the copyright owner notifies GitLab that they are seeking a court order.",
+       "passage": 2,
+       "quote": "the challenged content will be reinstated within 10-14 business days, unless we receive a notification that the copyright owner is seeking a court order regarding this matter",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "7c0bf2d65077b752",
+     "66377140f1d8d816",
+     "ab2e1fbb0541d459",
+     "9d406c3136df1468",
+     "cc340e447c4fbc62",
+     "7b93a07656bb41a7",
+     "70f974a780117810",
+     "3a1589a0c4ae1c98",
+     "716764e5620ecf0e",
+     "a6e9938a4bbb87f2"
+    ]
+   },
+   {
+    "id": "b2-082",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "After you submit the take-home assessment, GitLab takes 1-3 days to grade it and reach out with feedback [1]. After the screening call, you can expect to hear back by email within three business days [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "After you submit the take-home assessment, GitLab takes 1-3 days to grade it and reach out with feedback.",
+       "passage": 1,
+       "quote": "we will take 1-3 days to grade your assessment and reach out to you with feedback.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "After the screening call, you can expect to hear back by email within three business days.",
+       "passage": 2,
+       "quote": "You might expect to hear back from us via email within three business days from the Screening call.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1,
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "fa96db7e5225a3ee",
+     "f53c20f3e7af736e",
+     "09efba163fb005c1",
+     "d151ea483d4561b3",
+     "5224f1cf940eb0fa",
+     "7bafd7325e9bae4b",
+     "1699157d624d0fe0",
+     "3e38e9024f66ee20",
+     "74037258ac94cf68",
+     "04c670b2493938e2"
+    ]
+   },
+   {
+    "id": "b2-083",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A deal like this is a Related Party Transaction, and so covered by the policy, when the aggregate amount is expected to exceed $120,000 in any fiscal year [3]. Approval is needed in advance: the transaction must be submitted to the Chief Legal Officer, who decides which approvals are required [1]. Yes, it is reviewed again while running: at least annually, for ongoing transactions with a remaining term of more than six months and more than $120,000 still payable or receivable [2].",
+     "citations": [
+      3,
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A deal like this is a Related Party Transaction, and so covered by the policy, when the aggregate amount is expected to exceed $120,000 in any fiscal year.",
+       "passage": 3,
+       "quote": "the aggregate amount involved will or may be expected to exceed $120,000 in any fiscal year",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Approval is needed in advance: the transaction must be submitted to the Chief Legal Officer, who decides which approvals are required.",
+       "passage": 1,
+       "quote": "must be submitted to the Chief Legal Officer",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Yes, it is reviewed again while running: at least annually, for ongoing transactions with a remaining term of more than six months and more than $120,000 still payable or receivable.",
+       "passage": 2,
+       "quote": "At least annually, the Approval Authority will review any previously approved or ratified transactions with Related Parties that remain ongoing",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     3,
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "0a61b8be7b10c27b",
+     "bcf14db24ab8c6d9",
+     "d89df87491683f24",
+     "cb1c6ae49b747fc9",
+     "12141a868131b642",
+     "48822f1a1432b99e",
+     "c248b4831e1948dd",
+     "f3f060b6aa5a3a43",
+     "0f9e74e9a9d8b494",
+     "bbb883440987ec62"
+    ]
+   },
+   {
+    "id": "b2-084",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Send the meeting invite 72 hours in advance, and no later than 24 hours before [1]. Share the agenda 72 hours in advance as well, with a minimum of 24 hours [1]. For a meeting spanning multiple time zones, consider recording it so people can take part asynchronously. The passages do not say when to post the recording [6].",
+     "citations": [
+      1,
+      6
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Send the meeting invite 72 hours in advance, and no later than 24 hours before.",
+       "passage": 1,
+       "quote": "We recommend you send meeting invites 72 hours (minimum 24 hours) in advance of the meeting",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Share the agenda 72 hours in advance as well, with a minimum of 24 hours.",
+       "passage": 1,
+       "quote": "should be shared 72 hours (minimum 24 hours) in advance of the meeting",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "For a meeting spanning multiple time zones, consider recording it so people can take part asynchronously. The passages do not say when to post the recording.",
+       "passage": 6,
+       "quote": "For group meetings where there are multiple time zones, consider recording the meeting to allow for async participation.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     6
+    ],
+    "shown": [
+     "906085e2dbba2361",
+     "9bf2bc18bedc7f92",
+     "c5a0291e9f76745b",
+     "8d0d67002e3403bf",
+     "f7ce8c5f46bbd1c8",
+     "c1c7582bb509adc2",
+     "835107f5aa3e3c4e",
+     "64042e39912dec78",
+     "fd964f150e0bdafd",
+     "047583b5b2d4b58a"
+    ]
+   },
+   {
+    "id": "b2-085",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You get 6 complimentary therapy sessions per year with licensed mental health professionals [2]. Your adult daughter (18+) gets her own full access, including 6 coaching and 6 therapy sessions [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You get 6 complimentary therapy sessions per year with licensed mental health professionals.",
+       "passage": 2,
+       "quote": "6 complimentary therapy sessions per year with licensed mental health professionals",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Your adult daughter (18+) gets her own full access, including 6 coaching and 6 therapy sessions.",
+       "passage": 1,
+       "quote": "Adult family members (18+) get their own full access with 6 coaching and 6 therapy sessions",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2,
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "8a0b8ba518b20fd6",
+     "6deaba23dee34fff",
+     "4d76604ac8ca7dd5",
+     "b339b98247ae75d7",
+     "a30983e45db827d5",
+     "ab797f53abc7e888",
+     "5c006ce14b955aaa",
+     "5d9f1c6bbd02f9d8",
+     "2f640ede75962a48",
+     "116a1260c6faf2c2"
+    ]
+   },
+   {
+    "id": "b2-086",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "69d1f3f0702066dd",
+     "50637a4b7e19497c",
+     "da4f9dfce91b157b",
+     "cb636097c75bc2b5",
+     "2742967a067d484c",
+     "8bdfa54048ca7438",
+     "1921d1542a5327e6",
+     "1e1ae0961698e710",
+     "7147f2b4450ce820",
+     "2351cc5307b90759"
+    ]
+   },
+   {
+    "id": "b2-087",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "84ad1090e40fb675",
+     "4cbff85cebcaed6d",
+     "2230eaeddf5fdc33",
+     "f4ce904acf6ae6dc",
+     "59a92d00ca150baf",
+     "5d85a2222707a6b3",
+     "2359280e1f39e35f",
+     "b0d75d5167a7bb23",
+     "4c6780009430c57a",
+     "c2cace640d2647cb"
+    ]
+   },
+   {
+    "id": "b2-088",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "12dc334e9c151dab",
+     "7be5f4d516ce8ba7",
+     "70bcb4c568f6ee97",
+     "9d3eb9cc4a71b42c",
+     "4ed16f16bc47f2b5",
+     "aa4c0c17611df086",
+     "1925f11e4a42692a",
+     "361cf0e043895e51",
+     "013be3ef7e7f27ae",
+     "d8b1373f244ec9c1"
+    ]
+   },
+   {
+    "id": "b2-089",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "aaad17113ba717ee",
+     "54357395e48cc1f6",
+     "55cbbad8b45c8e8c",
+     "b5fbbef49a99f95c",
+     "895ce8678377236b",
+     "897a90a44040d08c",
+     "25134d93af6a252c",
+     "c9c64618f70645e7",
+     "ab048fef4dc0d824",
+     "01fd96e13a8b2d0d"
+    ]
+   },
+   {
+    "id": "b2-090",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "8136d01c541a6dc9",
+     "10fe47b929ef6ca9",
+     "3d7f0708f0925a6c",
+     "3b2a91c2998f289e",
+     "b2907918a2fda356",
+     "9894eedf29811935",
+     "5cf1718ae8b50790",
+     "c8bb09eed40995ba",
+     "d165d0bc55b0cff1",
+     "a48d82e8665e5fb1"
+    ]
+   },
+   {
+    "id": "b2-091",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "If you are a GitLab Partner under the referral exhibit, GitLab pays you the applicable Referral Fee when a company you referred buys Products and Services after GitLab has approved the referral [2]. The fee is not guaranteed for every referral, because GitLab can approve or reject a referred company for any reason [3].",
+     "citations": [
+      2,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "If you are a GitLab Partner under the referral exhibit, GitLab pays you the applicable Referral Fee when a company you referred buys Products and Services after GitLab has approved the referral.",
+       "passage": 2,
+       "quote": "If a Referral Client purchases Products and Services after an Approval, GitLab will pay Partner the applicable Referral Fee as set forth in the Partner Program.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The fee is not guaranteed for every referral, because GitLab can approve or reject a referred company for any reason.",
+       "passage": 3,
+       "quote": "GitLab may approve or reject a Referral Client submitted by Partner for any reason, as determined by GitLab in its sole discretion.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     2,
+     3
+    ],
+    "shown": [
+     "f1e12a50fae59f30",
+     "d262ccc80b3ec9eb",
+     "13dacea9c3105811",
+     "f1f6f680894b71a6",
+     "7eb7a8d6af5d7724",
+     "2b202b7a6a3722a2",
+     "ea23919dda1794e5",
+     "fd0ca15c669a70a2",
+     "d60db7bdea4a21a7",
+     "6df6a791a27cc79f"
+    ]
+   },
+   {
+    "id": "b2-092",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "b88c859158be5b80",
+     "9bffa3a45eec59eb",
+     "617202703340c9a0",
+     "82be41ecd15a01da",
+     "18bd46ed71de66e9",
+     "2f3956db9cebd467",
+     "4d2abf2924fdd91d",
+     "12a0d1bd75033c6c",
+     "821968f8034fb4ca",
+     "850a4dc7040bfda0"
+    ]
+   },
+   {
+    "id": "b2-093",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "12a0d1bd75033c6c",
+     "9da36eea14db5de4",
+     "cded8166d2a69b1f",
+     "fc9ed667f5662910",
+     "ed96758136ad5a18",
+     "d82b0493effa9aeb",
+     "1199e20905f065e7",
+     "4220c4e87d661aa6",
+     "0c488b356394dacd",
+     "0701c84afb063b05"
+    ]
+   },
+   {
+    "id": "b2-094",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "5a047c9928a83fb0",
+     "b64ba01ac57791a7",
+     "c124316527f3af75",
+     "d36b650ef77e8c3f",
+     "e8c90be305956be0",
+     "b30a862653b3528a",
+     "af9dbe925323db61",
+     "7e231349e73f1099",
+     "c93f56ffa606341d",
+     "083dc79add5cd4d6"
+    ]
+   },
+   {
+    "id": "b2-095",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For GitLab Inc (US) team members, the Employee Assistance Program through New York Life Group Benefits includes legal services at no cost, with free 30-minute consultations and 25% fee discounts. The passage doesn't mention will writing specifically, and the free part is limited to the consultation [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For GitLab Inc (US) team members, the Employee Assistance Program through New York Life Group Benefits includes legal services at no cost, with free 30-minute consultations and 25% fee discounts. The passage doesn't mention will writing specifically, and the free part is limited to the consultation.",
+       "passage": 1,
+       "quote": "Free 30-minute consultations and 25% fee discounts",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "5c006ce14b955aaa",
+     "a64a76d05083c7f9",
+     "c3678a02bfa915e2",
+     "56f176aec5eb9332",
+     "17411224f2bb29b2",
+     "a0dab2edee81580c",
+     "dfbb0de64382f8b1",
+     "fb32f76375c51020",
+     "cd73506c7b61f263",
+     "9869afa9e80bf5b8"
+    ]
+   },
+   {
+    "id": "b2-096",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "b6d9f324b1db86c0",
+     "fc9ed667f5662910",
+     "6353be5f7133aa31",
+     "9fdab5c4972f0d9f",
+     "c195324d86b5e94b",
+     "9236f459a9dc4a68",
+     "517f4dcabdec7483",
+     "6d429a519e5212ff",
+     "7517e388462c9112",
+     "7264be6d28566a3b"
+    ]
+   },
+   {
+    "id": "b2-097",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "63e172df64a8f5cb",
+     "ebd77b1849afeb32",
+     "41c2a7db83f3b1b7",
+     "4cb74b3b2890386b",
+     "809149277dfae27e",
+     "7d25ffdb997df2e3",
+     "a519050c813c8a86",
+     "4f77f1ba5ee49f77",
+     "f4ce904acf6ae6dc",
+     "d36b650ef77e8c3f"
+    ]
+   },
+   {
+    "id": "b2-098",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "8a479bff260b8eba",
+     "b4de4a8477197c3e",
+     "060ac4fda7e7aa51",
+     "6b2212e268e1238d",
+     "b89cc5ab2b6882da",
+     "dbab0ec9c5de56e2",
+     "7bafd7325e9bae4b",
+     "0c377a0b4ad43052",
+     "ae68fa7a2ce9bc4f",
+     "741001f0dbae1fa7"
+    ]
+   },
+   {
+    "id": "b2-099",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "cded8166d2a69b1f",
+     "12890ffdd39549cd",
+     "ed96758136ad5a18",
+     "4cef9f7ce44512e3",
+     "6bb23e3c23e6fd45",
+     "9da36eea14db5de4",
+     "e888eccfe9e67f06",
+     "863c64e6a079ff55",
+     "3b2a91c2998f289e",
+     "3ccdbf645b776fe0"
+    ]
+   },
+   {
+    "id": "b2-100",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "065203668e8cd18f",
+     "6a1bbc5afd796227",
+     "8afb4b7491b22d99",
+     "05c8fdf2c0358795",
+     "79d683092ab12a3a",
+     "fb32f76375c51020",
+     "5c006ce14b955aaa",
+     "19e204e09baf4ed4",
+     "cd73506c7b61f263",
+     "4e77f05e1e11568c"
+    ]
+   }
+  ]
+ }
+}

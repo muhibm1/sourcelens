@@ -183,6 +183,27 @@ checkout. Delete the new files (or `git clean -n reports` to preview) when you a
 Exit codes: `eval` exits 0 when it ran, whatever the numbers; 1 when it could not run (no
 corpus, unsound gold set, unreachable database); 2 for a usage error.
 
+## Quote-verified answers (default since 2026-11-13)
+
+Each claim in an answer now comes with the exact words it relies on and the passage they come from.
+Code checks that the words are in that passage; a claim that fails is dropped, and an answer with
+no claim left is a refusal. A number that appears nowhere in the passage or the question is flagged.
+
+On 100 fresh questions written blind (never tuned on), Sonnet answering over deep retrieval, with
+Haiku as the citation judge:
+
+| | strict prompt | quote-verified |
+| --- | --- | --- |
+| answered with a correct citation | 0.965 | 0.953 |
+| trap questions refused | 14 of 15 | 13 of 15 |
+| citations judged supporting their claim | 0.831 | 0.958 |
+| answers with every citation supported | 65 of 85 | 80 of 86 |
+
+The cost is about one point of correct citations and one trap. The gain is 13 points of judged
+citation support. Dev-set numbers are in `docs/quoted-answers.md`. The held-out set was not scored
+for this version. The v0.3.1 numbers above were measured with the strict prompt; pass
+`--answer-prompt strict` to reproduce them.
+
 ## Answers
 
 **Current (v0.3.1): answers on deep retrieval.** `eval-answers --deep` answers from the top ten
@@ -224,8 +245,8 @@ is recorded in `replay/claude-haiku-5-5-cli.jsonl`. Scoring is code against the 
 
 `eval-answers --replay-only` re-scores from those recorded replies without calling a model, but it
 reproduces only the configurations whose exact prompts were recorded. On a clean run
-(2026-11-08) that was `--gold gold/dev2.jsonl --combine`, with the default prompt and with
-`--answer-prompt strict`, at the default `--k 10`. Every other configuration tried (dev2 without
+(2026-11-08) that was `--gold gold/dev2.jsonl --combine`, with `--answer-prompt strict` (the default
+before 2026-11-13), at the default `--k 10`. Every other configuration tried (dev2 without
 `--combine`, dev, multi, and dev2 at `--k 5`) stopped at once with
 `no recorded reply for this prompt`. Pass the file explicitly:
 
@@ -292,8 +313,7 @@ What it shows:
 - **When the right passage is missing, the model usually answers anyway, unless told what not
   to accept.** On the asker's words it refused in 4 of the 19 misses and answered from
   neighbouring passages in 15. Those answers cite real text, but not the text that answers the
-  question, which is the failure a user would not notice. A stricter answer prompt (now the
-  default, `--answer-prompt strict`) says a passage on a related topic, or a rule for a
+  question, which is the failure a user would not notice. A stricter answer prompt (`--answer-prompt strict`) says a passage on a related topic, or a rule for a
   different situation, is not enough. With it, wrong-passage answers fall from 13 to 7 on the
   asker's words, refusals rise from 4 to 10, every one of them on a question whose passage was
   not shown, and correct answers do not fall (28 to 29, and 40 to 41 on the page's words).

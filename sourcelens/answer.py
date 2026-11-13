@@ -68,7 +68,19 @@ ANSWER_SYSTEM_GROUNDED = ANSWER_SYSTEM_STRICT + (
     "fact that passage itself states; never cite a passage for background, and never state a fact "
     "that no passage states."
 )
+ANSWER_SYSTEM_QUOTED = (
+    "You answer questions from GitLab team members using only the numbered handbook passages "
+    "given. First decide whether one of the passages states the specific fact the question asks "
+    "for. A passage on a related topic is not enough, and neither is a rule for a different "
+    "situation, place or group of people. Reply with JSON only, no other text: "
+    '{"claims": [{"text": "...", "passage": 1, "quote": "..."}]}. Each claim is one sentence of '
+    "the answer, `passage` is the number of the one passage that states it, and `quote` is the "
+    "shortest run of words, copied exactly from that passage, that states the claim (at most 200 "
+    "characters). Give at most three claims. If no passage states the fact asked for, reply "
+    '{"claims": []}. Never use knowledge from outside the passages.'
+)
 ANSWER_PROMPTS = {
+    "quoted": ANSWER_SYSTEM_QUOTED,
     "v0.2.0": ANSWER_SYSTEM,
     "strict": ANSWER_SYSTEM_STRICT,
     "precise": ANSWER_SYSTEM_PRECISE,
@@ -326,10 +338,119 @@ class Answer:
     citations: list[int] = field(default_factory=list)
     refused: bool = False
     completion: Completion | None = None
+    claims: list[dict[str, Any]] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         """Plain data for the report."""
-        return {"text": self.text, "citations": self.citations, "refused": self.refused}
+        d: dict[str, Any] = {"text": self.text, "citations": self.citations, "refused": self.refused}
+        if self.claims:
+            d["claims"] = self.claims
+        return d
+
+
+_MD = re.compile(r"[*_`#>]+")
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?|\.\d+")
+
+
+def _norm(text: str) -> str:
+    """Lowercase, markdown marks removed, quotes and dashes unified, whitespace collapsed."""
+    t = text.translate(
+        str.maketrans(
+            {
+                "\u2018": "'",
+                "\u2019": "'",
+                "\u201c": '"',
+                "\u201d": '"',
+                "\u2013": "-",
+                "\u2014": "-",
+                "\u00a0": " ",
+            }
+        )
+    )
+    return " ".join(_MD.sub("", t).casefold().split())
+
+
+_WORD_NUMS = {
+    w: i
+    for i, w in enumerate(
+        "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+        "fifteen sixteen seventeen eighteen nineteen twenty".split()
+    )
+}
+
+
+def _numbers(text: str) -> set[float]:
+    """Every number in a text as a float (0.20 matches .20); spelled-out numbers to twenty count."""
+    found = {
+        float(m.replace(",", ""))
+        for m in _NUM.findall(text)
+        if m.replace(",", "").replace(".", "", 1).isdigit()
+    }
+    found |= {float(_WORD_NUMS[w]) for w in re.findall(r"[a-z]+", text.casefold()) if w in _WORD_NUMS}
+    return found
+
+
+def verify_claim(claim: dict[str, Any], rows: list[dict[str, Any]], question: str = "") -> tuple[bool, str]:
+    """Check one quoted claim: the passage exists and the quote is in it; flag numbers it cannot find."""
+    n, quote, text = claim.get("passage"), claim.get("quote"), claim.get("text")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= len(rows):
+        return False, "no such passage"
+    if not isinstance(quote, str) or not isinstance(text, str) or not text.strip():
+        return False, "missing quote or text"
+    passage = _norm(rows[n - 1]["text"])
+    q = _norm(quote)
+    if len(q.split()) < 3:
+        return False, "quote too short"
+    if q not in passage:
+        return False, "quote not in passage"
+    unchecked = sorted(_numbers(text) - (_numbers(passage) | _numbers(question)))
+    if unchecked:
+        return True, "ok, number not in passage or question: " + ", ".join(f"{n:g}" for n in unchecked)
+    return True, "ok"
+
+
+def _parse_claims(raw: str) -> list[dict[str, Any]] | None:
+    """The claims list from a JSON reply (code fences tolerated), or None when the reply is not that JSON."""
+    t = raw.strip()
+    if t.startswith("```"):
+        t = t.strip("`").removeprefix("json").strip()
+    try:
+        data = json.loads(t)
+    except ValueError:
+        return None
+    claims = data.get("claims") if isinstance(data, dict) else None
+    return [c for c in claims if isinstance(c, dict)] if isinstance(claims, list) else None
+
+
+def _answer_quoted(c: Completion, rows: list[dict[str, Any]], question: str = "") -> Answer:
+    """Build the answer from the claims that pass verify_claim; a claim that fails is dropped and recorded."""
+    claims = _parse_claims(c.text)
+    if claims is None:
+        return Answer(
+            REFUSAL, [], True, c, [{"verified": False, "reason": "reply was not the JSON asked for"}]
+        )
+    kept, record = [], []
+    for cl in claims[:3]:
+        ok, why = verify_claim(cl, rows, question)
+        record.append(
+            {
+                "text": cl.get("text"),
+                "passage": cl.get("passage"),
+                "quote": cl.get("quote"),
+                "verified": ok,
+                "reason": why,
+            }
+        )
+        if ok:
+            kept.append(cl)
+    if not kept:
+        return Answer(REFUSAL, [], True, c, record)
+    text = " ".join(f"{_CITE.sub('', str(cl['text'])).strip().rstrip('.')} [{cl['passage']}]." for cl in kept)
+    cites: list[int] = []
+    for cl in kept:
+        if cl["passage"] not in cites:
+            cites.append(cl["passage"])
+    return Answer(text, cites, False, c, record)
 
 
 def answer(
@@ -337,7 +458,9 @@ def answer(
 ) -> Answer:
     """Answer from the passages or refuse; citations are the distinct [n] in order of appearance."""
     user = f"Passages:\n\n{format_passages(rows)}\n\nQuestion: {question}"
-    c = provider.complete(system, user, max_tokens=400)
+    c = provider.complete(system, user, max_tokens=600 if system == ANSWER_SYSTEM_QUOTED else 400)
+    if system == ANSWER_SYSTEM_QUOTED:
+        return _answer_quoted(c, rows, question)
     text = c.text.strip()
     refused = text.rstrip(".").casefold() == REFUSAL.rstrip(".").casefold() or not text
     cites: list[int] = []

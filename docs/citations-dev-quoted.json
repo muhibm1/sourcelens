@@ -1,0 +1,668 @@
+{
+ "answers_report": "reports/answers-dev-20261113-055620.json",
+ "model": "claude-haiku-5-5",
+ "via": "cli",
+ "answers_checked": 47,
+ "citations": 84,
+ "unreadable": 0,
+ "supported_share": 0.976,
+ "answers_fully_supported": 45,
+ "answers_fully_supported_share": 0.957,
+ "per_answer": [
+  {
+   "id": "exp-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "US team members only need to submit receipts for expenses over $50 USD, while Non-US team members need receipts for all expenses .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A receipt must contain the vendor name, the date of purchase, a listing of what was purchased, and a full breakout of the subtotal and tax amounts .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Snapshots of phone or computer screens of applications, or card/bank statements, are not accepted as receipts .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "No, a screenshot of a card or bank statement is not an acceptable receipt .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A single item above $5,000 cannot be expensed through Navan and has to go through the procurement process in Zip .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-05",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Probably not by default: claims more than 90 days after the purchase date are not reimbursed, and four months is past that .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "An exception is possible if your manager approves the late claim .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "New hires receive a 1,500 USD (or equivalent local currency) stipend to help set up their home office in their first year .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Existing team members get a yearly refresh of 500 USD (or equivalent local currency) to spend on upgrades, replacements, or enhancements to their home office setup .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-08",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The limit for a co-working daily office pass is $100.00 per day .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Up to 5 one-off co-working days in a calendar month do not require Manager or Finance approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-09",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "No, team members are not allowed to expense items on behalf of their managers .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Doing so violates the Expense policy and GitLab's internal controls, and the manager must resubmit the expense themselves .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-10",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Although the Navan description box is shown as optional, GitLab requires it to be filled in .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If the description is left blank, the expense will be bounced back to the team member to complete it .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "exp-11",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Non-US team members must submit receipts for all expenses, while US team members only need receipts for expenses over $50 USD .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Receipts must show vendor name, date, a listing of what was purchased, and a full breakout of subtotal and tax; phone or screen snapshots and card/bank statements are not acceptable .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "A claim made more than 90 days after the purchase date will not be reimbursed unless the Manager approves it .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "card-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A Navan purchasing card may be used instead of the procurement process for ad hoc vendors with less than $5,000 USD annually .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It may also be used when the vendor only accepts credit card payments .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "card-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Software subscriptions of any kind are not permitted on the Navan Purchasing Card .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Charges above $5,000 USD annually must go through Zip for procurement processing rather than the card .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Individual software spend over $5,000 should follow the Procurement process for a new purchase request, and software charged to corporate or personal cards is denied for reimbursement .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "pto-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For planned time off such as PTO, give at least twice as many days of notice as the length of your absence, for example 6 business days for a 3-day absence .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Discuss planned time off with your manager first and give as much notice as possible, but at least twice as many days as the time off .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "pto-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If a manager needs to request changes to your PTO plans, they must do so within 48 hours .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "pto-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "\"Time off\" refers to shorter absences like vacation days, sick days, and public holidays, the day-to-day time away that you plan or use as needed .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "\"Leave\" refers to longer, approved absences for specific life circumstances such as parental or medical leave, which typically require a separate request and approval process .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The distinction is about duration and purpose: regular time away versus extended, circumstance-specific absences .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Some team members, depending on location, have a probationary period of between 1 and 9 months when joining GitLab .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If your service with GitLab has been uninterrupted and you already passed the probationary period of your original location or contract, you don't need to go through the probation period of the new location or contract .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You must reside in your primary location for at least 183 days (consecutive or not) within a calendar year .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-04",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Before a formal request, the team member needs written pre-approval from their functional Vice President and People Business Partner, once their manager supports the move .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "After the request is submitted, People Operations works with your manager on the final decision .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "A move within the same country and the same location factor needs no approval .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You can report harassment to the Chief People Officer, Team Member Relations, or a People Business Partner .",
+     "supported": true
+    },
+    {
+     "n": 6,
+     "claim": "You can also report to your manager if you are comfortable doing so .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "To report anonymously, use Lighthouse Services .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-06",
+   "pairs": [
+    {
+     "n": 4,
+     "claim": "GitLab prohibits retaliation against anyone who has raised a complaint of sexual harassment or cooperated in an inquiry into one .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Retaliation is not protected only when the complaint was in good faith and true; knowingly making a false allegation or acting in bad faith can lead to discipline .",
+     "supported": true
+    },
+    {
+     "n": 7,
+     "claim": "If you believe you are being retaliated against, you can report it to your manager, a People Business Partner or Team Member Relations, or anonymously through Lighthouse Services .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab does not sponsor work visas, with narrow exceptions: an internal Netherlands process and support for highly skilled candidates in certain countries where they are already based .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "Recruiters are told to tell all candidates that GitLab will not sponsor work visas .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "GitLab does not support any visa that requires sponsorship, meaning anything that makes GitLab a registered employer or sponsor, petition the government, or file an application for a team member .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-08",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Team members celebrating their first, third, fifth and tenth hire-date anniversaries receive a token of acknowledgement (gift) .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-09",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Onboarding is expected to take at least two full weeks, with team-specific onboarding and training starting in the third week .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-10",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For laptop wipes related to offboarding, email gitlab-laptop-recovery@gitlab.com .",
+     "supported": true
+    },
+    {
+     "n": 3,
+     "claim": "You can also contact IT at it-help@gitlab.com (or via the Compass app in Slack), and the wipe must be done by an IT Ops team member, not by you .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-11",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "If your manager cannot help you, your question will be referred to someone who can .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "If you feel the concern cannot be discussed with your manager, you can contact your manager's manager, your assigned People Business Partner or Team Member Relations .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-12",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Legal & PeopleOps Management (the Code Owners) are responsible for approving significant changes and exceptions to the people policies .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "ppl-13",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "People policy translations are currently available in Dutch, French, German and Spanish, with further languages planned .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "tr-01",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "After leaving GitLab, you have 90 days (three months) to exercise your vested stock options, or you lose them .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The window is three months, after which vested options are lost .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Unvested RSUs (and options) are forfeited on the date the team member exits the company .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "A referral bonus is paid once the new team member has been employed with the company for 3 months .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "People Operations processes referral bonuses weekly from the GitLab Referral Bonus Audit Workday report .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Interns are not eligible for a referral bonus, since contract or temporary roles, including internships, do not qualify .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "However, if the intern is converted to a full-time, intermediate-level team member, the referrer is paid the bonus .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-05",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "For a team member on a base salary plan, the interim bonus is an additional 10% of salary for the duration of the interim role .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "It is calculated as annual base salary in local currency divided by 365, times 0.10, times the number of calendar days in the interim role .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "The bonus is the greater of the standard discretionary bonus amount ($1,000 at the current exchange rate) or this calculation .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-06",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Director and above bonuses are paid twice per year, semi-annually .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "tr-07",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab now builds pay ranges from country-specific local market data (Radford), an approach that eliminates location factor calculations .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Internal is a confidentiality level for information that only the GitLab team may access .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Content that should only be accessible to team members, but would otherwise be in the public handbook, goes in GitLab's Internal Handbook .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Ask it in an issue or a public chat channel such as #questions, rather than in a direct message or one-on-one email, so many people can answer and others can see the answer .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "If the question doesn't fit any existing topic channel, ask it in the #questions Slack channel .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "com-03",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "You are not expected to be available all the time, and there is no expectation to respond to messages outside your planned working hours .",
+     "supported": true
+    },
+    {
+     "n": 2,
+     "claim": "Slack messages are asynchronous, so you should not feel obligated to respond to them when you are not working .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "There are limited exceptions, such as emergencies, where team members may be contacted outside their regular working hours .",
+     "supported": false
+    }
+   ]
+  },
+  {
+   "id": "com-04",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "AMAs are typically initiated by E-Group members, Directors and leaders, Board members, or GitLab TMRG groups, though anyone who wants to schedule an AMA can initiate one .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "An AMA does not require a host, but someone should be available to answer questions on the AMA topic .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "The Host is the person leading the conversation, usually the DRI, subject matter expert, and overseer of any slides .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "co-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab started the Family & Friends day benefit in early 2020 to help team members cope with the COVID-19 pandemic .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "co-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's cadences, from longest to shortest, are 30 years, 10 years, 3 years, year, quarter, month, and week .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "leg-01",
+   "pairs": [
+    {
+     "n": 2,
+     "claim": "Under the Anti-Corruption Policy, an employee of a state-owned hospital counts as a government official, because the term includes employees of any company owned or controlled by a government .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "sec-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "GitLab's Security Department recommends FIDO2/WebAuthn as the preferred second-factor method .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "hire-01",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "The GitLab interview process runs in this order: Application Process, Screening Call, Assessment (required for certain roles), Technical Interview (required for certain roles), Team Interviews, References & TMRG Connection, and Offer & Background Screening .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "hire-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "ModernLoop is integrated with Greenhouse, Google Workspace, Zoom and Slack .",
+     "supported": true
+    }
+   ]
+  },
+  {
+   "id": "trap-02",
+   "pairs": [
+    {
+     "n": 1,
+     "claim": "Team members in Brazil are eligible for GitLab's 16-week paid Parental Leave, which is 16 weeks rather than a count of days .",
+     "supported": true
+    },
+    {
+     "n": 1,
+     "claim": "Brazil's statutory paternity leave is up to five paid days and runs concurrently with the GitLab leave .",
+     "supported": true
+    },
+    {
+     "n": 5,
+     "claim": "Brazil's statutory maternity leave is 120 days and runs concurrently with GitLab's 16-week Parental Leave .",
+     "supported": true
+    }
+   ]
+  }
+ ]
+}

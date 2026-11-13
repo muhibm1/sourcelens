@@ -633,9 +633,9 @@ def _model_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--yes", action="store_true", help="run after printing the estimate")
     p.add_argument(
         "--answer-prompt",
-        choices=["strict", "grounded", "precise", "v0.2.0"],
-        default="strict",
-        help="strict: refuse unless a passage states the fact asked for; v0.2.0: the earlier prompt",
+        choices=["strict", "grounded", "precise", "quoted", "v0.2.0"],
+        default="quoted",
+        help="quoted (default): each claim quotes a passage, code checks it; strict: refuse unless stated",
     )
     p.add_argument(
         "--via",

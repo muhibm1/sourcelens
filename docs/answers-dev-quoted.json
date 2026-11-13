@@ -1,0 +1,2301 @@
+{
+ "gold": "gold/dev.jsonl",
+ "gold_sha256": "921dabb4048c7e30df20add1e39169f717c621d95c8c6b9513ecf6808fffde93",
+ "strategy": "heading+",
+ "arms": "bm25,dense",
+ "index": "index",
+ "model": "claude-sonnet-5-5",
+ "via": "cli",
+ "effort": null,
+ "rewrite": false,
+ "combine": false,
+ "deep": true,
+ "prune_model": null,
+ "answer_prompt": "quoted",
+ "frozen": null,
+ "estimate": {
+  "model": "claude-sonnet-5-5",
+  "questions": 51,
+  "calls": 102,
+  "input_tokens": 205504,
+  "output_tokens": 9690,
+  "dollars": 0.5079,
+  "priced": true
+ },
+ "summary": {
+  "scored": 46,
+  "traps": 5,
+  "k": 10,
+  "recall_original": 0.957,
+  "recall_rewritten": null,
+  "answered_with_correct_citation": 0.913,
+  "citation_precision": 0.627,
+  "false_refusals": 0,
+  "trap_refusals": 4,
+  "ledger": {
+   "model": "claude-sonnet-5-5",
+   "calls": 0,
+   "cached": 51,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "billed": false,
+   "dollars": 0.0
+  },
+  "refused_gold_missing": 0,
+  "answered_gold_missing": 2,
+  "per_question": [
+   {
+    "id": "exp-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. US team members only need to submit receipts for expenses over $50 USD, while Non-US team members need receipts for all expenses [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. US team members only need to submit receipts for expenses over $50 USD, while Non-US team members need receipts for all expenses.",
+       "passage": 1,
+       "quote": "US Team Members are required to only submit receipts for any expenses over $50 USD.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "7e6a7cfbf3a7da7d",
+     "d2d4dacc188e501c",
+     "5e4e698d7176d6a0",
+     "3b2a91c2998f289e",
+     "d357933ff11b34de",
+     "3a1657394992b583",
+     "c4d3d7790c6a5cd8",
+     "d36b650ef77e8c3f",
+     "4a5742dd95e2f944"
+    ]
+   },
+   {
+    "id": "exp-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A receipt must contain the vendor name, the date of purchase, a listing of what was purchased, and a full breakout of the subtotal and tax amounts [1]. Snapshots of phone or computer screens of applications, or card/bank statements, are not accepted as receipts [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A receipt must contain the vendor name, the date of purchase, a listing of what was purchased, and a full breakout of the subtotal and tax amounts.",
+       "passage": 1,
+       "quote": "Receipts must contain vendor name, date of purchase, listing of what was purchased, and contains a full breakout of the subtotal and tax amounts.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Snapshots of phone or computer screens of applications, or card/bank statements, are not accepted as receipts.",
+       "passage": 1,
+       "quote": "Snapshot from phone/computer screen of Applications, Card/Bank Statements are not an acceptable form of receipt.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "d2d4dacc188e501c",
+     "7e6a7cfbf3a7da7d",
+     "d357933ff11b34de",
+     "083dc79add5cd4d6",
+     "3b2a91c2998f289e",
+     "5e4e698d7176d6a0",
+     "ebd77b1849afeb32",
+     "834fcef1dae46362",
+     "4a5742dd95e2f944"
+    ]
+   },
+   {
+    "id": "exp-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, a screenshot of a card or bank statement is not an acceptable receipt [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No, a screenshot of a card or bank statement is not an acceptable receipt.",
+       "passage": 1,
+       "quote": "Snapshot from phone/computer screen of Applications, Card/Bank Statements are not an acceptable form of receipt.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "d357933ff11b34de",
+     "d2d4dacc188e501c",
+     "7e6a7cfbf3a7da7d",
+     "3a1657394992b583",
+     "4e0823402dbe974e",
+     "ebd77b1849afeb32",
+     "c4d3d7790c6a5cd8",
+     "d36b650ef77e8c3f",
+     "f2de816603fa1f90"
+    ]
+   },
+   {
+    "id": "exp-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A single item above $5,000 cannot be expensed through Navan and has to go through the procurement process in Zip [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A single item above $5,000 cannot be expensed through Navan and has to go through the procurement process in Zip.",
+       "passage": 1,
+       "quote": "Expense claims for a single item up to $5,000 can be expensed via Navan. >$5,000 needs to go through the procurement process in Zip.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "8d41e219b9563d76",
+     "4088c4623afac623",
+     "7e6a7cfbf3a7da7d",
+     "81fb02a934b201d8",
+     "53d7e4bba7b21f0a",
+     "2db490df1138529f",
+     "262bdfe2ed30c491",
+     "3a1657394992b583",
+     "1687f96ccca1d01f"
+    ]
+   },
+   {
+    "id": "exp-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Probably not by default: claims more than 90 days after the purchase date are not reimbursed, and four months is past that [2]. An exception is possible if your manager approves the late claim [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Probably not by default: claims more than 90 days after the purchase date are not reimbursed, and four months is past that.",
+       "passage": 2,
+       "quote": "expense claims over 90 days from purchase date will not be reimbursed unless approved by your Manager",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "An exception is possible if your manager approves the late claim.",
+       "passage": 1,
+       "quote": "Expense claims over 90 days from purchase date will not be reimbursed unless approved by the Manager.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "c82b0ff13b4b5c8a",
+     "88a098380f262aa9",
+     "b474c7e5dbf7198d",
+     "d36b650ef77e8c3f",
+     "c4d3d7790c6a5cd8",
+     "ea462b3d8269dcb8",
+     "44bf6416ade76b28",
+     "1b6bdbf76019a737",
+     "992f0ade5fa8413f"
+    ]
+   },
+   {
+    "id": "exp-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "New hires receive a 1,500 USD (or equivalent local currency) stipend to help set up their home office in their first year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "New hires receive a 1,500 USD (or equivalent local currency) stipend to help set up their home office in their first year.",
+       "passage": 1,
+       "quote": "new hires will receive a 1,500 USD (or equivalent local currency) stipend to help you towards setting up your home office in your first year",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "63e172df64a8f5cb",
+     "8bf8baf6eeeda1b9",
+     "1f2a4cbc2d99d42f",
+     "4f77f1ba5ee49f77",
+     "4cb74b3b2890386b",
+     "a519050c813c8a86",
+     "680b7296d36f2ea8",
+     "809149277dfae27e",
+     "b066d766c5cf4320",
+     "77bdf1bdca65fab0"
+    ]
+   },
+   {
+    "id": "exp-07",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Existing team members get a yearly refresh of 500 USD (or equivalent local currency) to spend on upgrades, replacements, or enhancements to their home office setup [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Existing team members get a yearly refresh of 500 USD (or equivalent local currency) to spend on upgrades, replacements, or enhancements to their home office setup.",
+       "passage": 1,
+       "quote": "Existing Team Members will get a yearly refresh of 500 USD (or equivalent local currency) to purchase upgrades, replacements, or enhancements to your home office setup.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "63e172df64a8f5cb",
+     "c2fdd4a2e9eb97d6",
+     "4f77f1ba5ee49f77",
+     "ebd77b1849afeb32",
+     "a519050c813c8a86",
+     "680b7296d36f2ea8",
+     "eea55524122e9d59",
+     "4cb74b3b2890386b",
+     "1f2a4cbc2d99d42f",
+     "8bf8baf6eeeda1b9"
+    ]
+   },
+   {
+    "id": "exp-08",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The limit for a co-working daily office pass is $100.00 per day [1]. Up to 5 one-off co-working days in a calendar month do not require Manager or Finance approval [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The limit for a co-working daily office pass is $100.00 per day.",
+       "passage": 1,
+       "quote": "$100.00 Limit per day",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Up to 5 one-off co-working days in a calendar month do not require Manager or Finance approval.",
+       "passage": 1,
+       "quote": "Up to 5 One-off Days in a calendar month related to co-working space do not require Manager or Finance approval.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "819e9827dedc7db4",
+     "b64ba01ac57791a7",
+     "edbdfee217c5c652",
+     "c3dbcf6a27faf31f",
+     "4c6780009430c57a",
+     "6bb23e3c23e6fd45",
+     "dae8a3d3710491a9",
+     "8bf8baf6eeeda1b9",
+     "2a915605e913bcdf",
+     "f5637cecac916b82"
+    ]
+   },
+   {
+    "id": "exp-09",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No, team members are not allowed to expense items on behalf of their managers [2]. Doing so violates the Expense policy and GitLab's internal controls, and the manager must resubmit the expense themselves [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No, team members are not allowed to expense items on behalf of their managers.",
+       "passage": 2,
+       "quote": "Team Members are not allowed to expense items on behalf of their managers.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Doing so violates the Expense policy and GitLab's internal controls, and the manager must resubmit the expense themselves.",
+       "passage": 1,
+       "quote": "A Team Member submitting expenses on behalf of their manager is a violation of our Expense policy and GitLab's internal controls.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "df46d2692e3c0553",
+     "4cef9f7ce44512e3",
+     "c15ab90e5a3aea10",
+     "88a098380f262aa9",
+     "d36b650ef77e8c3f",
+     "ea462b3d8269dcb8",
+     "3a1657394992b583",
+     "b474c7e5dbf7198d",
+     "c82b0ff13b4b5c8a",
+     "863c64e6a079ff55"
+    ]
+   },
+   {
+    "id": "exp-10",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. Although the Navan description box is shown as optional, GitLab requires it to be filled in [1]. If the description is left blank, the expense will be bounced back to the team member to complete it [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. Although the Navan description box is shown as optional, GitLab requires it to be filled in.",
+       "passage": 1,
+       "quote": "Expense items must have a description filled out. This box is showing as optional but we require this to be filled in.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If the description is left blank, the expense will be bounced back to the team member to complete it.",
+       "passage": 1,
+       "quote": "If left blank, the expense will be bounced back to the team member to complete this portion.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "72b6a33b8c4bcb44",
+     "42207c56589b18ef",
+     "37c6e5d1e981d7f5",
+     "7e6a7cfbf3a7da7d",
+     "48f16bc9ac2cc202",
+     "471beff1ccb4d73c",
+     "4f77f1ba5ee49f77",
+     "d5635d4b9a560458",
+     "863c64e6a079ff55"
+    ]
+   },
+   {
+    "id": "exp-11",
+    "kind": "multi",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Non-US team members must submit receipts for all expenses, while US team members only need receipts for expenses over $50 USD [1]. Receipts must show vendor name, date, a listing of what was purchased, and a full breakout of subtotal and tax; phone or screen snapshots and card/bank statements are not acceptable [1]. A claim made more than 90 days after the purchase date will not be reimbursed unless the Manager approves it [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Non-US team members must submit receipts for all expenses, while US team members only need receipts for expenses over $50 USD.",
+       "passage": 1,
+       "quote": "For Non-US Team Members, receipts are required for all expenses. US Team Members are required to only submit receipts for any expenses over $50 USD.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Receipts must show vendor name, date, a listing of what was purchased, and a full breakout of subtotal and tax; phone or screen snapshots and card/bank statements are not acceptable.",
+       "passage": 1,
+       "quote": "Receipts must contain vendor name, date of purchase, listing of what was purchased, and contains a full breakout of the subtotal and tax amounts.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "A claim made more than 90 days after the purchase date will not be reimbursed unless the Manager approves it.",
+       "passage": 1,
+       "quote": "Expense claims over 90 days from purchase date will not be reimbursed unless approved by the Manager.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "4cef9f7ce44512e3",
+     "c82b0ff13b4b5c8a",
+     "7e6a7cfbf3a7da7d",
+     "d357933ff11b34de",
+     "d2d4dacc188e501c",
+     "3b2a91c2998f289e",
+     "5e4e698d7176d6a0",
+     "834fcef1dae46362",
+     "4e0823402dbe974e",
+     "083dc79add5cd4d6"
+    ]
+   },
+   {
+    "id": "card-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A Navan purchasing card may be used instead of the procurement process for ad hoc vendors with less than $5,000 USD annually [1]. It may also be used when the vendor only accepts credit card payments [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A Navan purchasing card may be used instead of the procurement process for ad hoc vendors with less than $5,000 USD annually.",
+       "passage": 1,
+       "quote": "Ad hoc Vendors & less than $5,000 USD annually.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "It may also be used when the vendor only accepts credit card payments.",
+       "passage": 1,
+       "quote": "In case of transactions where the vendor only accepts credit card payments.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "81fb02a934b201d8",
+     "7e6a7cfbf3a7da7d",
+     "fda7f77e2b990893",
+     "262bdfe2ed30c491",
+     "8d41e219b9563d76",
+     "1859699428cbbba9",
+     "42bcfe10f8e180f5",
+     "12890ffdd39549cd",
+     "1f2a4cbc2d99d42f",
+     "3a1657394992b583"
+    ]
+   },
+   {
+    "id": "card-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. Software subscriptions of any kind are not permitted on the Navan Purchasing Card [1]. Charges above $5,000 USD annually must go through Zip for procurement processing rather than the card [2]. Individual software spend over $5,000 should follow the Procurement process for a new purchase request, and software charged to corporate or personal cards is denied for reimbursement [3].",
+     "citations": [
+      1,
+      2,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. Software subscriptions of any kind are not permitted on the Navan Purchasing Card.",
+       "passage": 1,
+       "quote": "Of any kind are not permitted (i.e. Amazon, Dropbox, Adobe etc)",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Charges above $5,000 USD annually must go through Zip for procurement processing rather than the card.",
+       "passage": 2,
+       "quote": "For any charges above 5,000 USD annually; as they must submit through Zip for procurement processing.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Individual software spend over $5,000 should follow the Procurement process for a new purchase request, and software charged to corporate or personal cards is denied for reimbursement.",
+       "passage": 3,
+       "quote": "Should the cost of your software exceed this threshold, or if multiple people on your team need access, please follow the [Procurement process]",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1,
+     3
+    ],
+    "shown": [
+     "42bcfe10f8e180f5",
+     "81fb02a934b201d8",
+     "2db490df1138529f",
+     "7e6a7cfbf3a7da7d",
+     "262bdfe2ed30c491",
+     "1859699428cbbba9",
+     "7e231349e73f1099",
+     "fda7f77e2b990893",
+     "14a745848593d3f1",
+     "c124316527f3af75"
+    ]
+   },
+   {
+    "id": "pto-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 3,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For planned time off such as PTO, give at least twice as many days of notice as the length of your absence, for example 6 business days for a 3-day absence [1]. Discuss planned time off with your manager first and give as much notice as possible, but at least twice as many days as the time off [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For planned time off such as PTO, give at least twice as many days of notice as the length of your absence, for example 6 business days for a 3-day absence.",
+       "passage": 1,
+       "quote": "provide at least twice as many days of advance notice as the duration of your planned absence",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Discuss planned time off with your manager first and give as much notice as possible, but at least twice as many days as the time off.",
+       "passage": 3,
+       "quote": "provide as much notice as possible, but at least twice as many days as your planned time off (e.g., 6 business days notice for 3 days off)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     3
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "e7ea3200cdbe219c",
+     "4124816273bf93b1",
+     "0704a89c8f8df18d",
+     "9e6ab449038fb082",
+     "eb8a2a1a9ff1cc2f",
+     "2fdb49c01570c08e",
+     "d82b0493effa9aeb",
+     "ff68edb7f417de87",
+     "cd3ad002b7916c05",
+     "7d4b1e0ccef2c058"
+    ]
+   },
+   {
+    "id": "pto-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "If a manager needs to request changes to your PTO plans, they must do so within 48 hours [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "If a manager needs to request changes to your PTO plans, they must do so within 48 hours.",
+       "passage": 1,
+       "quote": "If a manager needs to request changes to your PTO plans, they will do so within 48 hours and specify which goal or result may be impacted.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "0704a89c8f8df18d",
+     "4124816273bf93b1",
+     "e7ea3200cdbe219c",
+     "2fdb49c01570c08e",
+     "8e4c3a4d6bc71c58",
+     "9607c3df549c0554",
+     "67b410ff55bd8537",
+     "a210c90b3bc60785",
+     "9e6ab449038fb082",
+     "e990baff03a25e04"
+    ]
+   },
+   {
+    "id": "pto-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "\"Time off\" refers to shorter absences like vacation days, sick days, and public holidays, the day-to-day time away that you plan or use as needed [1]. \"Leave\" refers to longer, approved absences for specific life circumstances such as parental or medical leave, which typically require a separate request and approval process [1]. The distinction is about duration and purpose: regular time away versus extended, circumstance-specific absences [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "\"Time off\" refers to shorter absences like vacation days, sick days, and public holidays, the day-to-day time away that you plan or use as needed.",
+       "passage": 1,
+       "quote": "refers to shorter absences like vacation days, sick days, and public holidays—the day-to-day time away that you plan or use as needed",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "\"Leave\" refers to longer, approved absences for specific life circumstances such as parental or medical leave, which typically require a separate request and approval process.",
+       "passage": 1,
+       "quote": "refers to longer, approved absences for specific life circumstances such as parental leave or medical leave—these typically require a separate request and approval process",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The distinction is about duration and purpose: regular time away versus extended, circumstance-specific absences.",
+       "passage": 1,
+       "quote": "the distinction is about duration and purpose: regular time away versus extended, circumstance-specific absences",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "1199e20905f065e7",
+     "f39d06d6144658f6",
+     "8753fe0c3f9baa43",
+     "6a2feb20227c88e8",
+     "115735142f664b05",
+     "d0f313d9d88bffcb",
+     "9607c3df549c0554",
+     "307a3053e52d5d59",
+     "b609af0d97d1e257",
+     "9855740a63cec0f0"
+    ]
+   },
+   {
+    "id": "ppl-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Some team members, depending on location, have a probationary period of between 1 and 9 months when joining GitLab [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Some team members, depending on location, have a probationary period of between 1 and 9 months when joining GitLab.",
+       "passage": 1,
+       "quote": "some team members (location-dependent, see the below table for detail about each location) will have a probationary period between 1 and 9 months",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "862b5cec02d4a1bd",
+     "59ddc2d735af7915",
+     "88d2f9f6d6820602",
+     "e16d61042c86cbd2",
+     "3750f8a1dce31ff3",
+     "5efd27cc539164e3",
+     "a5e88591b8849359",
+     "52ddeaf52bbf4869",
+     "0b9bbc3dc9a4c44e",
+     "b4de4a8477197c3e"
+    ]
+   },
+   {
+    "id": "ppl-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. If your service with GitLab has been uninterrupted and you already passed the probationary period of your original location or contract, you don't need to go through the probation period of the new location or contract [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. If your service with GitLab has been uninterrupted and you already passed the probationary period of your original location or contract, you don't need to go through the probation period of the new location or contract.",
+       "passage": 1,
+       "quote": "if a team member has continued service with GitLab (tenure with GitLab has been uninterrupted) and they have already passed the probationary period of their original location or contract, they do not need to go through the probation period",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "862b5cec02d4a1bd",
+     "2fc9420f33847429",
+     "a5e88591b8849359",
+     "2d6902fdee2350d9",
+     "3750f8a1dce31ff3",
+     "5458d66c95a72f89",
+     "088a8744d84bee37",
+     "0b9bbc3dc9a4c44e",
+     "0f01853999859175",
+     "323e50b9623a32e8"
+    ]
+   },
+   {
+    "id": "ppl-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You must reside in your primary location for at least 183 days (consecutive or not) within a calendar year [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You must reside in your primary location for at least 183 days (consecutive or not) within a calendar year.",
+       "passage": 1,
+       "quote": "Team members must reside in their primary location for at least 183 days (consecutive or not) within a calendar year",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "120522e66ce0d625",
+     "fa3ba3c522d99664",
+     "2f59e06d8b5c0919",
+     "20897f7cf54820dd",
+     "4124816273bf93b1",
+     "7264be6d28566a3b",
+     "7878e9dae056fd4f",
+     "4c9d6cfc706be24f",
+     "aa45e3721d68b685",
+     "b64ba01ac57791a7"
+    ]
+   },
+   {
+    "id": "ppl-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Before a formal request, the team member needs written pre-approval from their functional Vice President and People Business Partner, once their manager supports the move [2]. After the request is submitted, People Operations works with your manager on the final decision [3]. A move within the same country and the same location factor needs no approval [5].",
+     "citations": [
+      2,
+      3,
+      5
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Before a formal request, the team member needs written pre-approval from their functional Vice President and People Business Partner, once their manager supports the move.",
+       "passage": 2,
+       "quote": "obtain pre-approval in writing from your functional Vice President and People Business Partner.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "After the request is submitted, People Operations works with your manager on the final decision.",
+       "passage": 3,
+       "quote": "People Operations will work with your manager on the final decision.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "A move within the same country and the same location factor needs no approval.",
+       "passage": 5,
+       "quote": "No approval is needed.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     3,
+     5
+    ],
+    "shown": [
+     "24aaa7322a679b29",
+     "4e77f05e1e11568c",
+     "4c9d6cfc706be24f",
+     "b4290e494b21dcc6",
+     "328bb31e6a4c64aa",
+     "20897f7cf54820dd",
+     "09eabf82a5043261",
+     "05c8fdf2c0358795",
+     "a269a9ff6313daed",
+     "6afacdaca2e46bd1"
+    ]
+   },
+   {
+    "id": "ppl-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "You can report harassment to the Chief People Officer, Team Member Relations, or a People Business Partner [1]. You can also report to your manager if you are comfortable doing so [6]. To report anonymously, use Lighthouse Services [2].",
+     "citations": [
+      1,
+      6,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "You can report harassment to the Chief People Officer, Team Member Relations, or a People Business Partner.",
+       "passage": 1,
+       "quote": "they should report the misconduct to the Chief People Officer, [Team Member Relations](/handbook/people-group/team-member-relations) or a [People Business Partner]",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You can also report to your manager if you are comfortable doing so.",
+       "passage": 6,
+       "quote": "Team members should report misconduct, workplace harassment, and other concerns about team member relations to their manager if they are comfortable doing so.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "To report anonymously, use Lighthouse Services.",
+       "passage": 2,
+       "quote": "Team members who would like to **anonymously** report workplace harassment concerns",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     6,
+     2
+    ],
+    "shown": [
+     "187911b6de5b13cb",
+     "77ea36fd0ee08b68",
+     "815067c6e67fdc3d",
+     "a02831d53391648e",
+     "5e7bff2319bfda8c",
+     "697de03fe828c99f",
+     "8a78fc6797baa509",
+     "25e01b92d222bf6d",
+     "b132d23c13028b86",
+     "3aa3f82a0e9bd445"
+    ]
+   },
+   {
+    "id": "ppl-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 17,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. GitLab prohibits retaliation against anyone who has raised a complaint of sexual harassment or cooperated in an inquiry into one [4]. Retaliation is not protected only when the complaint was in good faith and true; knowingly making a false allegation or acting in bad faith can lead to discipline [2]. If you believe you are being retaliated against, you can report it to your manager, a People Business Partner or Team Member Relations, or anonymously through Lighthouse Services [7].",
+     "citations": [
+      4,
+      2,
+      7
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. GitLab prohibits retaliation against anyone who has raised a complaint of sexual harassment or cooperated in an inquiry into one.",
+       "passage": 4,
+       "quote": "GitLab prohibits any form of retaliation against anyone who has raised a complaint of sexual harassment or has cooperated in any inquiry involving a complaint of sexual harassment.",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 1"
+      },
+      {
+       "text": "Retaliation is not protected only when the complaint was in good faith and true; knowingly making a false allegation or acting in bad faith can lead to discipline.",
+       "passage": 2,
+       "quote": "a Team Member may be subject to disciplinary action, up to and including termination, if the Team Member knowingly made a false allegation",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If you believe you are being retaliated against, you can report it to your manager, a People Business Partner or Team Member Relations, or anonymously through Lighthouse Services.",
+       "passage": 7,
+       "quote": "Report it to a People Business Partner or Team Member Relations; and/or",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     4,
+     2,
+     7
+    ],
+    "shown": [
+     "0987e79f364da442",
+     "b2d0aebedfdc793f",
+     "917bd41a338a252e",
+     "fe48c680d6f7f5ef",
+     "ac9c9325848b8b74",
+     "3aa3f82a0e9bd445",
+     "e950bbe34fedd901",
+     "e4ec1899e627c52b",
+     "94691c7c3f068a31",
+     "187911b6de5b13cb"
+    ]
+   },
+   {
+    "id": "ppl-07",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. GitLab does not sponsor work visas, with narrow exceptions: an internal Netherlands process and support for highly skilled candidates in certain countries where they are already based [1]. Recruiters are told to tell all candidates that GitLab will not sponsor work visas [3]. GitLab does not support any visa that requires sponsorship, meaning anything that makes GitLab a registered employer or sponsor, petition the government, or file an application for a team member [2].",
+     "citations": [
+      1,
+      3,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. GitLab does not sponsor work visas, with narrow exceptions: an internal Netherlands process and support for highly skilled candidates in certain countries where they are already based.",
+       "passage": 1,
+       "quote": "GitLab does **not** offer any form of work or study sponsorship anywhere in the world, other than our specific, internal [Netherlands]",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Recruiters are told to tell all candidates that GitLab will not sponsor work visas.",
+       "passage": 3,
+       "quote": "Tell all candidates that GitLab will not sponsor work visas.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "GitLab does not support any visa that requires sponsorship, meaning anything that makes GitLab a registered employer or sponsor, petition the government, or file an application for a team member.",
+       "passage": 2,
+       "quote": "GitLab does not support any visa that requires sponsorship.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3,
+     2
+    ],
+    "shown": [
+     "e561832970e53c7e",
+     "737e5a0dd4cc4efd",
+     "ba96d82af5812a54",
+     "01cbe3c1c62d7473",
+     "0a6b246165a7f26e",
+     "5ca795ed89118036",
+     "07a26e070e0285a7",
+     "f7a515cf8e374841",
+     "07b3db5d6362f5ad",
+     "0eb95fbe00917959"
+    ]
+   },
+   {
+    "id": "ppl-08",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Team members celebrating their first, third, fifth and tenth hire-date anniversaries receive a token of acknowledgement (gift) [2].",
+     "citations": [
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Team members celebrating their first, third, fifth and tenth hire-date anniversaries receive a token of acknowledgement (gift).",
+       "passage": 2,
+       "quote": "those celebrating their first, third, fifth and tenth hire-date anniversary will receive a token of acknowledgement.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "e350d7eb457918b0",
+     "cc19ea485fb11d93",
+     "79071e09ba066872",
+     "234ae3fa87e8bf75",
+     "5efd27cc539164e3",
+     "fffaa6e2fe7548b9",
+     "851bd08b55db1703",
+     "e072715d20cf3040",
+     "fd1a09618dc92c8f",
+     "714a591dd641defc"
+    ]
+   },
+   {
+    "id": "ppl-09",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Onboarding is expected to take at least two full weeks, with team-specific onboarding and training starting in the third week [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Onboarding is expected to take at least two full weeks, with team-specific onboarding and training starting in the third week.",
+       "passage": 1,
+       "quote": "We anticipate the remote onboarding process to take at least two full weeks, with the third week designated for team-specific onboarding and training.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "108397c64607fd6a",
+     "34787e5cf1407fc5",
+     "6f296bf653fe5026",
+     "d129676ff6b3ba05",
+     "85f0f9277ee8d83c",
+     "264a0f4ae3747813",
+     "ec504b2efc07c199",
+     "83a2c28e8c6ad117",
+     "0b58c0e2949b8362",
+     "b4b24d93ad67e675"
+    ]
+   },
+   {
+    "id": "ppl-10",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For laptop wipes related to offboarding, email gitlab-laptop-recovery@gitlab.com [1]. You can also contact IT at it-help@gitlab.com (or via the Compass app in Slack), and the wipe must be done by an IT Ops team member, not by you [3].",
+     "citations": [
+      1,
+      3
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For laptop wipes related to offboarding, email gitlab-laptop-recovery@gitlab.com.",
+       "passage": 1,
+       "quote": "For system access questions and [laptop wipes](https://internal.gitlab.com/handbook/eta/corporate-it/end-user-services/gitlab-laptop-offboarding/) related to offboarding, send an email to `gitlab-laptop-recovery@gitlab.com`.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "You can also contact IT at it-help@gitlab.com (or via the Compass app in Slack), and the wipe must be done by an IT Ops team member, not by you.",
+       "passage": 3,
+       "quote": "Please contact IT via the Compass app in Slack (type \"Compass\" in the top search bar to find it) or it-help@gitlab.com.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     3
+    ],
+    "shown": [
+     "b8356245c34ca0f9",
+     "91f05eb75fde03cf",
+     "513cbaf0d1ce27ec",
+     "b7957058c82f7a48",
+     "e606b16925016d74",
+     "20ccf282e2b5ce7e",
+     "d043910aad38b87f",
+     "7af88da0dccbb7e0",
+     "47ffaeb86634698c",
+     "98607f06d1d2f2b3"
+    ]
+   },
+   {
+    "id": "ppl-11",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "If your manager cannot help you, your question will be referred to someone who can [1]. If you feel the concern cannot be discussed with your manager, you can contact your manager's manager, your assigned People Business Partner or Team Member Relations [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "If your manager cannot help you, your question will be referred to someone who can.",
+       "passage": 1,
+       "quote": "If your manager cannot help you or answer your questions, your questions will be referred to someone who can.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If you feel the concern cannot be discussed with your manager, you can contact your manager's manager, your assigned People Business Partner or Team Member Relations.",
+       "passage": 1,
+       "quote": "you are encouraged to contact your manager's manager, your assigned People Business Partner or Team Member Relations",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "8b4fd5873236e452",
+     "e950bbe34fedd901",
+     "5a461f2351c01ac1",
+     "600068e54546ed05",
+     "7914d0d3c5e923c5",
+     "e5c2efe1463c5424",
+     "a57c3096a9b0ab71",
+     "3aa3f82a0e9bd445",
+     "d610debacf6f3eca",
+     "b6177dadc244712d"
+    ]
+   },
+   {
+    "id": "ppl-12",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Legal & PeopleOps Management (the Code Owners) are responsible for approving significant changes and exceptions to the people policies [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Legal & PeopleOps Management (the Code Owners) are responsible for approving significant changes and exceptions to the people policies.",
+       "passage": 1,
+       "quote": "Legal & PeopleOps Management (Code Owners) | Responsible for approving significant changes and exceptions to these policies",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "d93c74dd528c2993",
+     "c3365398698d5d27",
+     "98a6b59f813e3374",
+     "92f902a662cc64d2",
+     "b36e581d56f1796b",
+     "d7fcbc8730df018c",
+     "5eac25204b40b1ea",
+     "05843ccf174591fe",
+     "16e81220e28c9b53",
+     "90eadf22d79f515f"
+    ]
+   },
+   {
+    "id": "ppl-13",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "People policy translations are currently available in Dutch, French, German and Spanish, with further languages planned [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "People policy translations are currently available in Dutch, French, German and Spanish, with further languages planned.",
+       "passage": 1,
+       "quote": "currently in Dutch, French, German and Spanish, with further additions planned",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "773242d95fdd09a3",
+     "5217d3c1152d70ef",
+     "dfbcc5d31c0fc350",
+     "b968ec68f55c8b71",
+     "06349007c89b9ccc",
+     "30318b8d1726b2b0",
+     "911734bd0dddbf7b",
+     "5598d77add11951b",
+     "420f0d00f6490b62",
+     "ae2d95605018e39c"
+    ]
+   },
+   {
+    "id": "tr-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "After leaving GitLab, you have 90 days (three months) to exercise your vested stock options, or you lose them [2]. The window is three months, after which vested options are lost [1].",
+     "citations": [
+      2,
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "After leaving GitLab, you have 90 days (three months) to exercise your vested stock options, or you lose them.",
+       "passage": 2,
+       "quote": "If a team member leaves GitLab, they have 90 days post termination to exercise their vested options.",
+       "verified": true,
+       "reason": "ok, number not in passage or question: 3"
+      },
+      {
+       "text": "The window is three months, after which vested options are lost.",
+       "passage": 1,
+       "quote": "you have a three month window to exercise your vested options, or lose them",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [
+     1
+    ],
+    "shown": [
+     "4e4e283f112c7070",
+     "c6bb12504216c09d",
+     "e1336bfb735f934d",
+     "989cdbfdfc130f09",
+     "7dbdacbd6bfb554b",
+     "65b00301718540b2",
+     "1921d1542a5327e6",
+     "64ef80cc46b02d32",
+     "3a387fec4e263555",
+     "7ef78d03a9bed168"
+    ]
+   },
+   {
+    "id": "tr-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Unvested RSUs (and options) are forfeited on the date the team member exits the company [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Unvested RSUs (and options) are forfeited on the date the team member exits the company.",
+       "passage": 1,
+       "quote": "Unvested RSUs and options are forfeited upon the date of the team member's exit from the company.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "c6bb12504216c09d",
+     "7dbdacbd6bfb554b",
+     "bd224756744d7f4a",
+     "e1336bfb735f934d",
+     "4e4e283f112c7070",
+     "65b00301718540b2",
+     "ae770c8903870d46",
+     "67d3a32479e553db",
+     "e763971e7ebab68b",
+     "bc6863b24c94b63e"
+    ]
+   },
+   {
+    "id": "tr-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "A referral bonus is paid once the new team member has been employed with the company for 3 months [1]. People Operations processes referral bonuses weekly from the GitLab Referral Bonus Audit Workday report [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "A referral bonus is paid once the new team member has been employed with the company for 3 months.",
+       "passage": 1,
+       "quote": "We offer a referral bonus once the new team member has been employed with the company for 3 months.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "People Operations processes referral bonuses weekly from the GitLab Referral Bonus Audit Workday report.",
+       "passage": 2,
+       "quote": "The People Operations team processes referral bonuses weekly out of the GitLab Referral Bonus Audit Workday report",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "f1e12a50fae59f30",
+     "3d2be37293e8270f",
+     "ecba6734ca37f9a7",
+     "fd0ca15c669a70a2",
+     "14bfdebecc03d2d3",
+     "278bb189246cb6ec",
+     "ea23919dda1794e5",
+     "317f7e95b857f376",
+     "6df6a791a27cc79f",
+     "f1f6f680894b71a6"
+    ]
+   },
+   {
+    "id": "tr-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Interns are not eligible for a referral bonus, since contract or temporary roles, including internships, do not qualify [1]. However, if the intern is converted to a full-time, intermediate-level team member, the referrer is paid the bonus [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Interns are not eligible for a referral bonus, since contract or temporary roles, including internships, do not qualify.",
+       "passage": 1,
+       "quote": "Contract or temporary roles, including Internships, are not eligible for referral bonuses.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "However, if the intern is converted to a full-time, intermediate-level team member, the referrer is paid the bonus.",
+       "passage": 2,
+       "quote": "no bonus if the referral is an intern. You will be paid a referral bonus if the referral(intern) is converted to a full-time, intermediate-level team member.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "ea23919dda1794e5",
+     "fd0ca15c669a70a2",
+     "f1f6f680894b71a6",
+     "f1e12a50fae59f30",
+     "25dc80a1e3136bd7",
+     "6df6a791a27cc79f",
+     "14bfdebecc03d2d3",
+     "d60db7bdea4a21a7",
+     "278bb189246cb6ec",
+     "bba64fc91c4d4325"
+    ]
+   },
+   {
+    "id": "tr-05",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "For a team member on a base salary plan, the interim bonus is an additional 10% of salary for the duration of the interim role [1]. It is calculated as annual base salary in local currency divided by 365, times 0.10, times the number of calendar days in the interim role [1]. The bonus is the greater of the standard discretionary bonus amount ($1,000 at the current exchange rate) or this calculation [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "For a team member on a base salary plan, the interim bonus is an additional 10% of salary for the duration of the interim role.",
+       "passage": 1,
+       "quote": "For team members on a base salary compensation plan, your bonus will be an additional 10% of your salary for the duration of the interim role period.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "It is calculated as annual base salary in local currency divided by 365, times 0.10, times the number of calendar days in the interim role.",
+       "passage": 1,
+       "quote": "`(Annual Base Salary in Local Currency/365) x .10 (10%) x # of Calendar Days in the Interim Role`",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The bonus is the greater of the standard discretionary bonus amount ($1,000 at the current exchange rate) or this calculation.",
+       "passage": 1,
+       "quote": "The greater value of the standard discretionary bonus amount ($1,000 at the current exchange rate) OR the following calculation:",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "ab54faeb50acfd4f",
+     "225ad10a521ae5f3",
+     "560901d7dae908ad",
+     "66d65720d0f24e1d",
+     "361cf0e043895e51",
+     "3fb46c994c62fca7",
+     "1b85196f2756899d",
+     "912701fec8a84bc0",
+     "0b6e3304b5407a63",
+     "dbe73c35f191ef0e"
+    ]
+   },
+   {
+    "id": "tr-06",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Director and above bonuses are paid twice per year, semi-annually [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Director and above bonuses are paid twice per year, semi-annually.",
+       "passage": 1,
+       "quote": "paid twice per year (semi-annually) based on company performance",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "b1f65c2a91fd82f9",
+     "79d11afe431b0a0f",
+     "a87cf588470d5e63",
+     "8ddc63dd4e37d1a5",
+     "560901d7dae908ad",
+     "5d7fc816c382246b",
+     "3fb46c994c62fca7",
+     "361cf0e043895e51",
+     "ab54faeb50acfd4f",
+     "79113462229eeb34"
+    ]
+   },
+   {
+    "id": "tr-07",
+    "kind": "temporal",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. GitLab now builds pay ranges from country-specific local market data (Radford), an approach that eliminates location factor calculations [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. GitLab now builds pay ranges from country-specific local market data (Radford), an approach that eliminates location factor calculations.",
+       "passage": 1,
+       "quote": "Eliminates location factor calculations and foreign exchange conversions",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "a719ec3e60301a43",
+     "778422f732d580d3",
+     "b4290e494b21dcc6",
+     "328bb31e6a4c64aa",
+     "891a702611bc6715",
+     "4ac1364e24a110e0",
+     "06d9e6c88da3bf49",
+     "297bb53a248cdaf0",
+     "a8aa80c2e47e9798",
+     "c4d5bfe2ab5aa76d"
+    ]
+   },
+   {
+    "id": "com-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Internal is a confidentiality level for information that only the GitLab team may access [1]. Content that should only be accessible to team members, but would otherwise be in the public handbook, goes in GitLab's Internal Handbook [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Internal is a confidentiality level for information that only the GitLab team may access.",
+       "passage": 1,
+       "quote": "Some things are **internal** to GitLab team only.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Content that should only be accessible to team members, but would otherwise be in the public handbook, goes in GitLab's Internal Handbook.",
+       "passage": 1,
+       "quote": "should instead be added to GitLab's [Internal Handbook](https://internal.gitlab.com/)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "1f7a8337fbb7cfa3",
+     "2f012addb9bc12ce",
+     "7bde2e7c0592c45c",
+     "6455edeabbbbc1a5",
+     "653309f49de82b18",
+     "428a081c096dfa62",
+     "55ea62573e17f7a8",
+     "c5cca2a84053102b",
+     "13200138a34ed472",
+     "87e75f99c076764a"
+    ]
+   },
+   {
+    "id": "com-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Ask it in an issue or a public chat channel such as #questions, rather than in a direct message or one-on-one email, so many people can answer and others can see the answer [1]. If the question doesn't fit any existing topic channel, ask it in the #questions Slack channel [2].",
+     "citations": [
+      1,
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Ask it in an issue or a public chat channel such as #questions, rather than in a direct message or one-on-one email, so many people can answer and others can see the answer.",
+       "passage": 1,
+       "quote": "Use issues or public chat channels (like `#questions`) instead of direct messages or one-on-one emails.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "If the question doesn't fit any existing topic channel, ask it in the #questions Slack channel.",
+       "passage": 2,
+       "quote": "Ask it in the `#questions` Slack channel",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2
+    ],
+    "shown": [
+     "097d8ec8b68599c4",
+     "44fc2ce7d2685983",
+     "cd40ac03ab412239",
+     "0284ca1ac4838362",
+     "b62627158b187d2d",
+     "ea1be0e679396458",
+     "6aa1f44f0bdc948d",
+     "bbf35a1d969fbdda",
+     "b5d9a84acf6cebdc",
+     "4bd8acbf0894551c"
+    ]
+   },
+   {
+    "id": "com-03",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "No. You are not expected to be available all the time, and there is no expectation to respond to messages outside your planned working hours [1]. Slack messages are asynchronous, so you should not feel obligated to respond to them when you are not working [2]. There are limited exceptions, such as emergencies, where team members may be contacted outside their regular working hours [5].",
+     "citations": [
+      1,
+      2,
+      5
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "No. You are not expected to be available all the time, and there is no expectation to respond to messages outside your planned working hours.",
+       "passage": 1,
+       "quote": "You are not expected to be available all the time. There is no expectation to respond to messages outside of your planned working hours.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Slack messages are asynchronous, so you should not feel obligated to respond to them when you are not working.",
+       "passage": 2,
+       "quote": "Do not feel obligated to respond to Slack messages when you are not working.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "There are limited exceptions, such as emergencies, where team members may be contacted outside their regular working hours.",
+       "passage": 5,
+       "quote": "team members may be contacted outside of their regular working hours in certain circumstances, including but not limited to:",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [
+     2,
+     5
+    ],
+    "shown": [
+     "097d8ec8b68599c4",
+     "e8b0467e73e60658",
+     "9eee6ee027364dba",
+     "2573522bb6e1e1b5",
+     "823f1daf2ec8117f",
+     "7187fa74af83add1",
+     "8351561d25f43094",
+     "be124b0a5960647d",
+     "b23cbb12711a0495",
+     "35f0e5c8e089d61f"
+    ]
+   },
+   {
+    "id": "com-04",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "AMAs are typically initiated by E-Group members, Directors and leaders, Board members, or GitLab TMRG groups, though anyone who wants to schedule an AMA can initiate one [1]. An AMA does not require a host, but someone should be available to answer questions on the AMA topic [1]. The Host is the person leading the conversation, usually the DRI, subject matter expert, and overseer of any slides [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "AMAs are typically initiated by E-Group members, Directors and leaders, Board members, or GitLab TMRG groups, though anyone who wants to schedule an AMA can initiate one.",
+       "passage": 1,
+       "quote": "They can be initiated by anyone who wants to schedule an AMA, but are typically initiated by one of the following:",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "An AMA does not require a host, but someone should be available to answer questions on the AMA topic.",
+       "passage": 1,
+       "quote": "AMAs do not need to have a host, but there should be a person or people available to answer questions related to the AMA topic.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "The Host is the person leading the conversation, usually the DRI, subject matter expert, and overseer of any slides.",
+       "passage": 5,
+       "quote": "The Host of a Zoom call is the person leading the conversation, usually the DRI, subject matter expert, and overseer of any slides created for a call",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     5
+    ],
+    "shown": [
+     "525bd0993b545764",
+     "68557f1768f47a5c",
+     "191f8c30a920e5c5",
+     "29344c86ba2567b4",
+     "3c5f9603baf5563d",
+     "0165d5981a32c7cc",
+     "7e6a3d4204e0a6fa",
+     "292cc75dc9921802",
+     "48879fe0e0ac37ce",
+     "35f1f1e904c672e4"
+    ]
+   },
+   {
+    "id": "co-01",
+    "kind": "temporal",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab started the Family & Friends day benefit in early 2020 to help team members cope with the COVID-19 pandemic [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab started the Family & Friends day benefit in early 2020 to help team members cope with the COVID-19 pandemic.",
+       "passage": 1,
+       "quote": "We started our Family & Friends day benefit in early 2020 to help team members cope with the COVID-19 pandemic.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "26938a0075b9c5ce",
+     "8985079ab5c9779d",
+     "a82081a03e03f697",
+     "414e3d718734c145",
+     "b88c859158be5b80",
+     "6a2feb20227c88e8",
+     "2c55099e1fefd6d1",
+     "617202703340c9a0",
+     "6a25d5cca830cf22",
+     "9769c6b7d202054f"
+    ]
+   },
+   {
+    "id": "co-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab's cadences, from longest to shortest, are 30 years, 10 years, 3 years, year, quarter, month, and week [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab's cadences, from longest to shortest, are 30 years, 10 years, 3 years, year, quarter, month, and week.",
+       "passage": 1,
+       "quote": "1. [30 years](#30-years) (3x 10 years)\n1. [10 years](#10-years) (3.3x 3-years)\n1. [3 years](#3-years) (3x year)\n1. [Year](#year) (4x quarter)",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "8e3032e0d3cc56cc",
+     "723a81739ff79384",
+     "27692f85b63904ba",
+     "fbdaffe7f927178b",
+     "25e2a9f11efd5f55",
+     "49923c4a1f7242ef",
+     "a3fe5fdc8d4e2a33",
+     "2cc35f9fa75f0244",
+     "fedd1f0779f891db",
+     "c5d504f2e82ae6f5"
+    ]
+   },
+   {
+    "id": "leg-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 2,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Yes. Under the Anti-Corruption Policy, an employee of a state-owned hospital counts as a government official, because the term includes employees of any company owned or controlled by a government [2].",
+     "citations": [
+      2
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Yes. Under the Anti-Corruption Policy, an employee of a state-owned hospital counts as a government official, because the term includes employees of any company owned or controlled by a government.",
+       "passage": 2,
+       "quote": "someone working for a telecom, energy company, internet company or hospital in another country that is owned or controlled by that country's government is a \"government official.\"",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     2
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "c8bbbb4a13047dd7",
+     "5f0ba986b2178474",
+     "bdf469cfb9a12faf",
+     "b4e37b2b0a93b4ca",
+     "49d520ddfebbb70c",
+     "7ace706a66508cdc",
+     "6687e5e99077a87a",
+     "f67fde8f83818433",
+     "231a83a778ed04c9",
+     "1731ae5025db565f"
+    ]
+   },
+   {
+    "id": "sec-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "GitLab's Security Department recommends FIDO2/WebAuthn as the preferred second-factor method [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "GitLab's Security Department recommends FIDO2/WebAuthn as the preferred second-factor method.",
+       "passage": 1,
+       "quote": "FIDO2/WebAuthn is the preferred method of 2FA and is highly recommended by GitLab's Security Department.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "717802d65f82c2e1",
+     "3a7eab01948825c3",
+     "205bb3a58545ea9d",
+     "377cb17a36e37bb6",
+     "3168223c1eb07609",
+     "c8691ecae8d498c0",
+     "ce0bda6f6f9fb984",
+     "e26aafd7eae38cef",
+     "b32d8e2a59a0aaf5",
+     "90808fad1b984b5e"
+    ]
+   },
+   {
+    "id": "hire-01",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "The GitLab interview process runs in this order: Application Process, Screening Call, Assessment (required for certain roles), Technical Interview (required for certain roles), Team Interviews, References & TMRG Connection, and Offer & Background Screening [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "The GitLab interview process runs in this order: Application Process, Screening Call, Assessment (required for certain roles), Technical Interview (required for certain roles), Team Interviews, References & TMRG Connection, and Offer & Background Screening.",
+       "passage": 1,
+       "quote": "1. Application Process\n1. Screening Call\n1. Assessment (required for certain roles)\n1. Technical Interview (required for certain roles)\n1. Team Interviews",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "7bafd7325e9bae4b",
+     "f73dad5c76631d04",
+     "1699157d624d0fe0",
+     "bf989298a511c8e1",
+     "4deeb6b768755c63",
+     "e0875ea088203c7c",
+     "b733042745457d4a",
+     "872849a33c4f242b",
+     "c796a8439e6f3154",
+     "f53c20f3e7af736e"
+    ]
+   },
+   {
+    "id": "hire-02",
+    "kind": "lookup",
+    "rewritten": null,
+    "rank_original": 1,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews [1]. ModernLoop is integrated with Greenhouse, Google Workspace, Zoom and Slack [1].",
+     "citations": [
+      1
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "ModernLoop is the scheduling tool the Candidate Experience Team uses to book interviews.",
+       "passage": 1,
+       "quote": "ModernLoop is the scheduling tool that the Candidate Experience Team uses to book interviews.",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "ModernLoop is integrated with Greenhouse, Google Workspace, Zoom and Slack.",
+       "passage": 1,
+       "quote": "Modern Loop is integrated with Greenhouse, Google Workspace, Zoom and Slack.",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [
+     1
+    ],
+    "cited_wrong": [],
+    "shown": [
+     "24870be47e41dfec",
+     "04725adc15072295",
+     "9ae6b347b65735dd",
+     "d323667df01b2405",
+     "7da6b6317677e2e0",
+     "fe1722dd25c26e67",
+     "0d8e30294821b8a4",
+     "5bdf8fca639e54c8",
+     "dbb56e5c238cd230",
+     "4d686727249508d8"
+    ]
+   },
+   {
+    "id": "trap-01",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "b64ba01ac57791a7",
+     "6bb23e3c23e6fd45",
+     "083dc79add5cd4d6",
+     "c124316527f3af75",
+     "af9dbe925323db61",
+     "5a047c9928a83fb0",
+     "7b21ee7d0400c410",
+     "3ccdbf645b776fe0",
+     "992f0ade5fa8413f",
+     "c14348f1e451bcc9"
+    ]
+   },
+   {
+    "id": "trap-02",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Team members in Brazil are eligible for GitLab's 16-week paid Parental Leave, which is 16 weeks rather than a count of days [1]. Brazil's statutory paternity leave is up to five paid days and runs concurrently with the GitLab leave [1]. Brazil's statutory maternity leave is 120 days and runs concurrently with GitLab's 16-week Parental Leave [5].",
+     "citations": [
+      1,
+      5
+     ],
+     "refused": false,
+     "claims": [
+      {
+       "text": "Team members in Brazil are eligible for GitLab's 16-week paid Parental Leave, which is 16 weeks rather than a count of days.",
+       "passage": 1,
+       "quote": "eligible for GitLab's 16-week paid",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Brazil's statutory paternity leave is up to five paid days and runs concurrently with the GitLab leave.",
+       "passage": 1,
+       "quote": "up to five days of paid statutory paternity leave",
+       "verified": true,
+       "reason": "ok"
+      },
+      {
+       "text": "Brazil's statutory maternity leave is 120 days and runs concurrently with GitLab's 16-week Parental Leave.",
+       "passage": 5,
+       "quote": "entitled to 120 days of statutory maternity leave",
+       "verified": true,
+       "reason": "ok"
+      }
+     ]
+    },
+    "cited_correct": [],
+    "cited_wrong": [
+     1,
+     5
+    ],
+    "shown": [
+     "f203434cbfa85459",
+     "517f4dcabdec7483",
+     "a8a1d1f1f0d1b82e",
+     "6573b32c5c6eb786",
+     "d82b0493effa9aeb",
+     "c4f61edf8859feed",
+     "592939a63fa1f79f",
+     "c9f29bf3981e9670",
+     "ab2978375cd69e08",
+     "0e6f709089ea339e"
+    ]
+   },
+   {
+    "id": "trap-03",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "312fe6b40616a1a2",
+     "0339ff596f9a918d",
+     "fb4ac5ec26e95c50",
+     "b878a1c7106c3a67",
+     "49bda561cd375a5b",
+     "3e681113184dd6db",
+     "3ace51b4e7f417bb",
+     "ebcbf1dda834e594",
+     "3c8a2cf3d7997c90",
+     "99aa65c65c6de668"
+    ]
+   },
+   {
+    "id": "trap-04",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "3a387fec4e263555",
+     "0b6604a1159af166",
+     "cdc0ebab62a11824",
+     "bc6863b24c94b63e",
+     "3a57be29aba9c5ab",
+     "a9dbe98ab268f37c",
+     "3bd20c8ce4d5b58c",
+     "7ef78d03a9bed168",
+     "8ba2294a9d8c53df",
+     "58a85cb40959e6de"
+    ]
+   },
+   {
+    "id": "trap-05",
+    "kind": "trap",
+    "rewritten": null,
+    "rank_original": null,
+    "rank_rewritten": null,
+    "answer": {
+     "text": "Not in the handbook.",
+     "citations": [],
+     "refused": true
+    },
+    "cited_correct": [],
+    "cited_wrong": [],
+    "shown": [
+     "834fcef1dae46362",
+     "3b2a91c2998f289e",
+     "7cb9773270190d79",
+     "cded8166d2a69b1f",
+     "82c2959ee922e5a4",
+     "5e4e698d7176d6a0",
+     "4a5742dd95e2f944",
+     "4434b1bb61ff6966",
+     "863c64e6a079ff55",
+     "e888eccfe9e67f06"
+    ]
+   }
+  ]
+ }
+}

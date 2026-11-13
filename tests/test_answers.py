@@ -191,3 +191,116 @@ def test_combine_keeps_what_the_original_found_and_adds_what_the_rewrite_found()
     s = answers_mod.run([ITEM], retrieve, p, k=2, rewrite_step=True, combine=True)
     assert s.recall_original == 1.0 and s.recall_rewritten == 1.0
     assert s.per_question[0]["rank_rewritten"] == 2
+
+
+QROWS = [
+    {
+        "chunk_id": "a",
+        "path": "content/handbook/finance/expenses.md",
+        "heading_path": "Receipts",
+        "text": "Card/Bank Statements are **not** an acceptable form of receipt. Submit within 30 days.",
+    },
+    {
+        "chunk_id": "b",
+        "path": "content/handbook/finance/expenses.md",
+        "heading_path": "Travel",
+        "text": "Book travel through Navan.",
+    },
+]
+
+
+def _quoted(claims: list[dict]) -> ans.Answer:
+    """Run the quoted answer path against a scripted JSON reply."""
+    p = FakeProvider({"Question": json.dumps({"claims": claims})})
+    return ans.answer(p, "Question: anything", QROWS, ans.ANSWER_SYSTEM_QUOTED)
+
+
+def test_quoted_claim_with_a_real_quote_is_kept_and_cited():
+    """A claim whose quote is in its passage (markdown, case ignored) survives as an [n] citation."""
+    a = _quoted(
+        [
+            {
+                "text": "A bank statement is not accepted.",
+                "passage": 1,
+                "quote": "statements are not an acceptable form of receipt",
+            }
+        ]
+    )
+    assert a.citations == [1] and not a.refused and a.text.endswith("[1].")
+    assert a.claims[0]["verified"] is True
+
+
+def test_quoted_claim_with_an_invented_quote_is_dropped():
+    """A quote that is not in its passage fails and leaves nothing to cite."""
+    a = _quoted([{"text": "Use Navan.", "passage": 1, "quote": "Book travel through Navan"}])
+    assert a.refused and a.citations == []
+    assert a.claims[0]["reason"] == "quote not in passage"
+
+
+def test_quoted_claim_with_a_number_the_passage_lacks_is_kept_but_flagged():
+    """A true quote keeps its claim, and a number found nowhere is recorded for the reader."""
+    a = _quoted([{"text": "Submit within 60 days.", "passage": 1, "quote": "Submit within 30 days"}])
+    assert not a.refused and a.citations == [1]
+    assert "number not in passage or question: 60" in a.claims[0]["reason"]
+
+
+def test_quoted_answer_keeps_the_good_claims_and_drops_the_bad_one():
+    """Only the verified claims reach the answer text and the citation list."""
+    a = _quoted(
+        [
+            {
+                "text": "Statements are not accepted.",
+                "passage": 1,
+                "quote": "not an acceptable form of receipt",
+            },
+            {"text": "Pay by cash.", "passage": 2, "quote": "pay by cash at the desk"},
+        ]
+    )
+    assert a.citations == [1] and "cash" not in a.text and len(a.claims) == 2
+
+
+def test_quoted_short_quote_bad_passage_and_bad_json_are_all_refused():
+    """A short quote, a bad passage number and a reply that is not JSON never give a citation."""
+    assert _quoted([{"text": "x", "passage": 1, "quote": "receipt"}]).refused
+    assert _quoted([{"text": "x", "passage": 9, "quote": "Book travel through Navan"}]).refused
+    p = FakeProvider({"Question": "Not in the handbook."})
+    assert ans.answer(p, "Question: q", QROWS, ans.ANSWER_SYSTEM_QUOTED).refused
+
+
+def test_quoted_empty_claims_is_a_refusal():
+    """The model saying no passage states the fact is a plain refusal."""
+    assert _quoted([]).refused
+
+
+def test_quoted_numbers_from_the_question_and_equal_decimals_pass():
+    """A number from the question, a spelled-out number and .20 against 0.20 are not invented."""
+    rows = [
+        {
+            "chunk_id": "c",
+            "path": "p.md",
+            "heading_path": "",
+            "text": "An increase of .20 or more needs approval. Five days notice.",
+        }
+    ]
+    p = FakeProvider(
+        {
+            "Question": json.dumps(
+                {
+                    "claims": [
+                        {
+                            "text": "A 0.20 increase needs approval.",
+                            "passage": 1,
+                            "quote": "increase of .20 or more needs approval",
+                        },
+                        {
+                            "text": "For your 3 weeks away, give five days notice.",
+                            "passage": 1,
+                            "quote": "Five days notice",
+                        },
+                    ]
+                }
+            )
+        }
+    )
+    a = ans.answer(p, "Question: I will be away 3 weeks?", rows, ans.ANSWER_SYSTEM_QUOTED)
+    assert [c["verified"] for c in a.claims] == [True, True]
