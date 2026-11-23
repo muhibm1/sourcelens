@@ -125,6 +125,7 @@ class Retriever:
         self.strategy = strategy
         self.policy = policy or Policy.default()
         self._allowed: dict[frozenset[str], tuple[list[str], set[str]]] = {}
+        self.vectors_root = index_root
         self.vectors = VectorIndex.load(index_root, strategy)
         self.embedder = embedder or Embedder(self.vectors.model)
         self._reranker = reranker

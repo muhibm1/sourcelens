@@ -22,9 +22,40 @@ sent to any service. A clean checkout first builds the index, which takes about 
 machine (see "Run it"); with the index built, the answer-quality replay from the recorded model replies takes
 about 9 minutes.
 
-## Results
+## Headline: 200 real support tickets, an answer key nobody here wrote
 
-The headline: for 23 of 24 held-out questions, written afterwards and scored once, the passage
+To test it on a system it was not built for, SourceLens was pointed at the Wix Help Center
+(6,221 articles) and scored once on [WixQA](https://huggingface.co/datasets/Wix/WixQA)'s
+ExpertWritten set: 200 real customer tickets, each answered by Wix support experts, reviewed by
+three peers, and labelled with the help articles the answer needs. The rules were written down
+before any scoring, the code was frozen, and each system ran once.
+
+| system | right articles in the top five (recall@5) | answer overlap with the expert (token F1) |
+| --- | --- | --- |
+| keyword search over whole articles | 0.19 | |
+| dense search over whole articles (the benchmark paper's design, rebuilt) | 0.64 | 0.41 |
+| plain Opus with a search tool, same articles | 0.87 | |
+| **SourceLens** | **0.89** (0.93 on one-article tickets) | **0.50** |
+| the benchmark paper's own baselines | not the same measure | 0.36 to 0.43 |
+
+- SourceLens finds 25 points more of the experts' articles than whole-article search (95%
+  interval +19 to +32), and its answers overlap the experts' more than any baseline in the paper.
+- Code checks every quoted claim against the article it cites: 1,503 of 1,529 pass (98%).
+- A strong model searching for itself does about as well on retrieval (0.87, within noise).
+  SourceLens matches it with smaller models, a fixed two calls a ticket, and checkable quotes.
+- The goal was 93% overall; it reached 89%. A second labeler agreed with only 65% of the
+  experts' article choices on practice tickets, so no system can score near 100% on this key.
+
+Full results, the comparison with the paper and what the numbers do not show:
+[docs/wixqa-results.md](docs/wixqa-results.md). The rules fixed before scoring:
+[docs/wixqa-protocol.md](docs/wixqa-protocol.md).
+
+## Results on the GitLab Handbook
+
+The first corpus. Here the questions and answer key were written for this project, so the
+WixQA run above is the stronger evidence.
+
+For 23 of 24 held-out questions, written afterwards and scored once, the passage
 holding the answer is among the top five returned (recall@5 0.958, up from 0.542 in v0.2.0). On
 the same questions rewritten in a new hire's own words, it is there for 43 of 46 (0.935, from
 0.500). That is v0.3.0, "deep retrieval": a model rewrites the question into the handbook's

@@ -1,6 +1,7 @@
 """Cut a handbook page into chunks, three ways, so the choice can be measured instead of assumed.
 
-A chunk is the unit retrieval returns and a citation points at. Three strategies are compared:
+A chunk is the unit retrieval returns and a citation points at. Three strategies are compared,
+and a fourth, `article`, keeps each page whole as the baseline a whole-document retriever uses:
 
 - `fixed`: a sliding window of words with overlap, blind to structure. The baseline most tutorials use.
 - `heading`: one chunk per heading section (title, `##`, `###`), long sections split at paragraphs.
@@ -20,7 +21,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-STRATEGIES = ("fixed", "heading", "heading+")
+STRATEGIES = ("fixed", "heading", "heading+", "article")
 
 _FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 _TITLE = re.compile(r"^title:\s*(.+?)\s*$", re.M)
@@ -195,8 +196,32 @@ def chunk_fixed(path: str, markdown: str, *, words: int = 250, overlap: int = 50
     return out
 
 
+def chunk_article(path: str, markdown: str) -> list[Chunk]:
+    """The whole page as one chunk, title first: the unit a whole-document baseline retrieves."""
+    title, body = clean(markdown)
+    text = body.strip()
+    if not text:
+        return []
+    embed_text = f"{title}\n{text}" if title else text
+    return [
+        Chunk(
+            _chunk_id(path, "article", 0, len(body)),
+            "article",
+            path,
+            title,
+            title,
+            text,
+            embed_text,
+            0,
+            len(body),
+        )
+    ]
+
+
 def chunk(path: str, markdown: str, strategy: str) -> list[Chunk]:
     """Dispatch on a strategy name from `STRATEGIES`."""
+    if strategy == "article":
+        return chunk_article(path, markdown)
     if strategy == "fixed":
         return chunk_fixed(path, markdown)
     if strategy == "heading":

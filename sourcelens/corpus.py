@@ -47,6 +47,7 @@ class Manifest:
     sections: tuple[str, ...]
     files: int
     licence: str = LICENCE
+    root: str = ROOT
 
     def write(self, path: Path) -> None:
         """Save the manifest as JSON next to the checkout."""
@@ -78,7 +79,7 @@ def fetch(commit: str, dest: Path, sections: tuple[str, ...] = SECTIONS) -> Mani
     _git(["fetch", "--depth", "1", "--filter=blob:none", "origin", commit], dest)
     _git(["checkout", "-q", "--detach", commit], dest)
     committed_at = _git(["log", "-1", "--format=%cI", commit], dest)
-    files = len(list(markdown_files(dest, sections)))
+    files = len(markdown_files(dest, sections))
     manifest = Manifest(
         remote=REMOTE,
         commit=commit,
@@ -91,11 +92,11 @@ def fetch(commit: str, dest: Path, sections: tuple[str, ...] = SECTIONS) -> Mani
     return manifest
 
 
-def markdown_files(dest: Path, sections: tuple[str, ...] = SECTIONS) -> list[Path]:
+def markdown_files(dest: Path, sections: tuple[str, ...] = SECTIONS, root: str = ROOT) -> list[Path]:
     """Every Markdown file of the fetched sections, sorted so runs are reproducible."""
     found: list[Path] = []
     for section in sections:
-        base = dest / ROOT / section
+        base = dest / root / section
         if base.exists():
             found.extend(p for p in base.rglob("*.md") if p.is_file())
     return sorted(found)

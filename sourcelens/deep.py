@@ -89,9 +89,11 @@ def _parse(text: str) -> dict[str, Any]:
     return d if isinstance(d, dict) else {}
 
 
-def expand(provider: ans.Provider, question: str) -> tuple[Expansion, ans.Completion]:
-    """Searches in the handbook's words; an unreadable reply leaves just the question."""
-    c = provider.complete(EXPAND_SYSTEM, f"Question: {question}", max_tokens=400)
+def expand(
+    provider: ans.Provider, question: str, system: str = EXPAND_SYSTEM
+) -> tuple[Expansion, ans.Completion]:
+    """Searches in the corpus's words; an unreadable reply leaves just the question."""
+    c = provider.complete(system, f"Question: {question}", max_tokens=400)
     d = _parse(c.text)
     queries = tuple(str(q) for q in d.get("queries", []) if isinstance(q, str))[:5]
     passage = d.get("passage", "")
@@ -102,7 +104,7 @@ def format_pool(rows: list[dict[str, Any]], chars: int) -> str:
     """Numbered passages with page and heading, each cut to `chars` characters."""
     parts = []
     for i, row in enumerate(rows, start=1):
-        where = row["path"].removeprefix("content/handbook/")
+        where = row["path"].removeprefix("content/handbook/").removeprefix("content/wix/article/")
         if row.get("heading_path"):
             where += " > " + row["heading_path"]
         body = " ".join(row["text"].split())
@@ -113,11 +115,15 @@ def format_pool(rows: list[dict[str, Any]], chars: int) -> str:
 
 
 def judge(
-    provider: ans.Provider, question: str, rows: list[dict[str, Any]], chars: int = 1500
+    provider: ans.Provider,
+    question: str,
+    rows: list[dict[str, Any]],
+    chars: int = 1500,
+    system: str = JUDGE_SYSTEM,
 ) -> tuple[list[int], ans.Completion]:
     """Zero-based positions the model ranked as answering, best first, valid and distinct only."""
     user = f"Question: {question}\n\nPassages:\n\n{format_pool(rows, chars)}"
-    c = provider.complete(JUDGE_SYSTEM, user, max_tokens=200)
+    c = provider.complete(system, user, max_tokens=200)
     picks: list[int] = []
     for n in _parse(c.text).get("ranked", []) or []:
         if isinstance(n, int) and 1 <= n <= len(rows) and n - 1 not in picks:
@@ -150,6 +156,8 @@ class DeepRetriever:
         judge_on: bool = True,
         cross_encode: bool = False,
         judge_provider: ans.Provider | None = None,
+        expand_system: str = EXPAND_SYSTEM,
+        judge_system: str = JUDGE_SYSTEM,
     ):
         if cross_encode and base._reranker is None:
             raise ValueError("cross_encode needs a retriever with the cross-encoder")
@@ -162,6 +170,8 @@ class DeepRetriever:
         self.judge_on = judge_on
         self.cross_encode = cross_encode
         self.judge_provider = judge_provider or provider
+        self.expand_system = expand_system
+        self.judge_system = judge_system
 
     def _arms(self, query: str, ids: set[str] | None) -> list[list[str]]:
         """BM25 and dense rankings for one search."""
@@ -203,7 +213,7 @@ class DeepRetriever:
         if self.expand_on:
             with ThreadPoolExecutor(workers) as ex:
                 expansions: list[Expansion | None] = [
-                    e for e, _ in ex.map(lambda q: expand(self.provider, q), questions)
+                    e for e, _ in ex.map(lambda q: expand(self.provider, q, self.expand_system), questions)
                 ]
         else:
             expansions = [None] * len(questions)
@@ -220,7 +230,13 @@ class DeepRetriever:
             def one(i: int) -> list[int]:
                 head = results[i].stages["pool"][: self.pool_k]
                 rows = store_rows[i]
-                picks, _ = judge(self.judge_provider, questions[i], [rows[c] for c in head], self.judge_chars)
+                picks, _ = judge(
+                    self.judge_provider,
+                    questions[i],
+                    [rows[c] for c in head],
+                    self.judge_chars,
+                    self.judge_system,
+                )
                 return picks
 
             store_rows = [store.fetch_chunks(self.base.con, r.stages["pool"][: self.pool_k]) for r in results]

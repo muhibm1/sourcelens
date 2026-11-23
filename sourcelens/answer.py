@@ -267,6 +267,104 @@ class ReplayProvider:
         return c
 
 
+class BatchProvider:
+    """Serves recorded replies and queues every other prompt as a file, for a run that answers in batches.
+
+    Nothing is called from here. A prompt with no recorded reply is written to `pending/<key>.txt`
+    (system prompt, then user prompt) and comes back as an empty completion with stop reason
+    `pending`; `missing` counts them, so a caller can stop after a stage, have the queued prompts
+    answered by `model` on any route, load the replies with `record`, and run again.
+    """
+
+    billed = False
+
+    def __init__(self, path: Path, pending: Path, model: str):
+        self.path = path
+        self.pending = pending
+        self.model = model
+        self.missing = 0
+        self._replay = ReplayProvider(path, None)
+        self._replay.model = model
+        self._lock = threading.Lock()
+
+    def complete(self, system: str, user: str, *, max_tokens: int) -> Completion:
+        """The recorded reply, or an empty `pending` completion after queueing the prompt."""
+        try:
+            return self._replay.complete(system, user, max_tokens=max_tokens)
+        except LookupError:
+            key = self._replay.key(system, user, max_tokens)
+            with self._lock:
+                self.missing += 1
+                self.pending.mkdir(parents=True, exist_ok=True)
+                (self.pending / f"{key}.txt").write_text(
+                    f"=== REPLY ID: {key[:12]} | ECHO: {echo_words(user)} ===\n\n"
+                    f"=== SYSTEM PROMPT ===\n{_wrap(system)}\n\n=== USER MESSAGE ===\n{_wrap(user)}\n",
+                    encoding="utf-8",
+                )
+            return Completion("", 0, 0, "pending")
+
+    def check_reply(self, key: str, raw: str) -> str | None:
+        """The reply body when its first line names this prompt's id and echo words, else None.
+
+        A reply written for one prompt and filed under another carries the other prompt's id and
+        words, so it is refused instead of recorded.
+        """
+        first, _, body = raw.strip().partition("\n")
+        prompt = (self.pending / f"{key}.txt").read_text(encoding="utf-8")
+        user = prompt.split("=== USER MESSAGE ===\n", 1)[-1]
+        head, _, echo = first.partition("| ECHO:")
+        want = echo_words(user).split()
+        got = echo.strip(" =").split()
+        if _squash(head) != _squash(f"REPLY ID: {key[:12]}") or not body.strip():
+            return None
+        g, w = _squash(" ".join(got)), _squash(" ".join(want))
+        if len(got) < min(4, len(want)) or not (w.startswith(g) or g.startswith(w)):
+            return None
+        return body.strip()
+
+    def record(self, key: str, text: str) -> None:
+        """Store the reply for a queued prompt and remove it from the queue."""
+        rec = {
+            "key": key,
+            "model": self.model,
+            "text": text.strip(),
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "stop_reason": "end_turn",
+        }
+        with self._lock:
+            self._replay._cache[key] = rec
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            (self.pending / f"{key}.txt").unlink(missing_ok=True)
+
+
+def echo_words(user: str, n: int = 8) -> str:
+    """The first `n` words of the question in a user prompt (or of the prompt), for a reply to echo."""
+    m = re.search(r"Question: (.+)", user)
+    words = re.findall(r"[A-Za-z0-9]+", m.group(1) if m else user)
+    return " ".join(words[:n])
+
+
+def _squash(text: str) -> str:
+    """Lowercase letters and digits only, for comparing an echoed line."""
+    return re.sub(r"[^a-z0-9]", "", text.casefold())
+
+
+def _wrap(text: str, width: int = 1500) -> str:
+    """Break lines longer than `width` at a space, so a queued prompt reads whole in any viewer."""
+    out = []
+    for line in text.split("\n"):
+        while len(line) > width:
+            cut = line.rfind(" ", 0, width)
+            cut = cut if cut > 0 else width
+            out.append(line[:cut])
+            line = line[cut:].lstrip(" ")
+        out.append(line)
+    return "\n".join(out)
+
+
 @dataclass
 class Ledger:
     """Tokens and dollars spent in one run, cached replies excluded."""
@@ -323,7 +421,7 @@ def format_passages(rows: list[dict[str, Any]]) -> str:
     """Numbered passages with their page and heading, the way the answer prompt shows them."""
     parts = []
     for i, row in enumerate(rows, start=1):
-        where = row["path"].removeprefix("content/handbook/")
+        where = row["path"].removeprefix("content/handbook/").removeprefix("content/wix/article/")
         if row.get("heading_path"):
             where += " > " + row["heading_path"]
         parts.append(f"[{i}] ({where})\n{row['text'].strip()}")
@@ -422,15 +520,21 @@ def _parse_claims(raw: str) -> list[dict[str, Any]] | None:
     return [c for c in claims if isinstance(c, dict)] if isinstance(claims, list) else None
 
 
-def _answer_quoted(c: Completion, rows: list[dict[str, Any]], question: str = "") -> Answer:
+def _answer_quoted(
+    c: Completion,
+    rows: list[dict[str, Any]],
+    question: str = "",
+    max_claims: int = 3,
+    refusal: str = REFUSAL,
+) -> Answer:
     """Build the answer from the claims that pass verify_claim; a claim that fails is dropped and recorded."""
     claims = _parse_claims(c.text)
     if claims is None:
         return Answer(
-            REFUSAL, [], True, c, [{"verified": False, "reason": "reply was not the JSON asked for"}]
+            refusal, [], True, c, [{"verified": False, "reason": "reply was not the JSON asked for"}]
         )
     kept, record = [], []
-    for cl in claims[:3]:
+    for cl in claims[:max_claims]:
         ok, why = verify_claim(cl, rows, question)
         record.append(
             {
@@ -444,7 +548,7 @@ def _answer_quoted(c: Completion, rows: list[dict[str, Any]], question: str = ""
         if ok:
             kept.append(cl)
     if not kept:
-        return Answer(REFUSAL, [], True, c, record)
+        return Answer(refusal, [], True, c, record)
     text = " ".join(f"{_CITE.sub('', str(cl['text'])).strip().rstrip('.')} [{cl['passage']}]." for cl in kept)
     cites: list[int] = []
     for cl in kept:
@@ -454,15 +558,28 @@ def _answer_quoted(c: Completion, rows: list[dict[str, Any]], question: str = ""
 
 
 def answer(
-    provider: Provider, question: str, rows: list[dict[str, Any]], system: str = ANSWER_SYSTEM
+    provider: Provider,
+    question: str,
+    rows: list[dict[str, Any]],
+    system: str = ANSWER_SYSTEM,
+    *,
+    max_claims: int | None = None,
+    refusal: str = REFUSAL,
 ) -> Answer:
-    """Answer from the passages or refuse; citations are the distinct [n] in order of appearance."""
+    """Answer from the passages or refuse; citations are the distinct [n] in order of appearance.
+
+    `max_claims` marks a prompt that asks for quoted claims (the handbook's own does, with three);
+    another corpus passes its own prompt and how many claims that prompt allows.
+    """
     user = f"Passages:\n\n{format_passages(rows)}\n\nQuestion: {question}"
-    c = provider.complete(system, user, max_tokens=600 if system == ANSWER_SYSTEM_QUOTED else 400)
-    if system == ANSWER_SYSTEM_QUOTED:
-        return _answer_quoted(c, rows, question)
+    if max_claims is None and system == ANSWER_SYSTEM_QUOTED:
+        max_claims = 3
+    if max_claims is not None:
+        c = provider.complete(system, user, max_tokens=600 if max_claims <= 3 else 1500)
+        return _answer_quoted(c, rows, question, max_claims, refusal)
+    c = provider.complete(system, user, max_tokens=400)
     text = c.text.strip()
-    refused = text.rstrip(".").casefold() == REFUSAL.rstrip(".").casefold() or not text
+    refused = text.rstrip(".").casefold() == refusal.rstrip(".").casefold() or not text
     cites: list[int] = []
     for m in _CITE.finditer(text):
         n = int(m.group(1))

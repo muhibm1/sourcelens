@@ -27,7 +27,7 @@ import time
 from pathlib import Path
 
 from . import answer as ans
-from . import corpus, deep, freshness, store
+from . import corpus, deep, freshness, store, wixqa
 from .access import Policy, parse_groups
 from .chunking import STRATEGIES, chunk
 from .embed import EMBED_MODEL, RERANK_MODEL, Embedder, Reranker
@@ -36,6 +36,7 @@ from .eval import answers as answers_mod
 from .eval import citations as citations_mod
 from .eval import gold as gold_mod
 from .eval import metrics
+from .eval import wixqa as wixqa_eval
 from .retrieve import RANK_PRIOR, STAGES, Retriever
 from .vectors import VectorCache, VectorIndex
 
@@ -43,6 +44,7 @@ CORPUS = Path("corpus/handbook")
 INDEX = Path("index")
 REPORTS = Path("reports")
 REPLAY = Path("replay")
+EMBED_BLOCK = 1000
 
 
 def _fail(msg: str) -> int:
@@ -66,7 +68,7 @@ def cmd_index(args: argparse.Namespace) -> int:
     manifest = corpus.Manifest.read(manifest_path)
     t0 = time.perf_counter()
     chunks = []
-    for f in corpus.markdown_files(args.corpus, manifest.sections):
+    for f in corpus.markdown_files(args.corpus, manifest.sections, manifest.root):
         chunks.extend(chunk(corpus.relative_path(args.corpus, f), f.read_text(), args.strategy))
     t_chunk = time.perf_counter() - t0
     try:
@@ -80,9 +82,12 @@ def cmd_index(args: argparse.Namespace) -> int:
     emb = Embedder(args.embed_model)
     cache = VectorCache.load(args.index, emb.model)
     new = cache.missing([c.embed_text for c in chunks])
-    if new:
-        cache.add(new, emb.passages(new, batch_size=args.batch_size))
-        cache.save(args.index)
+    for i in range(0, len(new), EMBED_BLOCK):
+        block = new[i : i + EMBED_BLOCK]
+        cache.add(block, emb.passages(block, batch_size=args.batch_size))
+        cache.save(args.index)  # after every block, so an interrupted run resumes where it stopped
+        if len(new) > EMBED_BLOCK:
+            print(f"  embedded {min(i + EMBED_BLOCK, len(new))} of {len(new)}", flush=True)
     matrix = cache.matrix_for([c.embed_text for c in chunks])
     VectorIndex([c.chunk_id for c in chunks], matrix, emb.model).save(args.index, args.strategy)
     t_embed = time.perf_counter() - t1
@@ -357,6 +362,86 @@ def cmd_eval_citations(args: argparse.Namespace) -> int:
     dest = REPORTS / f"citations-{args.report.stem}.json"
     dest.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     print(f"report: {dest}")
+    return 0
+
+
+def cmd_wixqa_corpus(args: argparse.Namespace) -> int:
+    """Turn the downloaded WixQA knowledge base into a corpus the index command reads."""
+    if bad := wixqa.check_pins(args.source):
+        return _fail("; ".join(bad))
+    m = wixqa.build_corpus(args.source, args.corpus)
+    print(f"wrote {m.files} articles from revision {m.commit[:12]} into {args.corpus}")
+    return 0
+
+
+def cmd_eval_wixqa(args: argparse.Namespace) -> int:
+    """Score one system on one WixQA question set; model prompts are queued, never called from here."""
+    if bad := wixqa.check_pins(args.source):
+        return _fail("; ".join(bad))
+    if args.set == "expertwritten" and not args.frozen:
+        return _fail("the expert-written set is scored only for a frozen version; pass --frozen <commit>")
+    questions = wixqa.load_questions(args.source / f"wixqa_{args.set}/test.jsonl", args.set[:3])
+    if args.sample:
+        import hashlib
+
+        questions = sorted(questions, key=lambda q: hashlib.sha256(q.question.encode()).hexdigest())
+        questions = questions[args.offset : args.offset + args.sample]
+
+    def provider(model: str) -> ans.BatchProvider:
+        return ans.BatchProvider(args.replay_dir / f"{model}.jsonl", args.pending / model, model)
+
+    try:
+        with store.connect(args.database_url) as con:
+            runner = wixqa_eval.Runner(
+                con,
+                args.index,
+                wixqa.article_index(args.corpus),
+                expand=provider(args.expand_model),
+                judge=provider(args.judge_model),
+                answerer=provider(args.answer_model),
+                checker=provider(args.check_model),
+                passages=args.k,
+                max_claims=args.max_claims,
+                arm_k=args.arm_k,
+                pool_k=args.pool_k,
+            )
+            results = runner.retrieve(args.system, questions)
+            if args.answers:
+                runner.answer(args.system, results)
+            if args.check:
+                runner.check(results)
+    except wixqa_eval.Pending as e:
+        print(f"PENDING: {e} under {args.pending}; record the replies and run again")
+        return 3
+    except store.psycopg.Error as e:
+        return _fail(f"database: {type(e).__name__}")
+    summary = wixqa_eval.summarise(results)
+    print(json.dumps(summary, indent=1))
+    report = {
+        "dataset": wixqa.DATASET,
+        "revision": wixqa.REVISION,
+        "set": args.set,
+        "sample": args.sample,
+        "offset": args.offset,
+        "system": args.system,
+        "frozen": args.frozen,
+        "models": {
+            "expand": args.expand_model,
+            "judge": args.judge_model,
+            "answer": args.answer_model,
+            "check": args.check_model,
+        },
+        "k": args.k,
+        "max_claims": args.max_claims,
+        "arm_k": args.arm_k,
+        "pool_k": args.pool_k,
+        "summary": summary,
+        "per_question": [r.as_dict() for r in results],
+    }
+    REPORTS.mkdir(exist_ok=True)
+    out = args.out or REPORTS / f"wixqa-{args.set}-{args.system}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    out.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    print(f"report: {out}")
     return 0
 
 
@@ -788,6 +873,32 @@ def main(argv: list[str] | None = None) -> int:
     ct.add_argument("--workers", type=int, default=4)
     _model_args(ct)
     ct.set_defaults(fn=cmd_eval_citations)
+
+    wc = sub.add_parser("wixqa-corpus", help="build the WixQA help-center corpus from the downloaded files")
+    wc.add_argument("--source", type=Path, required=True, help="folder holding the WixQA files")
+    wc.set_defaults(fn=cmd_wixqa_corpus)
+
+    wq = sub.add_parser("eval-wixqa", help="score a system against the WixQA answer key")
+    wq.add_argument("--source", type=Path, required=True, help="folder holding the WixQA files")
+    wq.add_argument("--set", choices=["expertwritten", "simulated", "synthetic"], required=True)
+    wq.add_argument("--system", choices=wixqa_eval.SYSTEMS, default="deep")
+    wq.add_argument("--sample", type=int, default=0, help="the first N questions by hash; 0 is all")
+    wq.add_argument("--offset", type=int, default=0, help="with --sample, skip this many first")
+    wq.add_argument("--answers", action="store_true", help="also write and score answers")
+    wq.add_argument("--check", action="store_true", help="also count stated facts with the checker model")
+    wq.add_argument("--frozen", default=None, help="commit label; required for the expert-written set")
+    wq.add_argument("--k", type=int, default=10, help="passages shown to the answerer")
+    wq.add_argument("--max-claims", type=int, default=8)
+    wq.add_argument("--arm-k", type=int, default=20)
+    wq.add_argument("--pool-k", type=int, default=30)
+    wq.add_argument("--expand-model", default="claude-haiku-5-5")
+    wq.add_argument("--judge-model", default="claude-sonnet-5-5")
+    wq.add_argument("--answer-model", default="claude-sonnet-5-5")
+    wq.add_argument("--check-model", default="claude-opus-5-5")
+    wq.add_argument("--replay-dir", type=Path, default=REPLAY / "wixqa")
+    wq.add_argument("--pending", type=Path, default=Path("pending"))
+    wq.add_argument("--out", type=Path, default=None)
+    wq.set_defaults(fn=cmd_eval_wixqa)
 
     fr = sub.add_parser("freshness", help="compare the indexed corpus with a newer commit")
     fr.add_argument("--commit", required=True)
