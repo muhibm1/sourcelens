@@ -96,7 +96,6 @@ On the 200 development questions: 0 leaks, citations 98.6%, honest "not found" 9
 - A few answering sessions for the plain approaches filtered their own search output with a
   shell command or ran a search twice. This can only make those reference approaches look worse
   on leaks, never the system better, and it changed no system answer.
-- No API credit was used. Every model call ran on the subscription.
 
 ## Reproduce
 

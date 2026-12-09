@@ -320,7 +320,7 @@ Five findings.
    "reply to Slack in the evening" for working hours. No reranker, fusion weight or pool size
    touches these; they need the query rewritten into the page's register before retrieval, or an
    embedder trained on exactly this gap. Rewriting needs a language model call and is the first
-   step of this project that spends API credit; it is costed in the README's "not here yet".
+   step of this project that needs a model call.
 6. **A second embedder with a longer window reaches the same ceiling, and the reranker then
    gives part of it back.** `nomic-embed-text-v1.5` (768 dimensions, an 8,192-token window, so no
    chunk here is truncated) was scored twice. The first index was built the way fastembed serves
@@ -566,8 +566,7 @@ one answer sits in the pool but the judge prefers a passage on the same topic. d
 by `claude-sonnet-5-5`, the same model that now judges, so its 0.959 may flatter the judge; dev2
 (written by a person) is the set to trust, and it agrees.
 
-Cost and time. Two model calls a question, through the `claude` command line on a subscription,
-so no API credit is spent; on the Messages API it would be about 9,000 input tokens a question,
+Cost and time. Two model calls a question, through the `claude` command line; on the Messages API it would be about 9,000 input tokens a question,
 nearly all of it the judge reading the pool. Latency is about 12 seconds a question run one at a
 time (five fresh questions: 9.5 to 13.5 s), against 4.8 s for the local reranker, nearly all of
 it the two calls; four questions in parallel bring the amortized cost to about 3 s each. That

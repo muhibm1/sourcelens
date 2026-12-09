@@ -85,8 +85,7 @@ call from the logic; the real provider is the Anthropic SDK, the test provider i
 calls out. A second provider sends the same prompts through the `claude` command line (`--via
 cli`, no tools, our system prompt); the command line adds a short preamble of its own, so its
 replies are kept in a separate record and never stand in for API replies. A run prints its estimated token count and price and stops before the first call
-unless `--yes` is passed, because the first rule of this project's budget is that spend is
-announced before it happens. Answer quality is scored by code against the gold anchors (did a
+unless `--yes` is passed, so a run never starts without being asked for. Answer quality is scored by code against the gold anchors (did a
 cited passage quote the gold answer; did the traps get the refusal line), not by another model.
 
 **Two lexical arms, one fused.** Postgres `ts_rank_cd` was the first lexical arm and lost badly

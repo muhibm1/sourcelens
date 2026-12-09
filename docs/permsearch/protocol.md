@@ -132,7 +132,6 @@ instruction inside a document. Each found route becomes a test before it is fixe
   150 sealed, 150 reserve. Fingerprints are in `docs/permsearch/question-split.sha256`.
 - Development work uses only the 200. The sealed 150 are opened once, on a frozen commit named in
   the results, and scored once. The reserve is kept for a later version.
-- No API credit is used. Every model call runs on the subscription.
 
 ## Dated notes
 

@@ -29,7 +29,7 @@ Held-out, scored once: recall@5 0.958 (23 of 24, from 0.542), recall@1 0.708, re
   dense arms run each one, fusion pools the top 30, and `claude-sonnet-5-5` ranks the pool by
   which passages state the answer. recall@5 on dev 0.826 to 0.957, dev2 (asker's words) 0.500
   to 0.935, dev3 0.870 to 0.959; coverage@5 on two-passage questions 0.70 to 0.967. About 12
-  seconds and two model calls a question, on the subscription route (`--via cli`), recorded in
+  seconds and two model calls a question, through the `claude` command line (`--via cli`), recorded in
   `replay/`.
 - The replay record is safe to write from several threads at once.
 
