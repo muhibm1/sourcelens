@@ -1,0 +1,29 @@
+#!/bin/zsh
+# Runs the local CI before a push, once per tree. Turn it on once per clone:
+#   git config core.hooksPath scripts/hooks
+# Only the checked out commit can be pushed, because that is the one the
+# local CI tests. Deleting a remote branch is always let through.
+set -euo pipefail
+
+repo_folder="$(git rev-parse --show-toplevel)"
+head_commit="$(git rev-parse HEAD)"
+pushes_a_commit=false
+while read -r local_ref local_commit remote_ref remote_commit; do
+  [[ "$local_commit" =~ ^0+$ ]] && continue
+  if [[ "$local_commit" != "$head_commit" ]]; then
+    echo "pre-push: $local_ref is not the checked out commit. Check it out first, so the local CI tests what is pushed."
+    exit 1
+  fi
+  pushes_a_commit=true
+done
+$pushes_a_commit || exit 0
+
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "pre-push: commit or remove your edits and new files first, so the local CI checks what is pushed."
+  exit 1
+fi
+pushed_tree="$(git rev-parse 'HEAD^{tree}')"
+if [[ -f "$repo_folder/build/ci-local.passed" && "$(cat "$repo_folder/build/ci-local.passed")" == "$pushed_tree" ]]; then
+  exit 0
+fi
+exec "$repo_folder/scripts/ci-local.sh" < /dev/null
