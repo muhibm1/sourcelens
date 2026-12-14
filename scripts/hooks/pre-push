@@ -26,4 +26,8 @@ pushed_tree="$(git rev-parse 'HEAD^{tree}')"
 if [[ -f "$repo_folder/build/ci-local.passed" && "$(cat "$repo_folder/build/ci-local.passed")" == "$pushed_tree" ]]; then
   exit 0
 fi
+# Git sets GIT_DIR, GIT_INDEX_FILE and friends for a hook. Left in place,
+# any git command a test runs in its own throwaway repository would act on
+# this repository instead.
+unset $(git rev-parse --local-env-vars)
 exec "$repo_folder/scripts/ci-local.sh" < /dev/null
