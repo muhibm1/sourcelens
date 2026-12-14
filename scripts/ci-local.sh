@@ -37,8 +37,21 @@ if [[ -n "$python312" ]]; then
   .venv/bin/ruff check .
   .venv/bin/ruff format --check .
   echo "Tests"
-  [[ -n "${SOURCELENS_TEST_DATABASE_URL:-}" ]] || skip "needs Postgres in SOURCELENS_TEST_DATABASE_URL" "Postgres store tests"
-  # tests/test_permsearch_db.py skips itself without this superuser connection; say so here too.
+  # The store tests get a throwaway database on the local Postgres, dropped at exit.
+  if [[ -z "${SOURCELENS_TEST_DATABASE_URL:-}" ]]; then
+    pg_host="${PGHOST:-localhost}"
+    if command -v createdb > /dev/null && command -v dropdb > /dev/null && pg_isready -q -h "$pg_host"; then
+      test_db="sourcelens_ci_$$_$(date +%s)"
+      createdb -h "$pg_host" "$test_db"
+      trap 'dropdb -h "$pg_host" --if-exists "$test_db"' EXIT
+      export SOURCELENS_TEST_DATABASE_URL="postgresql://$pg_host/$test_db"
+      echo "Store tests use the throwaway database $test_db"
+    else
+      skip "needs a Postgres server and its createdb tool" "Postgres store tests"
+    fi
+  fi
+  # tests/test_permsearch_db.py:24 hard-codes this superuser connection and skips itself
+  # without it; say so here too.
   .venv/bin/python -c 'import psycopg; psycopg.connect("postgresql://postgres@127.0.0.1:5432/postgres", connect_timeout=3).close()' 2> /dev/null \
     || skip "needs Postgres with a postgres superuser on 127.0.0.1" "permission search database tests"
   .venv/bin/python -m pytest -q

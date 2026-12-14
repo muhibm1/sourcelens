@@ -205,7 +205,8 @@ Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_U
 Lint: `ruff check . && ruff format --check .`.
 
 CI runs on your machine before each push: `./scripts/ci-local.sh` runs the same checks as
-`.github/workflows/ci.yml` and says which ones it skipped (no Python 3.12, no Postgres). Turn on the
+`.github/workflows/ci.yml`, with the store tests on a throwaway database it creates on the local
+Postgres and drops at the end, and says which checks it skipped (no Python 3.12, no Postgres). Turn on the
 pre-push hook once per clone with `git config core.hooksPath scripts/hooks`. GitHub runs every check
 once a week, on Monday, as a second opinion on a clean machine.
 
