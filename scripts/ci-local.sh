@@ -24,14 +24,23 @@ skipped=()
 skip() { echo "SKIPPED ($1): $2"; skipped+=("$2 ($1)"); }
 
 # pyproject.toml requires Python 3.12; the package, ruff and pytest install into .venv.
-if python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
-  [[ -d .venv ]] || python3 -m venv .venv
+python312=""
+for py in python3 python3.14 python3.13 python3.12; do
+  if command -v "$py" > /dev/null && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    python312="$py"; break
+  fi
+done
+if [[ -n "$python312" ]]; then
+  [[ -d .venv ]] || "$python312" -m venv .venv
   .venv/bin/python -m pip install -q -e ".[dev]"
   echo "Lint"
   .venv/bin/ruff check .
   .venv/bin/ruff format --check .
   echo "Tests"
   [[ -n "${SOURCELENS_TEST_DATABASE_URL:-}" ]] || skip "needs Postgres in SOURCELENS_TEST_DATABASE_URL" "Postgres store tests"
+  # tests/test_permsearch_db.py skips itself without this superuser connection; say so here too.
+  .venv/bin/python -c 'import psycopg; psycopg.connect("postgresql://postgres@127.0.0.1:5432/postgres", connect_timeout=3).close()' 2> /dev/null \
+    || skip "needs Postgres with a postgres superuser on 127.0.0.1" "permission search database tests"
   .venv/bin/python -m pytest -q
 else
   skip "needs Python 3.12" "ruff check and ruff format --check"
