@@ -201,12 +201,16 @@ sourcelens search "how much notice do I give before taking time off?"
 sourcelens eval-deep --gold gold/dev2.jsonl --via cli --replay-only   # deep retrieval from the recorded replies
 ```
 
-Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_URL` is set).
+Tests: `pytest -q` (the Postgres store tests run only when `SOURCELENS_TEST_DATABASE_URL` is set; the
+permission search tests connect as `postgres` on 127.0.0.1, or to `SOURCELENS_TEST_ADMIN_URL`, and
+build `ps_test`, or the database named in `SOURCELENS_TEST_PERMSEARCH_DB`).
 Lint: `ruff check . && ruff format --check .`.
 
 CI runs on your machine before each push: `./scripts/ci-local.sh` runs the same checks as
-`.github/workflows/ci.yml`, with the store tests on a throwaway database it creates on the local
-Postgres and drops at the end, and says which checks it skipped (no Python 3.12, no Postgres). Turn on the
+`.github/workflows/ci.yml`. The store and permission search tests get throwaway databases it
+creates on the local Postgres and drops at the end, even when a run fails or is stopped, along with
+the ps_owner, ps_search and ps_reader roles the permission search tests create (it runs those tests
+only when the roles do not exist yet). It says which checks it skipped (no Python 3.12, no Postgres). Turn on the
 pre-push hook once per clone with `git config core.hooksPath scripts/hooks`. GitHub runs every check
 once a week, on Monday, as a second opinion on a clean machine.
 

@@ -1,7 +1,8 @@
 """The database enforces the rule by itself: row level security, signed identity, and the traps.
 
-Needs a local Postgres 16 reachable as postgres on 127.0.0.1:5432; skipped otherwise. Builds a
-throwaway database `ps_test` from schema.sql and rules.sql with a small company, then checks
+Needs a local Postgres 16 reachable as postgres on 127.0.0.1:5432 (or the superuser URL in
+SOURCELENS_TEST_ADMIN_URL); skipped otherwise. Builds a throwaway database `ps_test` (or the name
+in SOURCELENS_TEST_PERMSEARCH_DB) from schema.sql and rules.sql with a small company, then checks
 every person against every document against the independent Python check, and tries the routes
 by which a search role usually ends up seeing too much.
 """
@@ -9,6 +10,8 @@ by which a search role usually ends up seeing too much.
 from __future__ import annotations
 
 import json
+import os
+import re
 import secrets
 import time
 from pathlib import Path
@@ -21,8 +24,12 @@ from permsearch.seats import SEATS
 
 psycopg = pytest.importorskip("psycopg")
 ROOT = Path(__file__).resolve().parents[1] / "permsearch"
-ADMIN = "postgresql://postgres@127.0.0.1:5432/"
-DB = "ps_test"
+ADMIN = os.environ.get("SOURCELENS_TEST_ADMIN_URL", "postgresql://postgres@127.0.0.1:5432/")
+# The search login on the same server: the admin URL with its user swapped for ps_search.
+SEARCH = re.sub(r"^(postgresql://)[^@/]*@", r"\1ps_search@", ADMIN)
+# The superuser the search role must never become.
+ADMIN_USER = re.match(r"^postgresql://([^@/:]*)", ADMIN).group(1)
+DB = os.environ.get("SOURCELENS_TEST_PERMSEARCH_DB", "ps_test")
 DIRECTORY = ["p:alice-ng", "p:bob-ruiz"]
 DOCS = [
     ("eng", "confluence", "Runtime design notes", [["group", "engineering", "body"]]),
@@ -91,7 +98,7 @@ def world(tmp_path_factory):
 
 def search_conn():
     """A connection as the search login, the way the gateway connects."""
-    return psycopg.connect(ADMIN.replace("postgres@", "ps_search@") + DB, connect_timeout=3)
+    return psycopg.connect(SEARCH + DB, connect_timeout=3)
 
 
 def reader_conn():
@@ -234,7 +241,7 @@ def test_grants_show_only_own_allows(world):
         "INSERT INTO ps.passages (doc_id, ord, level, body) VALUES ('all', 9, 'body', 'x')",
         "UPDATE ps.sync_state SET synced_at = now()",
         "SET ROLE ps_owner",
-        "SET ROLE postgres",
+        f"SET ROLE {ADMIN_USER}",
         "ALTER TABLE ps.passages DISABLE ROW LEVEL SECURITY",
         "SELECT ps_crypto.digest('x', 'sha256')",
     ],
@@ -334,7 +341,7 @@ def test_gateway_second_check_and_audit(world):
     """The gateway returns only what both checks allow, and its audit chain verifies."""
     key, access, tmp = world
     audit = Audit(tmp / "audit.jsonl")
-    gw = Gateway(ADMIN.replace("postgres@", "ps_search@") + DB, access, audit)
+    gw = Gateway(SEARCH + DB, access, audit)
     try:
         hits = gw.search(make_token("p:seat-runtime-eng", key), "zephyra")
         assert hits and all(access.may_read("p:seat-runtime-eng", h.doc_id, h.level) for h in hits)
