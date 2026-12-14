@@ -37,23 +37,52 @@ if [[ -n "$python312" ]]; then
   .venv/bin/ruff check .
   .venv/bin/ruff format --check .
   echo "Tests"
-  # The store tests get a throwaway database on the local Postgres, dropped at exit.
-  if [[ -z "${SOURCELENS_TEST_DATABASE_URL:-}" ]]; then
-    pg_host="${PGHOST:-localhost}"
-    if command -v createdb > /dev/null && command -v dropdb > /dev/null && pg_isready -q -h "$pg_host"; then
-      test_db="sourcelens_ci_$$_$(date +%s)"
-      createdb -h "$pg_host" "$test_db"
-      trap 'dropdb -h "$pg_host" --if-exists "$test_db"' EXIT
-      export SOURCELENS_TEST_DATABASE_URL="postgresql://$pg_host/$test_db"
-      echo "Store tests use the throwaway database $test_db"
-    else
-      skip "needs a Postgres server and its createdb tool" "Postgres store tests"
+  # The database tests get throwaway databases on the local Postgres (127.0.0.1), with
+  # unique names. cleanup drops only what this run created: on exit, on a failure,
+  # and when the run is interrupted or killed.
+  pg="127.0.0.1"
+  created_dbs=()
+  created_roles=()
+  cleanup() {
+    local db role
+    for db in "${created_dbs[@]}"; do dropdb -h "$pg" --if-exists --force "$db" || echo "Could not drop database $db"; done
+    for role in "${created_roles[@]}"; do psql -h "$pg" -d postgres -qc "DROP ROLE IF EXISTS $role" || echo "Could not drop role $role"; done
+    created_dbs=()
+    created_roles=()
+  }
+  trap cleanup EXIT
+  trap 'cleanup; exit 130' INT
+  trap 'cleanup; exit 143' TERM
+  if command -v psql > /dev/null && command -v createdb > /dev/null && command -v dropdb > /dev/null \
+      && pg_isready -q -h "$pg"; then
+    run_id="$$_$(date +%s)"
+    if [[ -z "${SOURCELENS_TEST_DATABASE_URL:-}" ]]; then
+      created_dbs+=("sourcelens_ci_$run_id")
+      createdb -h "$pg" "sourcelens_ci_$run_id"
+      export SOURCELENS_TEST_DATABASE_URL="postgresql://$pg/sourcelens_ci_$run_id"
+      echo "Store tests use the throwaway database sourcelens_ci_$run_id"
     fi
+    # The permission search tests need a superuser, and create the cluster-wide roles
+    # ps_owner, ps_search and ps_reader. Run them only when none of those exist yet,
+    # so every role dropped afterwards is one this run made.
+    pg_user="$(psql -h "$pg" -d postgres -Atc 'select current_user')"
+    is_super="$(psql -h "$pg" -d postgres -Atc 'select rolsuper from pg_roles where rolname = current_user')"
+    ps_roles="$(psql -h "$pg" -d postgres -Atc "select count(*) from pg_roles where rolname in ('ps_owner', 'ps_search', 'ps_reader')")"
+    if [[ "$is_super" != t ]]; then
+      skip "needs a Postgres superuser" "permission search database tests"
+    elif [[ "$ps_roles" != 0 ]]; then
+      skip "the roles ps_owner, ps_search or ps_reader already exist on this Postgres" "permission search database tests"
+    else
+      created_dbs+=("ps_ci_$run_id")
+      created_roles+=(ps_search ps_reader ps_owner)
+      export SOURCELENS_TEST_ADMIN_URL="postgresql://$pg_user@$pg:5432/"
+      export SOURCELENS_TEST_PERMSEARCH_DB="ps_ci_$run_id"
+      echo "Permission search tests use the throwaway database ps_ci_$run_id"
+    fi
+  else
+    skip "needs a Postgres server and its psql, createdb and dropdb tools" "Postgres store tests"
+    skip "needs a Postgres server and its psql, createdb and dropdb tools" "permission search database tests"
   fi
-  # tests/test_permsearch_db.py:24 hard-codes this superuser connection and skips itself
-  # without it; say so here too.
-  .venv/bin/python -c 'import psycopg; psycopg.connect("postgresql://postgres@127.0.0.1:5432/postgres", connect_timeout=3).close()' 2> /dev/null \
-    || skip "needs Postgres with a postgres superuser on 127.0.0.1" "permission search database tests"
   .venv/bin/python -m pytest -q
 else
   skip "needs Python 3.12" "ruff check and ruff format --check"
