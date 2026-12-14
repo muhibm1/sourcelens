@@ -1,9 +1,13 @@
+# A second opinion on a clean machine, once a week (Monday) or on demand.
+# The CI for every push runs on the developer's machine: scripts/ci-local.sh,
+# from the pre-push hook in scripts/hooks. This run checks main as a whole,
+# with the Python 3.12 and Postgres checks a machine without them skips.
 name: ci
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read

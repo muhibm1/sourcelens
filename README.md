@@ -204,6 +204,11 @@ sourcelens eval-deep --gold gold/dev2.jsonl --via cli --replay-only   # deep ret
 Tests: `pytest -q` (the Postgres test runs only when `SOURCELENS_TEST_DATABASE_URL` is set).
 Lint: `ruff check . && ruff format --check .`.
 
+CI runs on your machine before each push: `./scripts/ci-local.sh` runs the same checks as
+`.github/workflows/ci.yml` and says which ones it skipped (no Python 3.12, no Postgres). Turn on the
+pre-push hook once per clone with `git config core.hooksPath scripts/hooks`. GitHub runs every check
+once a week, on Monday, as a second opinion on a clean machine.
+
 Indexing embeds every chunk once. Measured on a clean four-core machine (2026-11-08), `bge-small`
 embedded about 3 chunks a second: 8,154 chunks from 624 files took 45 min 43 s. `bge-base` is slower
 still. Vectors are cached by text, so re-chunking re-embeds only what changed.
