@@ -5,7 +5,7 @@
   "main": "main",
   "author": "90530587+muhibm1@users.noreply.github.com",
   "commands": {
-    "install": "[ -d .venv ] || python3 -m venv .venv; .venv/bin/python -m pip install --quiet --require-hashes -r requirements.txt && .venv/bin/python -m pip install --quiet --no-deps -e .",
+    "install": "[ -d .venv ] || $(command -v python3.12 || echo python3) -m venv .venv; .venv/bin/python -m pip install --quiet --require-hashes -r requirements.txt && .venv/bin/python -m pip install --quiet --no-deps -e .",
     "lint": ".venv/bin/ruff check --exclude .pipeline . && .venv/bin/ruff format --check --exclude .pipeline .",
     "test": "./scripts/ci-tests.sh"
   },

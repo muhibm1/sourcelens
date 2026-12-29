@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 pg="127.0.0.1"
 store_db=""
 perm_db=""
+# Left out unless they get a database of their own: without one they would use ps_test, which may be yours.
+pytest_args=(--ignore=tests/test_permsearch_db.py)
 
 # Drops what this run created.
 cleanup() {
@@ -42,6 +44,7 @@ if command -v psql > /dev/null && command -v createdb > /dev/null && command -v 
   else
     perm_db="ps_ci_$run_id"
     export SOURCELENS_TEST_ADMIN_URL="postgresql://$pg_user@$pg:5432/" SOURCELENS_TEST_PERMSEARCH_DB="$perm_db"
+    pytest_args=(--)
   fi
 elif [[ -n "${CI:-}" ]]; then
   echo "No Postgres to test with. On GitHub that is a mistake in the workflow."
@@ -49,4 +52,4 @@ elif [[ -n "${CI:-}" ]]; then
 else
   echo "SKIPPED: the database tests need a Postgres on this machine that lets you in without asking for a password, and its psql, createdb and dropdb"
 fi
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q "${pytest_args[@]}"

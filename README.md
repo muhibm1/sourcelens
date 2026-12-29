@@ -215,7 +215,8 @@ skipped when there is no Postgres. The pre-push hook runs it for you once you tu
 `git config core.hooksPath .pipeline/hooks`. GitHub also runs every check once a week, on Monday.
 
 `requirements.txt` pins every package with its hash. After a change in `pyproject.toml`, write it again:
-`uv pip compile pyproject.toml --extra dev --universal --generate-hashes -o requirements.txt`.
+`uv pip compile pyproject.toml --extra dev --universal --generate-hashes --exclude-newer "7 days" -o requirements.txt`
+(a hijacked release is usually caught within days).
 
 Indexing embeds every chunk once. Measured on a clean four-core machine (2026-11-08), `bge-small`
 embedded about 3 chunks a second: 8,154 chunks from 624 files took 45 min 43 s. `bge-base` is slower
