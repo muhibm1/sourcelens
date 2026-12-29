@@ -46,7 +46,7 @@ def _texts(root: Path, sections: tuple[str, ...]) -> dict[str, str]:
 
 
 def _h(s: str) -> str:
-    return hashlib.sha1(s.encode()).hexdigest()
+    return hashlib.sha1(s.encode(), usedforsecurity=False).hexdigest()
 
 
 def compare(old_root: Path, new_root: Path, gold_files: list[Path] | None = None) -> Freshness:
