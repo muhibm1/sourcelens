@@ -1,0 +1,55 @@
+{
+  "about": "How the pipeline checks this project. Its README explains every setting.",
+  "level": "showcase",
+  "public": true,
+  "main": "main",
+  "author": "90530587+muhibm1@users.noreply.github.com",
+  "commands": {
+    "install": "[ -d .venv ] || $(command -v python3.12 || echo python3) -m venv .venv; .venv/bin/python -m pip install --quiet --require-hashes -r requirements.txt && .venv/bin/python -m pip install --quiet --no-deps -e .",
+    "lint": ".venv/bin/ruff check --exclude .pipeline . && .venv/bin/ruff format --check --exclude .pipeline .",
+    "test": "./scripts/ci-tests.sh"
+  },
+  "ownChecks": [
+    {
+      "name": "The gold sets",
+      "run": ".venv/bin/python scripts/check_gold.py"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "risky-python",
+      "rule": "S608",
+      "where": "permsearch/load.py",
+      "why": "The only text put in the query is one of two fixed time expressions written in this file.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S608",
+      "where": "sourcelens/bm25.py",
+      "why": "The only text put in the query is a column name that the lines above check against a fixed list.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S608",
+      "where": "sourcelens/store.py",
+      "why": "The text put in the query is made of fixed conditions. Every value is a parameter.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "risky-python",
+      "rule": "S301",
+      "where": "scripts/rank_variants.py",
+      "why": "Reads a file that the same script wrote on the same machine. Never point it at a file from somebody else.",
+      "until": "2027-12-20"
+    },
+    {
+      "id": "leaked-secret",
+      "rule": "generic-api-key",
+      "where": "replay/**",
+      "why": "The keys in recorded replies are hashes of the question asked. They open nothing.",
+      "until": "2027-12-20"
+    }
+  ]
+}

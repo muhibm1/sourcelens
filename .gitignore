@@ -11,3 +11,5 @@ build/
 dist/
 index-bge-base/
 index-nomic/
+.env*
+!.env.example

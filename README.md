@@ -206,13 +206,17 @@ permission search tests connect as `postgres` on 127.0.0.1, or to `SOURCELENS_TE
 build `ps_test`, or the database named in `SOURCELENS_TEST_PERMSEARCH_DB`).
 Lint: `ruff check . && ruff format --check .`.
 
-CI runs on your machine before each push: `./scripts/ci-local.sh` runs the same checks as
-`.github/workflows/ci.yml`. The store and permission search tests get throwaway databases it
-creates on the local Postgres and drops at the end, even when a run fails or is stopped, along with
-the ps_owner, ps_search and ps_reader roles the permission search tests create (it runs those tests
-only when the roles do not exist yet). It says which checks it skipped (no Python 3.12, no Postgres). Turn on the
-pre-push hook once per clone with `git config core.hooksPath scripts/hooks`. GitHub runs every check
-once a week, on Monday, as a second opinion on a clean machine.
+Every pull request runs the shared pipeline in `.pipeline/`: leaked secrets, package holes, code
+mistakes and workflow safety, then the lint, the tests with Postgres and the gold set check.
+`./scripts/ci-local.sh` runs the same on your machine. There the database tests get throwaway databases
+on the local Postgres, dropped at the end even when a run fails or is stopped, along with the ps_owner,
+ps_search and ps_reader roles (those tests run only when the roles do not exist yet). It says what it
+skipped when there is no Postgres. The pre-push hook runs it for you once you turn it on with
+`git config core.hooksPath .pipeline/hooks`. GitHub also runs every check once a week, on Monday.
+
+`requirements.txt` pins every package with its hash. After a change in `pyproject.toml`, write it again:
+`uv pip compile pyproject.toml --extra dev --universal --generate-hashes --exclude-newer "7 days" -o requirements.txt`
+(a hijacked release is usually caught within days).
 
 Indexing embeds every chunk once. Measured on a clean four-core machine (2026-11-08), `bge-small`
 embedded about 3 chunks a second: 8,154 chunks from 624 files took 45 min 43 s. `bge-base` is slower

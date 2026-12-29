@@ -66,7 +66,7 @@ class VectorIndex:
 
 def text_key(text: str) -> str:
     """The cache key of an embedded text: a hash of the text itself."""
-    return hashlib.sha1(text.encode()).hexdigest()
+    return hashlib.sha1(text.encode(), usedforsecurity=False).hexdigest()
 
 
 class VectorCache:

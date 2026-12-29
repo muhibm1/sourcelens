@@ -67,7 +67,7 @@ def clean(markdown: str) -> tuple[str, str]:
 def _chunk_id(path: str, strategy: str, start: int, end: int) -> str:
     """A stable id from what the chunk is, not when it was made."""
     raw = f"{path}\x00{strategy}\x00{start}\x00{end}".encode()
-    return hashlib.sha1(raw).hexdigest()[:16]
+    return hashlib.sha1(raw, usedforsecurity=False).hexdigest()[:16]
 
 
 def _sections(body: str) -> Iterator[tuple[list[str], int, int]]:
