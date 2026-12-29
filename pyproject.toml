@@ -10,14 +10,14 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
-  "fastembed==0.9.1",          # Apache-2.0: ONNX embeddings and cross-encoder reranking, no torch
-  "psycopg[binary]==3.3.3",    # LGPL-3.0: Postgres driver
-  "numpy==2.5.4",              # BSD-3-Clause
-  "anthropic==2.5.0",          # MIT: the one model call, in rewriting and answering only
+  "fastembed==0.10.0",          # Apache-2.0: ONNX embeddings and cross-encoder reranking, no torch
+  "psycopg[binary]==3.3.10",    # LGPL-3.0: Postgres driver
+  "numpy==2.5.5",              # BSD-3-Clause
+  "anthropic==2.25.0",          # MIT: the one model call, in rewriting and answering only
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.0.2", "ruff==0.15.4"]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
 
 [project.scripts]
 sourcelens = "sourcelens.cli:main"
