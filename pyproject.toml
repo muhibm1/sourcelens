@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.0.2", "ruff==0.15.4"]
+dev = ["pytest==9.0.3", "ruff==0.15.4"]
 
 [project.scripts]
 sourcelens = "sourcelens.cli:main"
