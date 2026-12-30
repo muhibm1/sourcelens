@@ -19,9 +19,10 @@ function batches(list, size = 400) {
 
 // Tells whether a file is a shell script, by its name or its first line.
 function isShell(project, path) {
-  if (/\.(?:sh|bash)$/.test(path)) return true
-  if (/\.[^/]+$/.test(path)) return false
-  return /^#!.*\b(?:ba|da)?sh\b/.test(project.read(path).slice(0, 80))
+  if (!/\.(?:sh|bash)$/.test(path) && /\.[^/]+$/.test(path)) return false
+  const start = project.read(path).slice(0, 80)
+  if (/^#!.*\b(?:ba|da)?sh\b/.test(start)) return true
+  return /\.(?:sh|bash)$/.test(path) && !/^#!.*\b(?:zsh|fish)\b/.test(start)
 }
 
 export default {
@@ -52,6 +53,8 @@ export default {
     const python = own.filter((path) => PYTHON.test(path))
     const docker = own.filter((path) => DOCKER.test(path))
     const shell = own.filter((path) => isShell(project, path))
+    const otherShells = own.filter((path) => /\.(?:sh|zsh|fish)$/.test(path) && !shell.includes(path))
+    if (otherShells.length > 0) note(`${otherShells.join(', ')}: written for zsh or fish, which nothing here can check. Bash scripts are checked`)
     await Promise.all([
       ...batches(web).map(async (files) => {
         const result = await project.run(await tool('ast-grep'), ['scan', '--config', fileURLToPath(new URL('../rules/config.yml', import.meta.url)), '--json=compact', '--no-ignore', 'hidden', ...files])
